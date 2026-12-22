@@ -37,11 +37,43 @@ svg{display:block;width:100%;max-width:56px;margin:auto;fill:none;stroke:current
 #menu{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));right:10px;z-index:20;min-width:140px;display:flex;flex-direction:column;gap:4px}
 #login{position:fixed;inset:0;z-index:30;background:var(--bg);padding:calc(24px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));overflow:auto}#login[hidden],#menu[hidden]{display:none}#login .auth-box{max-width:380px;margin:36px auto;display:flex;flex-direction:column;gap:14px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 18px;box-shadow:0 10px 30px rgba(30,25,70,.08)}#googleSignIn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;font-weight:700;min-height:50px;background:#fff;color:#202124;border:1px solid #dadce0;border-radius:10px}#googleSignIn:disabled,#logout:disabled{opacity:.6;cursor:wait}#authMsg{min-height:1.6em;margin:0;font-size:.92rem}#accountPanel{display:flex;flex-direction:column;align-items:center;gap:8px}#userPhoto{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}#userEmail{direction:ltr;overflow-wrap:anywhere;font-size:.9rem;opacity:.8}#back{margin-top:4px}</style>
 <style id="inquisitors-account-panel-v2">
-#login{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(0px + env(safe-area-inset-bottom,0px));overflow:hidden;background:rgba(9,10,18,.48);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+/* Full-page account view: the page itself scrolls, not a nested profile panel. */
+#login{
+  position:fixed;
+  inset:0;
+  z-index:30;
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  padding:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  background:var(--bg);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
 #login[hidden]{display:none!important}
-#login .auth-box{width:100%;max-width:560px;height:min(88dvh,780px);min-height:440px;margin:0 auto!important;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;overflow:hidden;padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px))!important;border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;background:var(--card);box-shadow:0 -16px 55px rgba(0,0,0,.2);text-align:center}
-.auth-sheet-handle{flex:0 0 auto;display:flex;justify-content:center;align-items:center;height:15px;margin-bottom:1px}
-.auth-sheet-handle span{display:block;width:42px;height:4px;border-radius:999px;background:var(--line);opacity:.9}
+#login .auth-box{
+  width:100%;
+  max-width:none;
+  min-height:100dvh;
+  height:auto;
+  margin:0 auto!important;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  overflow:visible;
+  padding:calc(22px + env(safe-area-inset-top,0px)) 18px calc(22px + env(safe-area-inset-bottom,0px))!important;
+  border:0;
+  border-radius:0;
+  background:var(--bg);
+  box-shadow:none;
+  text-align:center;
+}
+.auth-sheet-handle{display:none!important}
 #authTitle{flex:0 0 auto;margin:2px 0 0;font-size:1.28rem}
 #authIntro{flex:0 0 auto;margin:0;font-size:.88rem;opacity:.78}
 #googleSignIn{flex:0 0 auto;min-height:48px}
@@ -49,11 +81,30 @@ svg{display:block;width:100%;max-width:56px;margin:auto;fill:none;stroke:current
 #authMsg{flex:0 0 auto;min-height:1.35em;margin:0;font-size:.82rem}
 #backSignedOut{flex:0 0 auto;align-self:center;margin:0 0 6px;padding:7px 12px;font-size:.82rem}
 #backSignedOut[hidden]{display:none!important}
-#accountPanel{display:flex;flex:1 1 auto;flex-direction:column;align-items:stretch;gap:0;width:100%;min-height:0;overflow:hidden;text-align:right}
+#accountPanel{
+  display:flex;
+  flex:1 0 auto;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  width:100%;
+  min-height:0;
+  overflow:visible;
+  text-align:right;
+}
 #accountPanel[hidden]{display:none!important}
-.account-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:thin;padding:4px 2px 18px}
-.account-scroll::-webkit-scrollbar{width:4px}
-.account-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:20px}
+.account-scroll{
+  flex:0 0 auto;
+  min-height:0;
+  height:auto;
+  overflow:visible;
+  overscroll-behavior:auto;
+  -webkit-overflow-scrolling:auto;
+  touch-action:auto;
+  scrollbar-width:none;
+  padding:4px 2px 18px;
+}
+.account-scroll::-webkit-scrollbar{display:none}
 .profile-identity{display:flex;align-items:center;gap:14px;padding:17px 15px;border:1px solid var(--line);border-radius:19px;background:var(--bg);text-align:right}
 .profile-avatar-wrap{width:72px;height:72px;flex:0 0 72px;display:grid;place-items:center;border-radius:50%;background:var(--line);overflow:hidden}
 #userPhoto{display:block;width:72px;height:72px;border:2px solid var(--gold);border-radius:50%;object-fit:cover}
@@ -70,20 +121,28 @@ svg{display:block;width:100%;max-width:56px;margin:auto;fill:none;stroke:current
 .workspace-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--line);font-size:1.15rem;color:var(--gold)}
 .workspace-placeholder strong{font-size:.92rem}
 .workspace-placeholder p{margin:0;font-size:.79rem;line-height:1.9;opacity:.72}
-.account-footer{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 0 0;border-top:1px solid var(--line);background:var(--card)}
+.account-footer{
+  flex:0 0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  margin-top:auto;
+  padding:10px 0 0;
+  border-top:1px solid var(--line);
+  background:var(--bg);
+}
 #back{order:0;margin:0;padding:7px 14px;min-height:32px;font-size:.78rem;opacity:.82}
 #logout{order:1;width:auto;min-width:0;min-height:30px;margin:0;padding:5px 15px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:.72rem;line-height:1.2;opacity:.68}
 #logout:hover{opacity:1}
 #logout:disabled{opacity:.45;cursor:wait}
-@media (min-width:700px){
-  #login{align-items:center;padding:20px}
-  #login .auth-box{height:min(84dvh,760px);border:1px solid var(--line);border-radius:26px;padding:14px 22px 18px!important}
-}
 @media (max-height:520px){
-  #login .auth-box{height:96dvh;min-height:0}
   .profile-identity{padding:10px 12px}
   .profile-avatar-wrap,#userPhoto{width:56px;height:56px;flex-basis:56px}
 }
+#story{display:block;width:100%;min-height:160px;resize:vertical;font:inherit;line-height:1.9;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+#story:focus{outline:2px solid var(--gold);outline-offset:1px}
+#storyMsg{min-height:1.6em;margin:4px 2px 0;font-size:.75rem;opacity:.7}
 </style>
 <button id="burger" aria-label="منو" aria-expanded="false">☰</button>
 <div id="menu" hidden><button data-h="login">Login</button><button data-h="articles">Articles &amp; Nonsense</button></div>
@@ -106,6 +165,14 @@ svg{display:block;width:100%;max-width:56px;margin:auto;fill:none;stroke:current
         <strong id="userName"></strong>
         <span id="userEmail"></span>
       </div>
+    </section>
+    <section class="profile-workspace" aria-labelledby="storyTitle">
+      <div class="workspace-heading">
+        <h3 id="storyTitle">پیشینه</h3>
+        <p>داستان و گذشته‌ی خودت (یا شخصیتت) رو اینجا بنویس.</p>
+      </div>
+      <textarea id="story" rows="8" maxlength="5000" aria-labelledby="storyTitle" placeholder="اینجا بنویس…"></textarea>
+      <p id="storyMsg" role="status"></p>
     </section>
     <section class="profile-workspace" aria-labelledby="profileSpaceTitle">
       <div class="workspace-heading">
@@ -168,7 +235,23 @@ const showError = (error) => {
   authMsg.textContent = messages[error?.code] || 'ورود انجام نشد. اتصال اینترنت و تنظیمات Firebase را بررسی کن.';
 };
 
+let storyKey = null;
+el('story').addEventListener('input', () => {
+  if (!storyKey) return;
+  try {
+    localStorage.setItem(storyKey, el('story').value);
+    el('storyMsg').textContent = 'روی همین دستگاه ذخیره شد ✓';
+  } catch {
+    el('storyMsg').textContent = 'ذخیره نشد؛ از متنت یه کپی نگه دار.';
+  }
+});
+
 onAuthStateChanged(auth, (user) => {
+  storyKey = user ? 'inquisitors-story-' + user.uid : null;
+  let saved = '';
+  try { if (storyKey) saved = localStorage.getItem(storyKey) || ''; } catch {}
+  el('story').value = saved;
+  el('storyMsg').textContent = '';
   googleButton.hidden = !!user;
   accountPanel.hidden = !user;
   el('backSignedOut').hidden = !!user;
