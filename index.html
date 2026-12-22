@@ -140,6 +140,12 @@ svg{display:block;width:100%;max-width:56px;margin:auto;fill:none;stroke:current
   .profile-identity{padding:10px 12px}
   .profile-avatar-wrap,#userPhoto{width:56px;height:56px;flex-basis:56px}
 }
+#login:has(#accountPanel:not([hidden])){color-scheme:dark;--bg:#2a070b;--card:#3d0c10;--ink:#fff3d6;--gold:#f2c14e;--line:#a8762a;color:var(--ink);background:radial-gradient(ellipse 90% 40% at 50% 0,rgba(255,196,64,.55),transparent 70%),radial-gradient(ellipse 80% 45% at 100% 100%,rgba(232,120,24,.4),transparent 70%),linear-gradient(165deg,#7a0f16,#3b0509 55%,#8a1a10)}
+#login:has(#accountPanel:not([hidden])) .auth-box,#login:has(#accountPanel:not([hidden])) .account-footer{background:transparent}
+#login:has(#accountPanel:not([hidden])) .profile-identity{background:rgba(30,3,6,.6);border-color:var(--gold);box-shadow:0 0 18px rgba(242,193,78,.35)}
+.char-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.char-row label{min-width:0;font-size:.85rem;font-weight:700;color:var(--gold)}
+.char-row input{display:block;width:100%;min-width:0;margin-top:4px;font-size:1rem;font-weight:400}
 #story{display:block;width:100%;min-height:160px;resize:vertical;font:inherit;line-height:1.9;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 #story:focus{outline:2px solid var(--gold);outline-offset:1px}
 #storyMsg{min-height:1.6em;margin:4px 2px 0;font-size:.75rem;opacity:.7}
@@ -166,6 +172,10 @@ svg{display:block;width:100%;max-width:56px;margin:auto;fill:none;stroke:current
         <span id="userEmail"></span>
       </div>
     </section>
+    <div class="char-row">
+      <label>نام شخصیت<input id="charName" type="text" maxlength="60" placeholder="اسمش چیه؟"></label>
+      <label>مولتی‌ورس<input id="charVerse" type="text" maxlength="80" placeholder="از کجا اومده؟"></label>
+    </div>
     <section class="profile-workspace" aria-labelledby="storyTitle">
       <div class="workspace-heading">
         <h3 id="storyTitle">پیشینه</h3>
@@ -235,22 +245,27 @@ const showError = (error) => {
   authMsg.textContent = messages[error?.code] || 'ورود انجام نشد. اتصال اینترنت و تنظیمات Firebase را بررسی کن.';
 };
 
-let storyKey = null;
-el('story').addEventListener('input', () => {
-  if (!storyKey) return;
+const fields = ['charName', 'charVerse', 'story'];
+let userKey = null;
+fields.forEach((id) => el(id).addEventListener('input', () => {
+  if (!userKey) return;
   try {
-    localStorage.setItem(storyKey, el('story').value);
+    localStorage.setItem(userKey + id, el(id).value);
     el('storyMsg').textContent = 'روی همین دستگاه ذخیره شد ✓';
   } catch {
     el('storyMsg').textContent = 'ذخیره نشد؛ از متنت یه کپی نگه دار.';
   }
-});
+}));
 
 onAuthStateChanged(auth, (user) => {
-  storyKey = user ? 'inquisitors-story-' + user.uid : null;
-  let saved = '';
-  try { if (storyKey) saved = localStorage.getItem(storyKey) || ''; } catch {}
-  el('story').value = saved;
+  userKey = user ? 'inquisitors-' + user.uid + '-' : null;
+  fields.forEach((id) => {
+    let saved = '';
+    try {
+      if (userKey) saved = localStorage.getItem(userKey + id) || (id === 'story' ? localStorage.getItem('inquisitors-story-' + user.uid) : '') || '';
+    } catch {}
+    el(id).value = saved;
+  });
   el('storyMsg').textContent = '';
   googleButton.hidden = !!user;
   accountPanel.hidden = !user;
