@@ -238,7 +238,7 @@ main .row label{background:var(--card);border-radius:10px;padding:4px 8px}
 #home .elfCard strong{font-size:1.25rem}
 #home .elfCard span{font-size:.68rem;padding:0 6px}
 #raceList .elfCard{width:180px;margin-inline:auto;padding:8px 8px 10px}
-#raceList .elfCard::before{aspect-ratio:700/954;background-size:contain;border:1px solid #f2c14e;border-radius:10px}
+#raceList .elfCard::before{aspect-ratio:3/4;background-size:cover;background-repeat:no-repeat;background-position:center top;border:1px solid #f2c14e;border-radius:10px;overflow:hidden}
 #raceList .elfCard strong{font-size:1.25rem}
 #raceList .elfCard span{font-size:.68rem}
 .races{display:flex;justify-content:center;align-items:stretch;gap:10px}
@@ -303,6 +303,9 @@ main>section.is-entering.is-visible{opacity:1;transform:none}
 #orcPage{--gold:#f2c14e;color:#e8f5e6;background:rgba(12,20,12,.75);border:1px solid #a8762a;max-width:640px;margin:0 auto 16px;text-align:right;padding:14px;border-radius:14px}
 #page:has(#orcPage:not([hidden])) #ptitle{color:#b8e0a8}
 #orcBig{display:block;width:100%;max-width:360px;margin:0 auto 12px;border:2px solid #f2c14e;border-radius:12px;object-fit:cover}
+.elfCard::before{background-repeat:no-repeat;background-position:center center}
+#raceList .elfCard.tiefling::before,#raceList .elfCard.orc::before,#raceList .elfCard.halfling::before{background-size:cover;background-repeat:no-repeat;background-position:center top}
+
 
 #page:has(#halflingPage:not([hidden])){color:#f5f0e0;background:radial-gradient(ellipse 100% 50% at 50% 0,rgba(180,200,80,.4),transparent 70%),radial-gradient(ellipse 90% 40% at 0 100%,rgba(120,160,60,.35),transparent 70%),linear-gradient(175deg,#3d4a20,#1a2210 55%,#0d1208)!important}
 #page:has(#halflingPage:not([hidden])) #halflingPage{--gold:#f2c14e;color:#f5f0e0;background:rgba(18,22,10,.72);border:1px solid #a8762a}
