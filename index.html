@@ -275,6 +275,17 @@ main .row label{background:var(--card);border-radius:10px;padding:4px 8px}
 #page:has(#humanPage:not([hidden])) #ptitle{color:#ffd9a0}
 body:has(#comics:not([hidden]))::after{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22260%22%20viewBox%3D%220%200%20220%20260%22%20fill%3D%22none%22%20stroke%3D%22%23f2c14e%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cg%20opacity%3D%22.55%22%3E%3Cpath%20d%3D%22M60%2014l40%2023v46l-40%2023-40-23V37zM60%2032l25%2043H35zM60%2014v18M100%2037L85%2075l15%208M20%2037l15%2038-15%208M35%2075l25%2031%2025-31M20%2037l40-5%2040%205%22/%3E%3C/g%3E%0A%3Cg%20opacity%3D%22.45%22%20transform%3D%22translate%28112%20132%29%22%3E%3Cpath%20d%3D%22M8%2020Q30%208%2048%2022Q66%208%2088%2020V84Q66%2072%2048%2086Q30%2072%208%2084zM48%2022V86M17%2032l22%202M17%2044l22%202M17%2056l22%202M57%2034l22-2M57%2046l22-2M57%2058l22-2%22/%3E%3C/g%3E%0A%3Cg%20stroke%3D%22none%22%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M165%2030l4%2012%2012%204-12%204-4%2012-4-12-12-4%2012-4zM45%20180l3%209%209%203-9%203-3%209-3-9-9-3%209-3z%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%2295%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22232%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22245%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%22128%22%20r%3D%221.6%22/%3E%3C/g%3E%3C/svg%3E") 0 0/220px 260px,radial-gradient(ellipse 80% 30% at 50% 0,rgba(255,255,255,.55),transparent 70%),radial-gradient(ellipse 100% 45% at 50% 100%,rgba(242,193,78,.55),transparent 70%),linear-gradient(170deg,#1238a8,#081d66 50%,#030b33)!important}
 nav button[data-t=comics]{font-size:.8rem;padding-inline:1px;overflow:hidden;white-space:nowrap}
+.finder{margin-top:16px;padding:14px;border-radius:16px;border:2px solid #f2c14e;background:rgba(3,11,51,.85);color:#fff}
+.finder h3{margin:0 0 8px;color:#ffdf8a;text-align:center}
+#findForm{display:flex;gap:8px}
+#findName{flex:1;min-width:0}
+#findForm button{background:#f2c14e;color:#081d66;font-weight:700}
+#findList details{margin-top:8px;padding:10px;border-radius:12px;background:#fff;color:#081d66;text-align:right;overflow-wrap:anywhere}
+#findList summary{font-weight:700;cursor:pointer}
+#findList p{white-space:pre-wrap;margin:6px 0 0}
+.share{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:700}
+.shareNote{font-size:.75rem;opacity:.8;margin:4px 0}
+#shareMsg{min-height:1.4em;font-size:.8rem;margin:0}
 #elfBig{display:block;width:100%;border:2px solid #f2c14e;border-radius:14px;max-height:70vh;margin:0 auto;filter:drop-shadow(0 0 18px rgba(255,223,138,.55))}
 #elfPage li{border:0}
 #story{display:block;width:100%;min-height:160px;resize:vertical;font:inherit;line-height:1.9;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -704,6 +715,9 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
       <label>نام شخصیت<input id="charName" type="text" maxlength="60" placeholder="اسمش چیه؟"></label>
       <label>مولتی‌ورس<input id="charVerse" type="text" maxlength="80" placeholder="از کجا اومده؟"></label>
     </div>
+    <label class="share"><input id="share" type="checkbox"> پروفایلم در جستجو دیده بشه</label>
+    <p class="shareNote">کاربرانِ واردشده نام شخصیت، مولتی‌ورس و پیشینه رو می‌بینن. اسم واقعی، شماره یا آدرس ننویس.</p>
+    <p id="shareMsg" role="status"></p>
     <section class="profile-workspace" aria-labelledby="storyTitle">
       <div class="workspace-heading">
         <h3 id="storyTitle">پیشینه</h3>
@@ -743,6 +757,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, query, orderBy, startAt, endAt, limit, getDocs } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyD9P8wTN9bv6fEG0ob2mgvuNF_FvJ-x3BI',
@@ -790,6 +805,83 @@ fields.forEach((id) => el(id).addEventListener('input', () => {
   }
 }));
 
+const db = getFirestore(app);
+let timer = null;
+const say = (id, text) => { el(id).textContent = text; };
+const publish = async () => {
+  const user = auth.currentUser;
+  if (!user) return;
+  const data = { name: el('charName').value.trim(), verse: el('charVerse').value.trim(), story: el('story').value };
+  try {
+    if (!el('share').checked) {
+      await deleteDoc(doc(db, 'players', user.uid));
+      say('shareMsg', 'پروفایلت مخفیه.');
+    } else if (!data.name) {
+      say('shareMsg', 'برای دیده‌شدن، اول نام شخصیت رو بنویس.');
+    } else {
+      await setDoc(doc(db, 'players', user.uid), data);
+      say('shareMsg', 'پروفایلت قابل جستجوئه ✓');
+    }
+  } catch (error) {
+    console.error(error);
+    say('shareMsg', 'ارتباط با دیتابیس برقرار نشد. دوباره تیک رو بزن.');
+  }
+};
+el('share').addEventListener('change', publish);
+fields.forEach((id) => el(id).addEventListener('input', () => {
+  if (!el('share').checked) return;
+  clearTimeout(timer);
+  timer = setTimeout(publish, 1500);
+}));
+const loadShared = async (user) => {
+  clearTimeout(timer);
+  el('share').checked = false;
+  el('share').disabled = !!user;
+  say('shareMsg', '');
+  el('findList').replaceChildren();
+  say('findMsg', '');
+  if (!user) return;
+  try {
+    const snap = await getDoc(doc(db, 'players', user.uid));
+    if (snap.exists()) {
+      el('share').checked = true;
+      const d = snap.data();
+      [['charName', d.name], ['charVerse', d.verse], ['story', d.story]].forEach(([id, v]) => { if (!el(id).value) el(id).value = v || ''; });
+    }
+    el('share').disabled = false;
+  } catch (error) {
+    console.error(error);
+    say('shareMsg', 'وضعیت جستجو خونده نشد. صفحه رو تازه کن.');
+  }
+};
+el('findForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const q = el('findName').value.trim();
+  el('findList').replaceChildren();
+  if (!auth.currentUser) return say('findMsg', 'برای جستجو اول از منوی ☰ وارد شو.');
+  if (!q) return say('findMsg', 'یه اسم بنویس.');
+  say('findMsg', 'دارم می‌گردم…');
+  try {
+    const result = await getDocs(query(collection(db, 'players'), orderBy('name'), startAt(q), endAt(q + '\uf8ff'), limit(10)));
+    say('findMsg', result.empty ? 'کسی با این اسم پیدا نشد.' : '');
+    result.forEach((item) => {
+      const d = item.data();
+      const card = document.createElement('details');
+      const title = document.createElement('summary');
+      title.textContent = d.name;
+      const verse = document.createElement('p');
+      verse.textContent = 'مولتی‌ورس: ' + (d.verse || '—');
+      const story = document.createElement('p');
+      story.textContent = d.story || 'هنوز پیشینه‌ای ننوشته.';
+      card.append(title, verse, story);
+      el('findList').append(card);
+    });
+  } catch (error) {
+    console.error(error);
+    say('findMsg', 'جستجو انجام نشد. اینترنت یا VPN رو چک کن.');
+  }
+});
+
 onAuthStateChanged(auth, (user) => {
   userKey = user ? 'inquisitors-' + user.uid + '-' : null;
   fields.forEach((id) => {
@@ -799,6 +891,7 @@ onAuthStateChanged(auth, (user) => {
     } catch {}
     el(id).value = saved;
   });
+  loadShared(user);
   el('storyMsg').textContent = '';
   googleButton.hidden = !!user;
   backSignedOut.hidden = !!user;
@@ -855,7 +948,14 @@ el('logout').addEventListener('click', async () => {
 <header><img src="asset-24b8cdde.jpg" alt="Inquisitors"></header>
 <main>
 <nav><button data-t="lib" aria-pressed="false">کتابخانه</button><button data-t="home" aria-pressed="true">خانه</button><button data-t="dicebox" aria-pressed="false">تاس</button><button data-t="comics" aria-pressed="false"><bdi dir="ltr">Rulebooks</bdi></button></nav>
-<section id="comics" hidden></section>
+<section id="comics" hidden>
+<div class="finder">
+  <h3>جستجوی بازیکن</h3>
+  <form id="findForm"><input id="findName" type="search" maxlength="60" placeholder="اول نام شخصیت…" aria-label="نام شخصیت"><button type="submit">بگرد</button></form>
+  <p id="findMsg" role="status"></p>
+  <div id="findList"></div>
+</div>
+</section>
 <section id="home"><div id="car" dir="ltr" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:20px;border-radius:16px"></div><div id="dots" dir="ltr" style="display:flex;justify-content:center;gap:6px;margin-top:10px"></div>
 <div class="races"><a class="elfCard" href="elf.html"><strong>الف‌ها <bdi dir="ltr">(Elf)</bdi></strong><span>یکی از کهن‌ترین نژادهای دانجنز اند دراگونز هستند.</span><small>تصویر: <bdi dir="ltr">mathiaarkoniel.com</bdi></small></a><a class="elfCard dwarf" href="dwarf.html"><strong>دورف <bdi dir="ltr">(Dwarf)</bdi></strong><span>فرزندان کوهستان، استادان آهن و وارثان پادشاهی‌های باستانی</span></a><a class="elfCard dragon" href="dragonborn.html"><strong>درگن‌بورن <bdi dir="ltr">(Dragonborn)</bdi></strong><span>وارثان اژدهایان، حاملان قدرت عناصر و فرزندان غرور باستانی</span></a>
 <a class="elfCard human" href="human.html"><strong>انسان <bdi dir="ltr">(Human)</bdi></strong><span>در دانجنز اند دراگونز</span></a></div>
