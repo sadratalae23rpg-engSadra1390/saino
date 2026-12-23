@@ -286,6 +286,18 @@ nav button[data-t=comics]{font-size:.8rem;padding-inline:1px;overflow:hidden;whi
 .share{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:700}
 .shareNote{font-size:.75rem;opacity:.8;margin:4px 0}
 #shareMsg{min-height:1.4em;font-size:.8rem;margin:0}
+#page[data-h="#class"]{color:#fff3d6;background:radial-gradient(ellipse 100% 45% at 50% 0,rgba(255,214,100,.75),transparent 70%),linear-gradient(115deg,transparent 40%,rgba(242,193,78,.45) 50%,transparent 60%),radial-gradient(ellipse 90% 40% at 0 100%,rgba(242,193,78,.55),transparent 70%),linear-gradient(170deg,#1d4fc0,#0b2470 50%,#050f3a)!important}
+#page[data-h="#class"] #ptitle{color:#ffe7a3;text-shadow:0 2px 8px #000}
+#page[data-h="#class"] #pempty{background:rgba(5,15,58,.7);border:1px solid #f2c14e;border-radius:12px;padding:10px}
+.elfCard.fighter{background:#0b2470}
+.elfCard.fighter::before{background-image:url(asset-22c4f1a1.jpg);background-color:#fff}
+#classList .races{flex-wrap:wrap}
+#classList .races .elfCard{width:180px;margin:14px 0 0;padding:8px 8px 10px}
+#classList .elfCard::before{aspect-ratio:700/954;background-size:contain;border-radius:10px}
+#classList .elfCard strong{font-size:1.25rem}
+#classList .elfCard span{font-size:.68rem}
+.elfCard.bard{background:#0b2470}
+.elfCard.bard::before{background-image:url(asset-16649b61.webp)}
 #elfBig{display:block;width:100%;border:2px solid #f2c14e;border-radius:14px;max-height:70vh;margin:0 auto;filter:drop-shadow(0 0 18px rgba(255,223,138,.55))}
 #elfPage li{border:0}
 #story{display:block;width:100%;min-height:160px;resize:vertical;font:inherit;line-height:1.9;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -617,7 +629,7 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
 <p>در نهایت، اورک‌ها نژادی هستند که نباید تنها با ظاهر خشن یا گذشته جنگجویانه‌شان قضاوت شوند. یک اورک می‌تواند جنگجویی بی‌رحم، محافظی وفادار، ماجراجویی کنجکاو یا حتی فردی صلح‌طلب باشد که به دنبال زندگی آرام است. آنچه یک اورک را تعریف می‌کند، نه اندازه بدن و نه نژاد او، بلکه باورها، انتخاب‌ها و مسیری است که برای زندگی خود برمی‌گزیند.</p>
 
 </article>
-<div id="raceList" hidden style="max-width:640px;margin:0 auto 16px"><div class="races"><a class="elfCard" href="elf.html"><strong>الف‌ها <bdi dir="ltr">(Elf)</bdi></strong><span>یکی از کهن‌ترین نژادهای دانجنز اند دراگونز هستند.</span><small>تصویر: <bdi dir="ltr">mathiaarkoniel.com</bdi></small></a><a class="elfCard dwarf" href="dwarf.html"><strong>دورف <bdi dir="ltr">(Dwarf)</bdi></strong><span>فرزندان کوهستان، استادان آهن و وارثان پادشاهی‌های باستانی</span></a><a class="elfCard dragon" href="dragonborn.html"><strong>درگن‌بورن <bdi dir="ltr">(Dragonborn)</bdi></strong><span>وارثان اژدهایان، حاملان قدرت عناصر و فرزندان غرور باستانی</span></a>
+<div id="classList" hidden style="max-width:640px;margin:0 auto 16px"><div class="races"><a class="elfCard fighter" href="fighter.html"><strong>فایتر <bdi dir="ltr">(Fighter)</bdi></strong><span>فایترها جنگجویانی ماهر و آموزش‌دیده هستند</span></a><a class="elfCard bard" href="bard.html"><strong>بارد <bdi dir="ltr">(Bard)</bdi></strong><span>باردها هنرمندانی سخنور و جادوگرانی قدرتمند هستند.</span></a></div></div><div id="raceList" hidden style="max-width:640px;margin:0 auto 16px"><div class="races"><a class="elfCard" href="elf.html"><strong>الف‌ها <bdi dir="ltr">(Elf)</bdi></strong><span>یکی از کهن‌ترین نژادهای دانجنز اند دراگونز هستند.</span><small>تصویر: <bdi dir="ltr">mathiaarkoniel.com</bdi></small></a><a class="elfCard dwarf" href="dwarf.html"><strong>دورف <bdi dir="ltr">(Dwarf)</bdi></strong><span>فرزندان کوهستان، استادان آهن و وارثان پادشاهی‌های باستانی</span></a><a class="elfCard dragon" href="dragonborn.html"><strong>درگن‌بورن <bdi dir="ltr">(Dragonborn)</bdi></strong><span>وارثان اژدهایان، حاملان قدرت عناصر و فرزندان غرور باستانی</span></a>
 <a class="elfCard human" href="human.html"><strong>انسان <bdi dir="ltr">(Human)</bdi></strong><span>در دانجنز اند دراگونز</span></a><a class="elfCard tiefling" href="tiefling.html"><strong>تفلینگ <bdi dir="ltr">(Tiefling)</bdi></strong><span>تفلینگ‌ها نژادی انسان‌نما با میراثی اهریمنی</span></a><a class="elfCard halfling" href="halfling.html"><strong>هفلینگ <bdi dir="ltr">(Halfling)</bdi></strong><span>هفلینگ‌ها نژادی کوچک‌اندام، خوش‌قلب و کنجکاو</span></a><a class="elfCard orc" href="orc.html"><strong>اورک <bdi dir="ltr">(Orc)</bdi></strong><span>اورک‌ها نژادی قدرتمند، تنومند</span></a></div></div><article id="elfPage" hidden><img id="elfBig" src="asset-41750949.jpg" alt="یک الف کمان‌دار">
 <h2>الف (Elf)</h2>
 <p><strong>فرزندان جادو، وارثان جاودانگی و نگهبانان اسرار جهان</strong></p>
@@ -747,7 +759,7 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
 <script>(()=>{const g=i=>document.getElementById(i),menu=g('menu'),burger=g('burger');
 const toggle=o=>{menu.hidden=!o;burger.setAttribute('aria-expanded',o)};
 burger.onclick=()=>toggle(menu.hidden);
-const route=()=>{const h=location.hash;g('login').hidden=h!=='#login';const t={'#race':'نژاد','#class':'کلاس','#elf':'نژاد','#dwarf':'نژاد','#dragonborn':'نژاد','#human':'نژاد','#tiefling':'نژاد','#halfling':'نژاد','#orc':'نژاد'}[h];g('page').hidden=!t;g('ptitle').textContent=t||'';const elf=h==='#elf',dw=h==='#dwarf';g('elfPage').hidden=!elf;g('dwarfPage').hidden=!dw;const dr=h==='#dragonborn';g('dragonPage').hidden=!dr;const hu=h==='#human';g('humanPage').hidden=!hu;const tf=h==='#tiefling';g('tieflingPage').hidden=!tf;const hl=h==='#halfling';g('halflingPage').hidden=!hl;const oc=h==='#orc';g('orcPage').hidden=!oc;g('raceList').hidden=h!=='#race';g('pempty').hidden=elf||dw||dr||hu||tf||hl||oc||h==='#race';if(elf||dw||dr||hu||tf||hl||oc){g('page').scrollTop=0}};
+const route=()=>{const h=location.hash;g('login').hidden=h!=='#login';const t={'#race':'نژاد','#class':'کلاس','#elf':'نژاد','#dwarf':'نژاد','#dragonborn':'نژاد','#human':'نژاد','#tiefling':'نژاد','#halfling':'نژاد','#orc':'نژاد'}[h];g('page').hidden=!t;g('page').dataset.h=h;g('ptitle').textContent=t||'';const elf=h==='#elf',dw=h==='#dwarf';g('elfPage').hidden=!elf;g('dwarfPage').hidden=!dw;const dr=h==='#dragonborn';g('dragonPage').hidden=!dr;const hu=h==='#human';g('humanPage').hidden=!hu;const tf=h==='#tiefling';g('tieflingPage').hidden=!tf;const hl=h==='#halfling';g('halflingPage').hidden=!hl;const oc=h==='#orc';g('orcPage').hidden=!oc;g('raceList').hidden=h!=='#race';g('classList').hidden=h!=='#class';g('pempty').hidden=elf||dw||dr||hu||tf||hl||oc||h==='#race'||h==='#class';if(elf||dw||dr||hu||tf||hl||oc){g('page').scrollTop=0}};
 const dnd=g('dnd'),sub=g('dndSub');
 dnd.onclick=()=>{sub.hidden=!sub.hidden;dnd.setAttribute('aria-expanded',!sub.hidden)};
 menu.querySelectorAll('button[data-h]').forEach(b=>b.onclick=()=>{toggle(false);location.hash=b.dataset.h;route()});
