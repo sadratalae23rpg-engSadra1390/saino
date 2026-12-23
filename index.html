@@ -1056,7 +1056,7 @@ const st=document.createElement('style');st.textContent=`.die.v${s}_${v}{backgro
 faces3d[s]=make;setLabels(+s);planes[0].visible=false;
 const strip=document.createElement('canvas'),sx=strip.getContext('2d'),axis=new T.Vector3(1,.6,.35).normalize();strip.width=24*192;strip.height=192;
 for(let i=0;i<24;i++){mesh.quaternion.setFromAxisAngle(axis,i/24*Math.PI*2).multiply(q);r.render(scene,cam);sx.drawImage(r.domElement,i*192,0,192,192)}
-strips[s]=strip.toDataURL('image/jpeg',0.85);
+strips[s]=strip.toDataURL('image/webp',0.85);
 }
 has3d=true}catch(e){}
 const count=s=>Math.min(1000,Math.max(0,parseInt($('#c'+s).value)||0));
