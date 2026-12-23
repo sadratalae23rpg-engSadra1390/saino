@@ -92,7 +92,7 @@ body:has(#comics:not([hidden])) header img{display:none}
 body:has(#comics:not([hidden]))::after{background:radial-gradient(ellipse 90% 35% at 50% 0,rgba(255,255,255,.9),transparent 70%),linear-gradient(115deg,transparent 38%,rgba(242,193,78,.85) 46%,rgba(255,255,255,.9) 49%,rgba(242,193,78,.85) 52%,transparent 60%),radial-gradient(ellipse 100% 45% at 50% 100%,rgba(242,193,78,.6),transparent 70%),linear-gradient(165deg,#0a1f6b,#06154d 55%,#020a2e)}
 </style></head><body>
 <div id="splash" style="position:fixed;inset:0;z-index:99;background:#f7f8f8;display:flex;align-items:center;justify-content:center;transition:opacity .5s">
-<video id="intro" autoplay muted playsinline style="width:100%;height:100%;object-fit:contain" src="asset-e23c80db.mp4"></video>
+<video id="intro" autoplay muted playsinline style="width:100%;height:100%;object-fit:contain" src="intro-small.mp4"></video>
 <button id="skip" style="position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#fff;color:#24214f">رد کردن</button></div>
 <script>(()=>{const s=document.getElementById('splash'),v=document.getElementById('intro');try{if(sessionStorage.getItem('seen')){s.remove();return}sessionStorage.setItem('seen','1')}catch{}const done=()=>{s.style.opacity=0;s.style.pointerEvents='none';setTimeout(()=>s.remove(),500)};v.onended=v.onerror=document.getElementById('skip').onclick=done;v.play().catch(done);setTimeout(done,9000)})()</script>
 <style>#burger{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:40;font-size:1.5rem;line-height:1;padding:8px 12px;background:var(--card);border:1px solid var(--gold);border-radius:12px;color:var(--ink)}
@@ -352,11 +352,13 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
 #halflingPage h2{color:#e8f0a8;margin:8px 0}
 #halflingPage p{margin:10px 0;line-height:1.9}
 
+#classList .races{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+#classList .races .elfCard{width:auto;max-width:none;min-width:0}
 </style>
 <div id="topBar"><button type="button" class="profile-btn" aria-label="پروفایل" onclick="location.hash='login'"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:100%;fill:currentColor;stroke:none"><circle cx="12" cy="7" r="5"/><path d="M2 23c0-6 4.500-9 10-9s10 3 10 9z"/></svg></button><h1 class="brand" dir="ltr">INQUISITORS</h1></div>
 <button id="burger" aria-label="منو" aria-expanded="false">☰</button>
 <div id="menu" hidden><button data-h="login" id="menuAuthBtn">ورود</button><button id="dnd" aria-expanded="false" aria-controls="dndSub"><bdi dir="ltr">DnD</bdi> ▾</button><div id="dndSub" hidden><button data-h="race">نژاد</button><button data-h="class">کلاس</button></div></div>
-<div id="page" hidden style="position:fixed;inset:0;z-index:15;background:var(--bg);padding:calc(70px + env(safe-area-inset-top,0px)) 16px 16px;overflow:auto;text-align:center"><h2 id="ptitle"></h2><p id="pempty">هنوز مطلبی اینجا نیست.</p><article id="dwarfPage" hidden><img id="dwarfBig" src="asset-ffad4e7b.jpg" alt="یک دورف جنگجو با ریش قرمز و زره سنگین">
+<div id="page" hidden style="position:fixed;inset:0;z-index:15;background:var(--bg);padding:calc(70px + env(safe-area-inset-top,0px)) 16px 16px;overflow:auto;text-align:center"><h2 id="ptitle"></h2><p id="pempty">هنوز مطلبی اینجا نیست.</p><article id="dwarfPage" hidden><img loading="lazy" decoding="async" id="dwarfBig" src="asset-ffad4e7b.jpg" alt="یک دورف جنگجو با ریش قرمز و زره سنگین">
 <h2>دورف (Dwarf)</h2>
 <p><strong>فرزندان کوهستان، استادان آهن و وارثان پادشاهی‌های باستانی</strong></p>
 <p>دورف‌ها یکی از کهن‌ترین و سرسخت‌ترین نژادهای جهان دانجنز اند دراگونز هستند. آن‌ها به جثه‌ای کوتاه و تنومند، استقامت فوق‌العاده، مهارت در فلزکاری و معماری سنگی و فرهنگ غنی قبیله‌ای خود شهرت دارند.</p>
@@ -426,7 +428,7 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
 <p>آن‌ها می‌توانند در نقش جنگجویان خط مقدم، پالادین‌ها، روحانیون، آهنگران یا حتی ماجراجویانی ظاهر شوند که به دنبال کشف اسرار تمدن‌های فراموش‌شده هستند.</p>
 <p>بااین‌حال، دورف بودن به معنای جنگجو یا آهنگر بودن نیست. یک دورف می‌تواند دانشمندی کنجکاو، جادوگری منزوی، بازرگانی ثروتمند یا مسافری باشد که از سنت‌های خاندان خود فاصله گرفته است.</p>
 <p>در دنیایی که پادشاهی‌ها سقوط می‌کنند و تمدن‌ها به فراموشی سپرده می‌شوند، دورف‌ها همچنان به کوهستان‌های خود وفادار می‌مانند؛ زیرا آن‌ها باور دارند سنگ‌ها بیش از هر موجود دیگری رازهای تاریخ را در خود حفظ می‌کنند.</p>
-</article><article id="dragonPage" hidden><img id="dragonBig" src="asset-1696f111.jpg" alt="یک درگن‌بورن سرخ زره‌پوش با تبر، نشسته کنار میز"><h2>درگن‌بورن (Dragonborn)</h2>
+</article><article id="dragonPage" hidden><img loading="lazy" decoding="async" id="dragonBig" src="asset-1696f111.jpg" alt="یک درگن‌بورن سرخ زره‌پوش با تبر، نشسته کنار میز"><h2>درگن‌بورن (Dragonborn)</h2>
 <p>وارثان اژدهایان، حاملان قدرت عناصر و فرزندان غرور باستانی</p>
 <p>درگن‌بورن‌ها موجوداتی انسان‌نما با ویژگی‌های فیزیکی اژدهایان هستند. بدن آن‌ها با فلس‌هایی پوشیده شده، پوزه‌ای شبیه اژدها دارند و به‌جای مو، تاجی از شاخ‌ها و برجستگی‌های استخوانی بر سرشان دیده می‌شود.</p>
 <p>آن‌ها برخلاف بسیاری از نژادهای دیگر، میراثی دارند که مستقیماً با قدرت و شکوه اژدهایان پیوند خورده است. برخی از آن‌ها از تبار اژدهایان سرخ، آبی، طلایی یا دیگر گونه‌های اژدهایی هستند و این میراث در نوع نیروی عنصری آن‌ها تأثیر می‌گذارد.</p>
@@ -520,7 +522,7 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
 <p>درگن‌بورن‌ها انتخاب مناسبی برای بازیکنانی هستند که به شخصیت‌های قدرتمند با میراثی اسطوره‌ای علاقه دارند.</p>
 <p>آن‌ها می‌توانند در نقش جنگجویانی نیرومند، پالادین‌هایی وفادار به سوگند خود، جادوگرانی با قدرت‌های اژدهایی یا حتی ماجراجویانی ظاهر شوند که به دنبال کشف گذشته و هویت واقعی خود هستند.</p>
 <p>تبار اژدهایی می‌تواند بر سبک مبارزه و توانایی‌های شخصیت تأثیر بگذارد، اما کلاس انتخابی و تصمیمات بازیکن نقش مهم‌تری در شکل‌گیری شخصیت نهایی دارند.</p>
-<p>درگن‌بورن‌ها تنها موجوداتی با ظاهر اژدها نیستند؛ آن‌ها وارثان میراثی هستند که قدرت، غرور و آتش در آن با یکدیگر آمیخته شده‌اند.</p></article><article id="humanPage" hidden><img id="humanBig" src="asset-599a2cc9.jpg" alt="یک انسان جادوگر با صاعقه در دست">
+<p>درگن‌بورن‌ها تنها موجوداتی با ظاهر اژدها نیستند؛ آن‌ها وارثان میراثی هستند که قدرت، غرور و آتش در آن با یکدیگر آمیخته شده‌اند.</p></article><article id="humanPage" hidden><img loading="lazy" decoding="async" id="humanBig" src="asset-599a2cc9.jpg" alt="یک انسان جادوگر با صاعقه در دست">
 <h2>انسان (Human)</h2>
 <p><strong>نژاد انسان در جهان Dungeons & Dragons</strong></p>
 <ul>
@@ -600,7 +602,7 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
 <p>انسان‌ها شاید مانند الف‌ها عمر طولانی نداشته باشند، مانند دورف‌ها ویژگی‌های بدنی خاصی نداشته باشند و مانند برخی تبارهای جادویی از قدرت‌های فراطبیعی برخوردار نباشند؛ اما چیزی که آن‌ها را در جهان D&D متمایز می‌کند، تنوع، سازگاری و توانایی شکل دادن به سرنوشت خودشان است.</p>
 <p>انسان می‌تواند یک سرباز عادی، یک پادشاه قدرتمند، یک جادوگر برجسته یا یک ماجراجوی ناشناخته باشد.</p>
 <p>در نهایت، انسان‌ها نه به‌خاطر داشتن یک قدرت مشخص، بلکه به‌خاطر گستردگی انتخاب‌ها و مسیرهای متفاوتی که می‌توانند در زندگی طی کنند، جایگاه ویژه‌ای در چندجهانی Dungeons & Dragons دارند.</p>
-</article><article id="tieflingPage" hidden><img id="tieflingBig" src="asset-0b4ec33c.jpg" alt="چهره یک تفلینگ با شاخ و چشمان درخشان">
+</article><article id="tieflingPage" hidden><img loading="lazy" decoding="async" id="tieflingBig" src="asset-0b4ec33c.jpg" alt="چهره یک تفلینگ با شاخ و چشمان درخشان">
 <h2>تفلینگ (Tiefling)</h2>
 <p><strong>تفلینگ‌ها نژادی انسان‌نما با میراثی اهریمنی</strong></p>
 <p>تفلینگ‌ها نژادی انسان‌نما با میراثی اهریمنی هستند که ریشه وجودشان به موجودات قدرتمند قلمروهای جهنمی و دیگر جهان‌های فراطبیعی بازمی‌گردد. این میراث در ظاهر و توانایی‌های آن‌ها نمایان است؛ شاخ‌هایی با شکل‌های متفاوت، دمی بلند، چشمانی غیرعادی و پوستی که می‌تواند رنگ‌هایی مانند قرمز، بنفش، آبی یا خاکستری داشته باشد. با وجود ظاهر متفاوتشان، تفلینگ‌ها از نظر جثه و ساختار بدنی شباهت زیادی به انسان‌ها دارند.</p>
@@ -609,7 +611,7 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
 <p>تفلینگ‌ها معمولاً استعداد ذاتی در جادوهای فراطبیعی دارند و بسیاری از آن‌ها در برابر آتش مقاومت قابل‌توجهی نشان می‌دهند. میراث جهنمی‌شان می‌تواند به آن‌ها توانایی‌هایی مانند دیدن در تاریکی و استفاده از جادوهای خاص ببخشد. همین ویژگی‌ها باعث شده است که تفلینگ‌ها در میان جادوگران، جنگجویان و ماجراجویان نژادی شناخته‌شده و محبوب باشند.</p>
 <p>در نهایت، تفلینگ‌ها نژادی هستند که داستانشان بیش از هر چیز درباره هویت، انتخاب و سرنوشت است. بعضی از آن‌ها به دنبال کشف رازهای گذشته خانواده خود هستند، بعضی می‌خواهند از میراث اهریمنی‌شان فاصله بگیرند و برخی نیز با افتخار قدرت و تفاوت خود را می‌پذیرند. برای یک تفلینگ، گذشته ممکن است از پیش نوشته شده باشد، اما آینده چیزی است که خودش انتخاب می‌کند.</p>
 </article>
-<article id="halflingPage" hidden><img id="halflingBig" src="asset-12acf56c.jpg" alt="هفلینگ زره‌پوش در کنار یک انسان در جنگل">
+<article id="halflingPage" hidden><img loading="lazy" decoding="async" id="halflingBig" src="asset-12acf56c.jpg" alt="هفلینگ زره‌پوش در کنار یک انسان در جنگل">
 <h2>هفلینگ (Halfling)</h2>
 <p><strong>هفلینگ‌ها نژادی کوچک‌اندام، خوش‌قلب و کنجکاو</strong></p>
 <p>هفلینگ‌ها نژادی کوچک‌اندام، خوش‌قلب و کنجکاو هستند که به خاطر چابکی، شجاعت و خوش‌شانسی عجیبشان در دنیای Dungeons &amp; Dragons شناخته می‌شوند. آن‌ها از نظر ظاهری شباهت زیادی به انسان‌ها دارند، اما جثه‌ای کوچک‌تر داشته و معمولاً حدود ۹۰ سانتی‌متر قد دارند. هفلینگ‌ها اغلب پاهایی پرمو، چهره‌هایی دوستانه و ظاهری ساده و صمیمی دارند که آن‌ها را به‌راحتی از دیگر نژادها متمایز می‌کند.</p>
@@ -619,7 +621,7 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
 <p>در نهایت، هفلینگ‌ها ثابت می‌کنند که برای داشتن شجاعت، قدرت یا تأثیرگذاری، نیازی به جثه‌ای بزرگ نیست. آن‌ها شاید کوچک‌ترین افراد یک گروه ماجراجو باشند، اما با هوش، چابکی، خوش‌شانسی و اراده خود می‌توانند در سخت‌ترین شرایط نیز نقش مهمی ایفا کنند. برای یک هفلینگ، اندازه بدن هرگز تعیین‌کننده بزرگی شخصیت و قهرمانی او نیست.</p>
 </article>
 <article id="orcPage" hidden>
-<img id="orcBig" src="asset-9d50a680.jpg" alt="اورک">
+<img loading="lazy" decoding="async" id="orcBig" src="asset-9d50a680.jpg" alt="اورک">
 <h2>اورک (Orc)</h2>
 <p><strong>اورک‌ها نژادی قدرتمند، تنومند و جنگجو</strong></p>
 <p>اورک‌ها نژادی قدرتمند، تنومند و جنگجو هستند که به‌خاطر نیروی بدنی فوق‌العاده، استقامت بالا و ظاهر خشنشان در دنیای Dungeons &amp; Dragons شناخته می‌شوند. آن‌ها معمولاً بدنی عضلانی، دندان‌های نیش برجسته، گوش‌هایی نوک‌تیز و پوستی به رنگ سبز، خاکستری یا سبز تیره دارند. جثه بزرگ و چهره خشن آن‌ها باعث می‌شود در نگاه اول موجوداتی ترسناک به نظر برسند، اما شخصیت و رفتارشان می‌تواند از فردی به فرد دیگر تفاوت زیادی داشته باشد.</p>
@@ -630,7 +632,7 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
 
 </article>
 <div id="classList" hidden style="max-width:640px;margin:0 auto 16px"><div class="races"><a class="elfCard fighter" href="fighter.html"><strong>فایتر <bdi dir="ltr">(Fighter)</bdi></strong><span>فایترها جنگجویانی ماهر و آموزش‌دیده هستند</span></a><a class="elfCard bard" href="bard.html"><strong>بارد <bdi dir="ltr">(Bard)</bdi></strong><span>باردها هنرمندانی سخنور و جادوگرانی قدرتمند هستند.</span></a></div></div><div id="raceList" hidden style="max-width:640px;margin:0 auto 16px"><div class="races"><a class="elfCard" href="elf.html"><strong>الف‌ها <bdi dir="ltr">(Elf)</bdi></strong><span>یکی از کهن‌ترین نژادهای دانجنز اند دراگونز هستند.</span><small>تصویر: <bdi dir="ltr">mathiaarkoniel.com</bdi></small></a><a class="elfCard dwarf" href="dwarf.html"><strong>دورف <bdi dir="ltr">(Dwarf)</bdi></strong><span>فرزندان کوهستان، استادان آهن و وارثان پادشاهی‌های باستانی</span></a><a class="elfCard dragon" href="dragonborn.html"><strong>درگن‌بورن <bdi dir="ltr">(Dragonborn)</bdi></strong><span>وارثان اژدهایان، حاملان قدرت عناصر و فرزندان غرور باستانی</span></a>
-<a class="elfCard human" href="human.html"><strong>انسان <bdi dir="ltr">(Human)</bdi></strong><span>در دانجنز اند دراگونز</span></a><a class="elfCard tiefling" href="tiefling.html"><strong>تفلینگ <bdi dir="ltr">(Tiefling)</bdi></strong><span>تفلینگ‌ها نژادی انسان‌نما با میراثی اهریمنی</span></a><a class="elfCard halfling" href="halfling.html"><strong>هفلینگ <bdi dir="ltr">(Halfling)</bdi></strong><span>هفلینگ‌ها نژادی کوچک‌اندام، خوش‌قلب و کنجکاو</span></a><a class="elfCard orc" href="orc.html"><strong>اورک <bdi dir="ltr">(Orc)</bdi></strong><span>اورک‌ها نژادی قدرتمند، تنومند</span></a></div></div><article id="elfPage" hidden><img id="elfBig" src="asset-41750949.jpg" alt="یک الف کمان‌دار">
+<a class="elfCard human" href="human.html"><strong>انسان <bdi dir="ltr">(Human)</bdi></strong><span>در دانجنز اند دراگونز</span></a><a class="elfCard tiefling" href="tiefling.html"><strong>تفلینگ <bdi dir="ltr">(Tiefling)</bdi></strong><span>تفلینگ‌ها نژادی انسان‌نما با میراثی اهریمنی</span></a><a class="elfCard halfling" href="halfling.html"><strong>هفلینگ <bdi dir="ltr">(Halfling)</bdi></strong><span>هفلینگ‌ها نژادی کوچک‌اندام، خوش‌قلب و کنجکاو</span></a><a class="elfCard orc" href="orc.html"><strong>اورک <bdi dir="ltr">(Orc)</bdi></strong><span>اورک‌ها نژادی قدرتمند، تنومند</span></a></div></div><article id="elfPage" hidden><img loading="lazy" decoding="async" id="elfBig" src="asset-41750949.jpg" alt="یک الف کمان‌دار">
 <h2>الف (Elf)</h2>
 <p><strong>فرزندان جادو، وارثان جاودانگی و نگهبانان اسرار جهان</strong></p>
 <p>الف‌ها یکی از کهن‌ترین نژادهای جهان دانجنز اند دراگونز هستند؛ موجوداتی با ظاهری ظریف، گوش‌های نوک‌تیز، عمر بسیار طولانی و پیوندی عمیق با جادو و طبیعت. آن‌ها در مقایسه با انسان‌ها با سرعت کمتری زندگی می‌کنند و قرن‌ها فرصت دارند تا هنر، دانش و مهارت‌های خود را پرورش دهند.</p>
@@ -989,7 +991,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(ca
 </div>
 <div class="bookGrid" id="bookGrid"></div>
 </section>
-<section id="dicebox" hidden><img alt="تاس بیست‌وجهی روی برگه‌ی کاراکتر" src="asset-609401fe.jpg" style="display:block;width:100%;height:auto;border-radius:12px;margin-bottom:8px">
+<section id="dicebox" hidden><img loading="lazy" decoding="async" alt="تاس بیست‌وجهی روی برگه‌ی کاراکتر" src="asset-609401fe.jpg" style="display:block;width:100%;height:auto;border-radius:12px;margin-bottom:8px">
 <p>روی شکل تاس بزن تا اضافه بشه، یا تعدادش رو بنویس.</p>
 <div id="dicePresets" aria-label="پرسیت‌های سریع">
 <button type="button" data-preset="20">1d20</button>
@@ -1088,7 +1090,7 @@ const shape=(s,v)=>has3d?`<span class="die d${s} ${faces3d[s](v)}"></span>`:`<sv
 function trapezohedron(){const T=THREE,h=1.2*(1-Math.cos(Math.PI/5))/(1+Math.cos(Math.PI/5)),v=i=>{i%=10;const a=i*Math.PI/5;return new T.Vector3(Math.cos(a),i%2?-h:h,Math.sin(a))},pts=[];
 for(let k=0;k<10;k++){const apex=new T.Vector3(0,k%2?-1.2:1.2,0);for(const [a,b] of [[v(k),v(k+1)],[v(k+1),v(k+2)]]){const out=new T.Vector3().subVectors(a,apex).cross(new T.Vector3().subVectors(b,apex)).dot(a)>0;pts.push(apex,out?a:b,out?b:a)}}
 const g=new T.BufferGeometry().setFromPoints(pts);g.computeVertexNormals();return g}
-try{const T=THREE,r=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));r.setSize(512,512);let css='';
+try{const T=THREE,r=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));r.setSize(256,256);let css='';
 const cfg={4:[new T.TetrahedronGeometry(1.42),'#178a4c'],6:[new T.BoxGeometry(1.42,1.42,1.42),'#c42828'],8:[new T.OctahedronGeometry(1.26),'#6f35c4'],10:[trapezohedron(),'#d06a12'],12:[new T.DodecahedronGeometry(1.22),'#a82d72'],20:[new T.IcosahedronGeometry(1.22),'#2456c0'],100:[trapezohedron(),'#0f7d86']};
 for(const s in cfg){let [g,color]=cfg[s];if(g.index)g=g.toNonIndexed();g.computeVertexNormals();
 const p=g.attributes.position,nm=g.attributes.normal,n0=new T.Vector3().fromBufferAttribute(nm,0),face=[];
@@ -1139,7 +1141,7 @@ texes[t]=new T.CanvasTexture(k)}return texes[t]};
 const setLabels=v=>planes.forEach((m,i)=>{m.material.map=tex((v-1+i*(s==100?10:1))%s+1);m.material.needsUpdate=true});
 const cam=new T.OrthographicCamera(-1.42,1.42,1.42,-1.42,.1,10);cam.position.z=5;const made={};
 const make=v=>{if(!made[v]){setLabels(v);planes[0].visible=true;mesh.quaternion.copy(q);r.render(scene,cam);
-const S=512;const cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=cv.height=S;x.drawImage(r.domElement,0,0,S,S);
+const S=256;const cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=cv.height=S;x.drawImage(r.domElement,0,0,S,S);
 x.globalCompositeOperation='source-atop';
 // micro glitter
 for(let i=0;i<1100;i++){const gold=i%5===0;x.fillStyle=gold?`rgba(255,214,110,${.15+Math.random()*.45})`:`rgba(255,255,255,${.08+Math.random()*.32})`;x.beginPath();x.arc(Math.random()*S,Math.random()*S,Math.random()*(gold?1.8:1.1)+.2,0,7);x.fill()}
@@ -1166,9 +1168,10 @@ og.addColorStop(0,'rgba(240,193,77,.14)');og.addColorStop(1,'rgba(0,0,0,0)');o.f
 const st=document.createElement('style');st.textContent=`.die.v${s}_${v}{background-image:url(${out.toDataURL('image/png')})}`;document.head.append(st);made[v]=1}return `v${s}_${v}`;
 };
 faces3d[s]=make;setLabels(+s);planes[0].visible=false;
+let cache;Object.defineProperty(strips,s,{get:()=>{if(cache)return cache;setLabels(+s);planes[0].visible=false;
 const strip=document.createElement('canvas'),sx=strip.getContext('2d'),axis=new T.Vector3(1,.6,.35).normalize();strip.width=24*192;strip.height=192;
 for(let i=0;i<24;i++){mesh.quaternion.setFromAxisAngle(axis,i/24*Math.PI*2).multiply(q);r.render(scene,cam);sx.drawImage(r.domElement,i*192,0,192,192)}
-strips[s]=strip.toDataURL('image/webp',0.85);
+return cache=strip.toDataURL('image/webp',0.85);}});
 }
 has3d=true}catch(e){}
 const count=s=>Math.min(1000,Math.max(0,parseInt($('#c'+s).value)||0));
