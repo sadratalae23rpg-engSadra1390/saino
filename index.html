@@ -286,21 +286,19 @@ nav button[data-t=comics]{font-size:.8rem;padding-inline:1px;overflow:hidden;whi
 .share{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:700}
 .shareNote{font-size:.75rem;opacity:.8;margin:4px 0}
 #shareMsg{min-height:1.4em;font-size:.8rem;margin:0}
-#page[data-h="#class"]{color:#fff3d6;background:radial-gradient(ellipse 100% 45% at 50% 0,rgba(255,214,100,.75),transparent 70%),linear-gradient(115deg,transparent 40%,rgba(242,193,78,.45) 50%,transparent 60%),radial-gradient(ellipse 90% 40% at 0 100%,rgba(242,193,78,.55),transparent 70%),linear-gradient(170deg,#1d4fc0,#0b2470 50%,#050f3a)!important}
+#page[data-h="#class"]{color:#fff3d6;background:radial-gradient(ellipse 100% 45% at 50% 0,rgba(255,196,110,.6),transparent 70%),radial-gradient(ellipse 90% 45% at 50% 100%,rgba(235,120,45,.45),transparent 70%),linear-gradient(170deg,#8a4b2a,#54291a 50%,#2a140d)!important}
 #page[data-h="#class"] #ptitle{color:#ffe7a3;text-shadow:0 2px 8px #000}
-#page[data-h="#class"] #pempty{background:rgba(5,15,58,.7);border:1px solid #f2c14e;border-radius:12px;padding:10px}
-.elfCard.fighter{background:#0b2470}
+#page[data-h="#class"] #pempty{background:rgba(42,20,13,.75);border:1px solid #f2c14e;border-radius:12px;padding:10px}
+.elfCard.fighter{background:#2b3540}
 .elfCard.fighter::before{background-image:url(asset-22c4f1a1.jpg);background-color:#fff}
 #classList .races{flex-wrap:wrap}
 #classList .races .elfCard{width:180px;margin:14px 0 0;padding:8px 8px 10px}
 #classList .elfCard::before{aspect-ratio:700/954;background-size:contain;border-radius:10px}
 #classList .elfCard strong{font-size:1.25rem}
 #classList .elfCard span{font-size:.68rem}
-.elfCard.bard{background:#0b2470}
+.elfCard.bard{background:#43145c}
 .elfCard.bard::before{background-image:url(asset-16649b61.webp)}
-.elfCard.barbarian{background:#0b2470}
-.elfCard.barbarian::before{background-image:url(asset-c94db59c.webp);background-color:#fff}
-.elfCard.barbarian{background:#0b2470}
+.elfCard.barbarian{background:#5c100c}
 .elfCard.barbarian::before{background-image:url(asset-7bc952de.webp);background-color:#fff}
 #elfBig{display:block;width:100%;border:2px solid #f2c14e;border-radius:14px;max-height:70vh;margin:0 auto;filter:drop-shadow(0 0 18px rgba(255,223,138,.55))}
 #elfPage li{border:0}
@@ -358,6 +356,10 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
 
 #classList .races{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
 #classList .races .elfCard{width:auto;max-width:none;min-width:0}
+.photoBtn{display:block;width:max-content;margin:12px auto 0;padding:8px 20px;border:2px solid var(--gold);border-radius:12px;font-weight:700;cursor:pointer}
+#photoMsg{min-height:1.4em;margin:0;text-align:center;font-size:.8rem}
+.findAvatar{display:block;width:80px;height:80px;border-radius:50%;margin:8px auto;border:2px solid #f2c14e}
+.findAvatar[hidden]{display:none}
 </style>
 <div id="topBar"><button type="button" class="profile-btn" aria-label="پروفایل" onclick="location.hash='login'"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:100%;fill:currentColor;stroke:none"><circle cx="12" cy="7" r="5"/><path d="M2 23c0-6 4.500-9 10-9s10 3 10 9z"/></svg></button><h1 class="brand" dir="ltr">INQUISITORS</h1></div>
 <button id="burger" aria-label="منو" aria-expanded="false">☰</button>
@@ -635,8 +637,8 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
 <p>در نهایت، اورک‌ها نژادی هستند که نباید تنها با ظاهر خشن یا گذشته جنگجویانه‌شان قضاوت شوند. یک اورک می‌تواند جنگجویی بی‌رحم، محافظی وفادار، ماجراجویی کنجکاو یا حتی فردی صلح‌طلب باشد که به دنبال زندگی آرام است. آنچه یک اورک را تعریف می‌کند، نه اندازه بدن و نه نژاد او، بلکه باورها، انتخاب‌ها و مسیری است که برای زندگی خود برمی‌گزیند.</p>
 
 </article>
-<div id="classList" hidden style="max-width:640px;margin:0 auto 16px"><div class="races"><a class="elfCard fighter" href="fighter.html"><strong>فایتر <bdi dir="ltr">(Fighter)</bdi></strong><span>فایترها جنگجویانی ماهر و آموزش‌دیده هستند</span></a><a class="elfCard bard" href="bard.html"><strong>بارد <bdi dir="ltr">(Bard)</bdi></strong><span>باردها هنرمندانی سخنور و جادوگرانی قدرتمند هستند.</span></a><a class="elfCard barbarian" href="barbarian.html"><strong>باربارین <bdi dir="ltr">(Barbarian)</bdi></strong><span>جنگجویانی نیرومند و سرسخت</span></a><a class="elfCard barbarian" href="barbarian.html"><strong>باربارین <bdi dir="ltr">(Barbarian)</bdi></strong><span>جنگجویانی نیرومند و سرسخت</span></a></div></div><div id="raceList" hidden style="max-width:640px;margin:0 auto 16px"><div class="races"><a class="elfCard" href="elf.html"><strong>الف‌ها <bdi dir="ltr">(Elf)</bdi></strong><span>یکی از کهن‌ترین نژادهای دانجنز اند دراگونز هستند.</span><small>تصویر: <bdi dir="ltr">mathiaarkoniel.com</bdi></small></a><a class="elfCard dwarf" href="dwarf.html"><strong>دورف <bdi dir="ltr">(Dwarf)</bdi></strong><span>فرزندان کوهستان، استادان آهن و وارثان پادشاهی‌های باستانی</span></a><a class="elfCard dragon" href="dragonborn.html"><strong>درگن‌بورن <bdi dir="ltr">(Dragonborn)</bdi></strong><span>وارثان اژدهایان، حاملان قدرت عناصر و فرزندان غرور باستانی</span></a>
-<a class="elfCard human" href="human.html"><strong>انسان <bdi dir="ltr">(Human)</bdi></strong><span>در دانجنز اند دراگونز</span></a><a class="elfCard tiefling" href="tiefling.html"><strong>تفلینگ <bdi dir="ltr">(Tiefling)</bdi></strong><span>تفلینگ‌ها نژادی انسان‌نما با میراثی اهریمنی</span></a><a class="elfCard halfling" href="halfling.html"><strong>هفلینگ <bdi dir="ltr">(Halfling)</bdi></strong><span>هفلینگ‌ها نژادی کوچک‌اندام، خوش‌قلب و کنجکاو</span></a><a class="elfCard orc" href="orc.html"><strong>اورک <bdi dir="ltr">(Orc)</bdi></strong><span>اورک‌ها نژادی قدرتمند، تنومند</span></a></div></div><article id="elfPage" hidden><img loading="lazy" decoding="async" id="elfBig" src="asset-41750949.jpg" alt="یک الف کمان‌دار">
+<div id="classList" hidden style="max-width:640px;margin:0 auto 16px"><div class="races"><a class="elfCard fighter" href="fighter.html"><strong>فایتر <bdi dir="ltr">(Fighter)</bdi></strong><span>فایترها جنگجویانی ماهر و آموزش‌دیده هستند</span></a><a class="elfCard bard" href="bard.html"><strong>بارد <bdi dir="ltr">(Bard)</bdi></strong><span>باردها هنرمندانی سخنور و جادوگرانی قدرتمند هستند.</span></a><a class="elfCard barbarian" href="barbarian.html"><strong>باربارین <bdi dir="ltr">(Barbarian)</bdi></strong><span>جنگجویانی نیرومند و سرسخت</span></a></div></div><div id="raceList" hidden style="max-width:640px;margin:0 auto 16px"><div class="races"><a class="elfCard" href="elf.html"><strong>الف‌ها <bdi dir="ltr">(Elf)</bdi></strong><span>یکی از کهن‌ترین نژادهای دانجنز اند دراگونز هستند.</span><small>تصویر: <bdi dir="ltr">mathiaarkoniel.com</bdi></small></a><a class="elfCard dwarf" href="dwarf.html"><strong>دورف <bdi dir="ltr">(Dwarf)</bdi></strong><span>فرزندان کوهستان، استادان آهن و وارثان پادشاهی‌های باستانی</span></a><a class="elfCard dragon" href="dragonborn.html"><strong>درگن‌بورن <bdi dir="ltr">(Dragonborn)</bdi></strong><span>وارثان اژدهایان، حاملان قدرت عناصر و فرزندان غرور باستانی</span></a>
+<a class="elfCard human" href="human.html"><strong>انسان <bdi dir="ltr">(Human)</bdi></strong><span>در دانجنز اند دراگونز</span></a><a class="elfCard tiefling" href="tiefling.html"><strong>تفلینگ <bdi dir="ltr">(Tiefling)</bdi></strong><span>تفلینگ‌ها نژادی انسان‌نما با میراثی اهریمنی</span></a><a class="elfCard halfling" href="halfling.html"><strong>هفلینگ <bdi dir="ltr">(Halfling)</bdi></strong><span>هفلینگ‌ها نژادی کوچک‌اندام، خوش‌قلب و کنجکاو</span></a><a class="elfCard orc" href="orc.html"><strong>اورک <bdi dir="ltr">(Orc)</bdi></strong><span>اورک‌ها نژادی قدرتمند، تنومند</span></a><a class="elfCard aasimar" href="aasimar.html"><strong>آسیمار <bdi dir="ltr">(Aasimar)</bdi></strong><span>حاملان نور آسمانی</span><small>تصویر: <bdi dir="ltr">AA 2021</bdi></small></a></div></div><article id="elfPage" hidden><img loading="lazy" decoding="async" id="elfBig" src="asset-41750949.jpg" alt="یک الف کمان‌دار">
 <h2>الف (Elf)</h2>
 <p><strong>فرزندان جادو، وارثان جاودانگی و نگهبانان اسرار جهان</strong></p>
 <p>الف‌ها یکی از کهن‌ترین نژادهای جهان دانجنز اند دراگونز هستند؛ موجوداتی با ظاهری ظریف، گوش‌های نوک‌تیز، عمر بسیار طولانی و پیوندی عمیق با جادو و طبیعت. آن‌ها در مقایسه با انسان‌ها با سرعت کمتری زندگی می‌کنند و قرن‌ها فرصت دارند تا هنر، دانش و مهارت‌های خود را پرورش دهند.</p>
@@ -729,6 +731,9 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
         <span id="userEmail"></span>
       </div>
     </section>
+    <label class="photoBtn">عکس پروفایل بذار<input id="photoInput" type="file" accept="image/*" hidden></label>
+    <p class="shareNote">عکس چهره یا عکس شخصی نذار؛ عکس شخصیتت رو بذار. اگه پروفایلت توی جستجو دیده بشه، عکس هم دیده می‌شه.</p>
+    <p id="photoMsg" role="status"></p>
     <div class="char-row">
       <label>نام شخصیت<input id="charName" type="text" maxlength="60" placeholder="اسمش چیه؟"></label>
       <label>مولتی‌ورس<input id="charVerse" type="text" maxlength="80" placeholder="از کجا اومده؟"></label>
@@ -846,6 +851,43 @@ const publish = async () => {
   }
 };
 el('share').addEventListener('change', publish);
+el('photoInput').addEventListener('change', async () => {
+  const user = auth.currentUser;
+  const file = el('photoInput').files[0];
+  el('photoInput').value = '';
+  if (!user || !file) return;
+  say('photoMsg', 'دارم عکس رو آماده می‌کنم…');
+  try {
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 256;
+    const side = Math.min(image.naturalWidth, image.naturalHeight);
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, 256, 256);
+    context.drawImage(image, (image.naturalWidth - side) / 2, (image.naturalHeight - side) / 2, side, side, 0, 0, 256, 256);
+    URL.revokeObjectURL(url);
+    const photo = canvas.toDataURL('image/jpeg', 0.8);
+    await setDoc(doc(db, 'avatars', user.uid), { photo });
+    el('userPhoto').src = photo;
+    el('userPhoto').hidden = false;
+    say('photoMsg', 'عکس ذخیره شد ✓');
+  } catch (error) {
+    console.error(error);
+    say('photoMsg', 'عکس ذخیره نشد. یه عکس دیگه یا VPN رو امتحان کن.');
+  }
+});
+const loadPhoto = async (uid, img) => {
+  try {
+    const snap = await getDoc(doc(db, 'avatars', uid));
+    if (snap.exists()) { img.src = snap.data().photo; img.hidden = false; }
+  } catch (error) {
+    console.error(error);
+  }
+};
 fields.forEach((id) => el(id).addEventListener('input', () => {
   if (!el('share').checked) return;
   clearTimeout(timer);
@@ -891,7 +933,12 @@ el('findForm').addEventListener('submit', async (event) => {
       verse.textContent = 'مولتی‌ورس: ' + (d.verse || '—');
       const story = document.createElement('p');
       story.textContent = d.story || 'هنوز پیشینه‌ای ننوشته.';
-      card.append(title, verse, story);
+      const avatar = document.createElement('img');
+      avatar.alt = '';
+      avatar.hidden = true;
+      avatar.className = 'findAvatar';
+      loadPhoto(item.id, avatar);
+      card.append(title, avatar, verse, story);
       el('findList').append(card);
     });
   } catch (error) {
@@ -910,6 +957,8 @@ onAuthStateChanged(auth, (user) => {
     el(id).value = saved;
   });
   loadShared(user);
+  say('photoMsg', '');
+  if (user) loadPhoto(user.uid, el('userPhoto'));
   el('storyMsg').textContent = '';
   googleButton.hidden = !!user;
   backSignedOut.hidden = !!user;
@@ -1335,4 +1384,6 @@ if(bookGrid){
     downloadBook(b, btn);
   });
 }
-</script></body></html>
+</script><style id="warm-bg">#page:has(#raceList:not([hidden])){background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(190,230,120,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(90,170,70,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#2f6b34,#173f22 52%,#08190d)!important;background-attachment:fixed!important}#page[data-h="#class"]{background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(255,196,100,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(240,110,40,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#9a4f28,#5c2a18 52%,#2a110a)!important;background-attachment:fixed!important}#page:has(#elfPage:not([hidden])){background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(214,220,110,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(214,140,50,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#3f6030,#24361c 52%,#141a0c)!important;background-attachment:fixed!important}#page:has(#dwarfPage:not([hidden])){background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(255,160,60,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(240,95,25,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#7a3d17,#43210f 52%,#1f0f07)!important;background-attachment:fixed!important}#page:has(#dragonPage:not([hidden])){background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(255,130,50,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(245,70,20,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#80230f,#461007 52%,#1e0603)!important;background-attachment:fixed!important}#page:has(#humanPage:not([hidden])){background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(255,170,140,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(224,105,80,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#7c3b48,#47202a 52%,#1f0d12)!important;background-attachment:fixed!important}#page:has(#tieflingPage:not([hidden])){background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(255,100,80,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(235,60,40,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#70142a,#3c0a18 52%,#1a0409)!important;background-attachment:fixed!important}#page:has(#halflingPage:not([hidden])){background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(240,215,90,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(220,135,40,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#6a5a1e,#3c3210 52%,#1c1707)!important;background-attachment:fixed!important}#page:has(#orcPage:not([hidden])){background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(180,200,90,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(190,110,40,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#4a5220,#2a2e12 52%,#141408)!important;background-attachment:fixed!important}</style>
+<style id="aasimar-card">.elfCard.aasimar{background:#4d3514}#raceList .elfCard.aasimar::before{background-image:url(aasimar-card.jpg);background-size:cover;background-position:center}</style>
+</body></html>
