@@ -360,6 +360,112 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
 #photoMsg{min-height:1.4em;margin:0;text-align:center;font-size:.8rem}
 .findAvatar{display:block;width:80px;height:80px;border-radius:50%;margin:8px auto;border:2px solid #f2c14e}
 .findAvatar[hidden]{display:none}
+.vpnNote{margin:8px auto;padding:6px 10px;max-width:420px;border:1px solid #f2c14e;border-radius:10px;font-size:.8rem;font-weight:700;text-align:center}
+#findList details{position:relative;margin-top:14px;padding:0 0 4px;overflow:hidden;border:2px solid #f2c14e;border-radius:18px;background:linear-gradient(150deg,#1a47c4,#0a1d66 55%,#040d38);color:#fff;box-shadow:0 0 16px rgba(242,193,78,.4);animation:cardIn .45s ease both}
+#findList details:nth-child(2){animation-delay:.08s}#findList details:nth-child(3){animation-delay:.16s}
+#findList details::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%) no-repeat -200% 0/220% 100%;animation:shine 3.5s ease-in-out infinite}
+#findList summary{display:flex;align-items:center;gap:12px;padding:12px;list-style:none;font:400 1.4rem/1.5 Lalezar,Vazirmatn,sans-serif;color:#ffdf8a}
+#findList summary::-webkit-details-marker{display:none}
+#findList summary::before{content:'🎲';flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:2px solid #f2c14e;background:#030b33}
+#findList summary:has(.findAvatar:not([hidden]))::before{display:none}
+#findList summary .findAvatar{flex:none;width:58px;height:58px;margin:0;box-shadow:0 0 12px rgba(242,193,78,.8)}
+#findList summary::after{content:'▼';margin-inline-start:auto;font-size:.8rem;transition:transform .25s}
+#findList details[open] summary::after{transform:rotate(180deg)}
+#findList details:active{transform:scale(.98)}
+#findList details p{margin:0 12px 10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.95);color:#081d66;animation:cardIn .3s ease both}
+#findList details p:first-of-type{background:linear-gradient(90deg,#ffe7a3,#f2c14e);font-weight:700}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1}}
+@keyframes shine{0%,55%{background-position:200% 0}100%{background-position:-100% 0}}
+@media(prefers-reduced-motion:reduce){#findList details,#findList details::after,#findList details p{animation:none}}
+#findList summary::after{content:'‹';font-size:1.6rem}
+#playerBox{box-sizing:border-box;width:min(92vw,440px);max-height:86vh;overflow-y:auto;padding:18px;border:2px solid #f2c14e;border-radius:22px;color:#fff;text-align:center;background:radial-gradient(ellipse 100% 35% at 50% 0,rgba(242,193,78,.45),transparent 70%),linear-gradient(170deg,#1a47c4,#0a1d66 45%,#030b33);box-shadow:0 0 30px rgba(242,193,78,.55);font:inherit}
+#playerBox[open]{animation:cardIn .35s ease}
+#playerBox::backdrop{background:rgba(1,4,20,.75);backdrop-filter:blur(4px)}
+.pbClose{position:absolute;top:10px;left:10px;width:38px;height:38px;border-radius:50%;border:1px solid #f2c14e;background:#030b33;color:#ffdf8a}
+.pbPic{display:grid;place-items:center;width:140px;height:140px;margin:8px auto;overflow:hidden;border-radius:50%;border:4px solid #f2c14e;background:#030b33;font-size:4rem;box-shadow:0 0 24px rgba(242,193,78,.8)}
+.pbPic img{width:100%;height:100%;object-fit:cover}
+#playerBox h2{margin:6px 0;font:400 2rem/1.5 Lalezar,Vazirmatn,sans-serif;color:#ffdf8a;overflow-wrap:anywhere}
+#playerBox h3{margin:16px 0 6px;color:#ffdf8a;text-align:right;border-bottom:1px solid #f2c14e}
+.pbVerse{display:inline-block;margin:0;padding:4px 14px;border-radius:99px;background:linear-gradient(90deg,#ffe7a3,#f2c14e);color:#081d66;font-weight:700;overflow-wrap:anywhere}
+.pbStory{margin:0;padding:12px;border-radius:12px;background:rgba(255,255,255,.95);color:#081d66;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere}
+#findList details p:nth-of-type(2){display:none}
+#findList details[open]::before{content:'دوباره بزن تا پروفایل کامل باز شه';display:block;position:absolute;bottom:2px;inset-inline:0;text-align:center;font-size:.65rem;color:#ffdf8a}
+#findList details[open]{padding-bottom:22px;cursor:pointer}
+#playerBox{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;border-radius:0;padding:18px max(18px,calc(50% - 240px))}
+.pbClose{position:static;display:block;width:auto;height:auto;padding:6px 16px;border-radius:99px}
+.pbFriend{min-height:130px;margin-top:14px}
+.seal{display:inline-flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:#ffdf8a;font:inherit;cursor:pointer}
+.seal span{display:grid;place-items:center;width:86px;height:86px;border-radius:50%;font-size:2.4rem;background:radial-gradient(circle at 35% 30%,#7b3fd1,#2a1466 65%,#120a35);border:4px double #f2c14e;box-shadow:0 0 22px rgba(255,110,160,.8),inset 0 0 14px rgba(0,0,0,.6);animation:pulse 2s ease-in-out infinite}
+.seal:active span{transform:scale(.9)}
+.seal:disabled span{animation:none;filter:saturate(.6)}
+.invite{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:12px;border:1px solid #f2c14e;background:#0a1d66;color:#fff}
+.invite b{flex:1;min-width:0;overflow-wrap:anywhere}
+.invite button{border-radius:8px;border:0;padding:4px 10px;background:#f2c14e;color:#081d66;font-weight:700}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.seal span{animation:none}}
+#findList details p:nth-of-type(n+2){display:none}
+.pbFriend{position:absolute;top:12px;left:14px;min-height:0;margin:0}
+.seal{gap:2px;max-width:96px;font-size:.65rem;line-height:1.5}
+.seal span{width:48px;height:48px;border:1px solid #f2c14e;background:#0a1d66;box-shadow:none;animation:none}
+.seal img{width:26px;height:auto}
+.aboutBox{display:block;margin-top:12px;font-weight:700}
+#about{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.pbFriend{top:72px;left:26px}
+.seal{max-width:80px}
+.seal span{width:52px;height:52px;border:0;background:none;overflow:hidden}
+.seal span img{width:100%;height:100%;border-radius:50%}
+.pbRow{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+.pbRow .pbVerse{min-width:0}
+.pbRow .pbFriend{position:static;flex:none;margin:0;min-height:0}
+.pbRow .seal{max-width:72px;font-size:.6rem}
+.pbRow .seal span{width:46px;height:46px}
+#playerBox .pbClose{position:absolute;top:12px;right:14px;left:auto}
+#playerBox .pbPic{margin-top:0}
+#playerBox{padding-top:12px}
+.pbRow .pbFriend{order:-1}
+.pbRow .pbVerse{flex:1;padding:14px 16px;border-radius:16px;font-size:1.15rem;line-height:1.8}
+.pbRow .pbFriend{position:relative;top:-14px}
+.pbRow .pbVerse{padding:20px 18px;font-size:1.3rem}
+.pbNameRow{position:relative;display:flex;align-items:center;justify-content:center;min-height:76px;padding:0 84px}
+.pbNameRow h2{min-width:0}
+#playerBox .pbNameRow .pbFriend{position:absolute;right:-18px;top:50%;transform:translateY(-50%);margin:0;min-height:0}
+.pbNameRow .seal{max-width:70px;font-size:.55rem}
+.pbNameRow .seal span{width:46px;height:46px}
+#playerBox .pbRow .pbVerse{box-sizing:border-box;width:100%;flex:1;padding:6px 16px;font-size:1.05rem;border-radius:12px}
+#playerBox .pbNameRow .pbFriend{left:auto;right:-5px;width:66px;text-align:center}
+.friendsBox{margin-top:16px;padding:14px;border:2px solid #f2c14e;border-radius:18px;background:linear-gradient(160deg,#5c1746,#2a0a3a);color:#fff;box-shadow:0 0 16px rgba(255,110,160,.35);text-align:right}
+.friendsBox h3{margin:0;text-align:center;color:#ffdf8a}
+.friendsBox summary{margin-top:10px;font-size:.8rem;cursor:pointer}
+.invite{flex-wrap:wrap}
+.hasNew{position:relative}
+#burger.hasNew{position:fixed}
+.hasNew::after{content:'';position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#ff2e4d;border:2px solid #fff}
+.safety{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.safety button{padding:6px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:inherit;font-size:.8rem}
+.safety div{width:100%}.safety textarea{box-sizing:border-box;width:100%;margin-bottom:6px;border-radius:12px;padding:8px;font:inherit}
+.meBox{margin-top:16px;padding:14px;border:2px solid #f2c14e;border-radius:18px;background:rgba(30,3,6,.6);box-shadow:0 0 18px rgba(242,193,78,.35);color:#fff;text-align:right}
+.meBox h3,.charTitle{margin:0;text-align:center;color:#ffdf8a}
+.charTitle{margin-top:18px}
+.meBox label{display:block;margin-top:10px;font-size:.85rem;font-weight:700;color:#ffdf8a}
+.meBox input,.meBox select,#playerBox .pbMine{white-space:pre-wrap}
+.meBox input,.meBox select,.meBox textarea{display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:8px 12px;border:1px solid #a8762a;border-radius:12px;background:#3d0c10;color:#fff3d6;font:inherit;font-weight:400}
+.meBox #about{background:#3d0c10;color:#fff3d6}
+#playerBox .pbMine{margin-bottom:8px}
+nav{gap:5px;padding-inline:5px}
+body:has(#lobby:not([hidden])) header img{display:none}
+body:has(#lobby:not([hidden]))::after{background:radial-gradient(ellipse 90% 40% at 50% 0,rgba(255,196,64,.55),transparent 70%),radial-gradient(ellipse 80% 45% at 100% 100%,rgba(232,120,24,.4),transparent 70%),linear-gradient(165deg,#7a0f16,#3b0509 55%,#8a1a10)!important}
+#lobby .finder{background:rgba(30,3,6,.65);box-shadow:0 0 18px rgba(242,193,78,.35)}
+#lobby #findList details{background:linear-gradient(150deg,#8a141b,#3b0509 60%,#2a0306)}
+#lobby .invite{background:#3d0c10}
+#lobby #findForm button{color:#3b0509}
+#lobby #findList details p{color:#3b0509}
+#playerBox{background:radial-gradient(ellipse 100% 35% at 50% 0,rgba(255,196,64,.55),transparent 70%),radial-gradient(ellipse 90% 40% at 100% 100%,rgba(232,120,24,.45),transparent 70%),linear-gradient(165deg,#7a0f16,#3b0509 55%,#8a1a10)}
+#playerBox .pbClose,#playerBox .pbPic{background:#3b0509}
+#playerBox .pbStory{color:#3b0509}
+#playerBox::backdrop{background:rgba(25,2,4,.8)}
+.hasAvatar{padding:0!important;overflow:hidden}
+.hasAvatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.hasAvatar>:not(img){display:none}
 </style>
 <div id="topBar"><button type="button" class="profile-btn" aria-label="پروفایل" onclick="location.hash='login'"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:100%;fill:currentColor;stroke:none"><circle cx="12" cy="7" r="5"/><path d="M2 23c0-6 4.500-9 10-9s10 3 10 9z"/></svg></button><h1 class="brand" dir="ltr">INQUISITORS</h1></div>
 <button id="burger" aria-label="منو" aria-expanded="false">☰</button>
@@ -638,7 +744,7 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
 
 </article>
 <div id="classList" hidden style="max-width:640px;margin:0 auto 16px"><div class="races"><a class="elfCard fighter" href="fighter.html"><strong>فایتر <bdi dir="ltr">(Fighter)</bdi></strong><span>فایترها جنگجویانی ماهر و آموزش‌دیده هستند</span></a><a class="elfCard bard" href="bard.html"><strong>بارد <bdi dir="ltr">(Bard)</bdi></strong><span>باردها هنرمندانی سخنور و جادوگرانی قدرتمند هستند.</span></a><a class="elfCard barbarian" href="barbarian.html"><strong>باربارین <bdi dir="ltr">(Barbarian)</bdi></strong><span>جنگجویانی نیرومند و سرسخت</span></a><a class="elfCard cleric" href="cleric.html"><strong>کلریک <bdi dir="ltr">(Cleric)</bdi></strong><span>دستِ خدایان در جهان فانیان</span></a><a class="elfCard druid" href="druid.html"><strong>دروید <bdi dir="ltr">(Druid)</bdi></strong><span>نگهبانان طبیعت</span></a><a class="elfCard rogue" href="rogue.html"><strong>روگ <bdi dir="ltr">(Rogue)</bdi></strong><span>استادان سایه</span><small>تصویر: <bdi dir="ltr">McGrath</bdi></small></a><a class="elfCard monk" href="monk.html"><strong>مانک <bdi dir="ltr">(Monk)</bdi></strong><span>استادان تن و روان</span></a><a class="elfCard paladin" href="paladin.html"><strong>پالادین <bdi dir="ltr">(Paladin)</bdi></strong><span>شوالیه‌های سوگند</span></a><a class="elfCard ranger" href="ranger.html"><strong>رنجر <bdi dir="ltr">(Ranger)</bdi></strong><span>شکارچیان مرزهای وحش</span></a><a class="elfCard sorcerer" href="sorcerer.html"><strong>سورسرر <bdi dir="ltr">(Sorcerer)</bdi></strong><span>جادو در خون</span></a><a class="elfCard warlock" href="warlock.html"><strong>وارلاک <bdi dir="ltr">(Warlock)</bdi></strong><span>پیمان‌بستگان</span></a><a class="elfCard wizard" href="wizard.html"><strong>ویزارد <bdi dir="ltr">(Wizard)</bdi></strong><span>استادان دانش</span></a></div></div><div id="raceList" hidden style="max-width:640px;margin:0 auto 16px"><div class="races"><a class="elfCard" href="elf.html"><strong>الف‌ها <bdi dir="ltr">(Elf)</bdi></strong><span>یکی از کهن‌ترین نژادهای دانجنز اند دراگونز هستند.</span><small>تصویر: <bdi dir="ltr">mathiaarkoniel.com</bdi></small></a><a class="elfCard dwarf" href="dwarf.html"><strong>دورف <bdi dir="ltr">(Dwarf)</bdi></strong><span>فرزندان کوهستان، استادان آهن و وارثان پادشاهی‌های باستانی</span></a><a class="elfCard dragon" href="dragonborn.html"><strong>درگن‌بورن <bdi dir="ltr">(Dragonborn)</bdi></strong><span>وارثان اژدهایان، حاملان قدرت عناصر و فرزندان غرور باستانی</span></a>
-<a class="elfCard human" href="human.html"><strong>انسان <bdi dir="ltr">(Human)</bdi></strong><span>در دانجنز اند دراگونز</span></a><a class="elfCard tiefling" href="tiefling.html"><strong>تفلینگ <bdi dir="ltr">(Tiefling)</bdi></strong><span>تفلینگ‌ها نژادی انسان‌نما با میراثی اهریمنی</span></a><a class="elfCard halfling" href="halfling.html"><strong>هفلینگ <bdi dir="ltr">(Halfling)</bdi></strong><span>هفلینگ‌ها نژادی کوچک‌اندام، خوش‌قلب و کنجکاو</span></a><a class="elfCard orc" href="orc.html"><strong>اورک <bdi dir="ltr">(Orc)</bdi></strong><span>اورک‌ها نژادی قدرتمند، تنومند</span></a><a class="elfCard aasimar" href="aasimar.html"><strong>آسیمار <bdi dir="ltr">(Aasimar)</bdi></strong><span>حاملان نور آسمانی</span><small>تصویر: <bdi dir="ltr">AA 2021</bdi></small></a><a class="elfCard gnome" href="gnome.html"><strong>گنوم <bdi dir="ltr">(Gnome)</bdi></strong><span>ذهن‌های بزرگ در قامت‌های کوچک</span></a><a class="elfCard goliath" href="goliath.html"><strong>گلایِث <bdi dir="ltr">(Goliath)</bdi></strong><span>فرزندان غول‌ها</span></a></div></div><article id="elfPage" hidden><img loading="lazy" decoding="async" id="elfBig" src="asset-41750949.jpg" alt="یک الف کمان‌دار">
+<a class="elfCard human" href="human.html"><strong>انسان <bdi dir="ltr">(Human)</bdi></strong><span>در دانجنز اند دراگونز</span></a><a class="elfCard tiefling" href="tiefling.html"><strong>تفلینگ <bdi dir="ltr">(Tiefling)</bdi></strong><span>تفلینگ‌ها نژادی انسان‌نما با میراثی اهریمنی</span></a><a class="elfCard halfling" href="halfling.html"><strong>هفلینگ <bdi dir="ltr">(Halfling)</bdi></strong><span>هفلینگ‌ها نژادی کوچک‌اندام، خوش‌قلب و کنجکاو</span></a><a class="elfCard orc" href="orc.html"><strong>اورک <bdi dir="ltr">(Orc)</bdi></strong><span>اورک‌ها نژادی قدرتمند، تنومند</span></a><a class="elfCard aasimar" href="aasimar.html"><strong>آسیمار <bdi dir="ltr">(Aasimar)</bdi></strong><span>حاملان نور آسمانی</span><small>تصویر: <bdi dir="ltr">AA 2021</bdi></small></a><a class="elfCard gnome" href="gnome.html"><strong>گنوم <bdi dir="ltr">(Gnome)</bdi></strong><span>ذهن‌های بزرگ در قامت‌های کوچک</span></a><a class="elfCard goliath" href="goliath.html"><strong>گلایِث <bdi dir="ltr">(Goliath)</bdi></strong><span>فرزندان غول‌ها</span></a><a class="elfCard aarakocra" href="aarakocra.html"><strong>آراکوکرا <bdi dir="ltr">(Aarakocra)</bdi></strong><span>فرزندان باد</span></a><a class="elfCard bugbear" href="bugbear.html"><strong>باگبر <bdi dir="ltr">(Bugbear)</bdi></strong><span>سایه‌های پشمالو</span></a><a class="elfCard centaur" href="centaur.html"><strong>سنتور <bdi dir="ltr">(Centaur)</bdi></strong><span>دوندگان دشت‌ها</span></a><a class="elfCard changeling" href="changeling.html"><strong>چنجلینگ <bdi dir="ltr">(Changeling)</bdi></strong><span>هزار چهره، یک دل</span></a><a class="elfCard duergar" href="duergar.html"><strong>دوئرگار <bdi dir="ltr">(Duergar)</bdi></strong><span>دورف‌های خاکستری</span></a><a class="elfCard eladrin" href="eladrin.html"><strong>الادرین <bdi dir="ltr">(Eladrin)</bdi></strong><span>الف‌های چهارفصل</span><small>تصویر: <bdi dir="ltr">iRomonik</bdi></small></a><a class="elfCard fairy" href="fairy.html"><strong>فِیری <bdi dir="ltr">(Fairy)</bdi></strong><span>زادگان سرزمین پریان</span></a><a class="elfCard firbolg" href="firbolg.html"><strong>فِربولگ <bdi dir="ltr">(Firbolg)</bdi></strong><span>نگهبانان جنگل</span></a><a class="elfCard genasi" href="genasi.html"><strong>گنسی <bdi dir="ltr">(Genasi)</bdi></strong><span>فرزندان عناصر</span><small>تصویر: <bdi dir="ltr">Stribog Games</bdi></small></a><a class="elfCard githyanki" href="githyanki.html"><strong>گیت‌یانکی <bdi dir="ltr">(Githyanki)</bdi></strong><span>یورشگران ستاره‌ای</span><small>تصویر: <bdi dir="ltr">© Wizards of the Coast / Larian</bdi></small></a><a class="elfCard githzerai" href="githzerai.html"><strong>گیت‌زرای <bdi dir="ltr">(Githzerai)</bdi></strong><span>راهبان آشوب</span></a><a class="elfCard goblin" href="goblin.html"><strong>گوبلین <bdi dir="ltr">(Goblin)</bdi></strong><span>استادان زنده ماندن</span></a><a class="elfCard harengon" href="harengon.html"><strong>هارنگون <bdi dir="ltr">(Harengon)</bdi></strong><span>خرگوش‌مردمان چابک</span></a></div></div><article id="elfPage" hidden><img loading="lazy" decoding="async" id="elfBig" src="asset-41750949.jpg" alt="یک الف کمان‌دار">
 <h2>الف (Elf)</h2>
 <p><strong>فرزندان جادو، وارثان جاودانگی و نگهبانان اسرار جهان</strong></p>
 <p>الف‌ها یکی از کهن‌ترین نژادهای جهان دانجنز اند دراگونز هستند؛ موجوداتی با ظاهری ظریف، گوش‌های نوک‌تیز، عمر بسیار طولانی و پیوندی عمیق با جادو و طبیعت. آن‌ها در مقایسه با انسان‌ها با سرعت کمتری زندگی می‌کنند و قرن‌ها فرصت دارند تا هنر، دانش و مهارت‌های خود را پرورش دهند.</p>
@@ -714,7 +820,7 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
 </article><button id="pback">برگشت به سایت</button></div>
 <div id="login" hidden><section class="auth-box" aria-labelledby="authTitle">
 <div class="auth-sheet-handle" aria-hidden="true"><span></span></div>
-<h2 id="authTitle">ورود به INQUISITORS</h2>
+<h2 id="authTitle">ورود به INQUISITORS</h2><p class="vpnNote">برای ورود، عکس پروفایل و جستجوی بازیکن، فیلترشکن رو روشن کن.</p>
 <p id="authIntro">برای ساخت حساب یا ورود، از حساب گوگل خود استفاده کن.</p>
 <button type="button" id="googleSignIn">
 <svg aria-hidden="true" viewBox="0 0 48 48" style="width:22px;height:22px;max-width:none;margin:0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.95 46.98 31.9 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 43.62 14.62 48 24 48z"/></svg>
@@ -732,15 +838,21 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
       </div>
     </section>
     <label class="photoBtn">عکس پروفایل بذار<input id="photoInput" type="file" accept="image/*" hidden></label>
-    <p class="shareNote">عکس چهره یا عکس شخصی نذار؛ عکس شخصیتت رو بذار. اگه پروفایلت توی جستجو دیده بشه، عکس هم دیده می‌شه.</p>
     <p id="photoMsg" role="status"></p>
+    <section class="meBox">
+      <label>نام و نام خانوادگی<input id="nick" type="text" maxlength="60" autocomplete="name"></label>
+      <label>نقش من توی بازی<select id="playRole"><option value="">انتخاب کن</option><option>بازیکن</option><option>استاد بازی (DM)</option><option>هر دو</option></select></label>
+      <label>کلاس محبوبم<input id="favClass" type="text" maxlength="40" placeholder="مثلاً بارد"></label>
+      <label>درباره‌ی من<textarea id="about" rows="3" maxlength="300" placeholder="سبک بازی و علاقه‌هات…"></textarea></label>
+    </section>
+    <h3 class="charTitle">شخصیت من</h3>
     <div class="char-row">
       <label>نام شخصیت<input id="charName" type="text" maxlength="60" placeholder="اسمش چیه؟"></label>
       <label>مولتی‌ورس<input id="charVerse" type="text" maxlength="80" placeholder="از کجا اومده؟"></label>
     </div>
     <label class="share"><input id="share" type="checkbox"> پروفایلم در جستجو دیده بشه</label>
-    <p class="shareNote">کاربرانِ واردشده نام شخصیت، مولتی‌ورس و پیشینه رو می‌بینن. اسم واقعی، شماره یا آدرس ننویس.</p>
     <p id="shareMsg" role="status"></p>
+    
     <section class="profile-workspace" aria-labelledby="storyTitle">
       <div class="workspace-heading">
         <h3 id="storyTitle">پیشینه</h3>
@@ -748,18 +860,10 @@ box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 
       </div>
       <textarea id="story" rows="8" maxlength="5000" aria-labelledby="storyTitle" placeholder="اینجا بنویس…"></textarea>
       <p id="storyMsg" role="status"></p>
+      
     </section>
-    <section class="profile-workspace" aria-labelledby="profileSpaceTitle">
-      <div class="workspace-heading">
-        <h3 id="profileSpaceTitle">فضای شخصی</h3>
-        <p>این قسمت برای قابلیت‌های تازه و ایده‌های بعدی حساب کاربری آماده شده است.</p>
-      </div>
-      <div class="workspace-placeholder">
-        <span class="workspace-mark" aria-hidden="true">✦</span>
-        <strong>اینجا قرار است چیزهای جالبی ساخته شود.</strong>
-        <p>فعلاً این فضا خالی است؛ بخش‌های خلاقانه بعدی INQUISITORS را می‌توانیم همین‌جا اضافه کنیم.</p>
-      </div>
-    </section>
+    <section class="friendsBox"><h3>💖 دوستان من</h3><div id="myFriends"></div>
+      <details><summary>مسدودشده‌ها</summary><div id="myBlocked"></div></details></section>
   </div>
   <div class="account-footer">
     <button type="button" id="back" class="back-button">برگشت به سایت</button>
@@ -780,7 +884,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, query, orderBy, startAt, endAt, limit, getDocs } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, writeBatch, onSnapshot, collection, query, orderBy, startAt, endAt, limit, getDocs } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyD9P8wTN9bv6fEG0ob2mgvuNF_FvJ-x3BI',
@@ -816,7 +920,7 @@ const showError = (error) => {
   authMsg.textContent = messages[error?.code] || 'ورود انجام نشد. اتصال اینترنت و تنظیمات Firebase را بررسی کن.';
 };
 
-const fields = ['charName', 'charVerse', 'story'];
+const fields = ['charName', 'charVerse', 'story', 'about', 'nick', 'playRole', 'favClass'];
 let userKey = null;
 fields.forEach((id) => el(id).addEventListener('input', () => {
   if (!userKey) return;
@@ -831,10 +935,11 @@ fields.forEach((id) => el(id).addEventListener('input', () => {
 const db = getFirestore(app);
 let timer = null;
 const say = (id, text) => { el(id).textContent = text; };
+const mineText = (d) => [['نقش', d.playRole], ['کلاس محبوب', d.favClass]].filter((x) => x[1]).map((x) => x[0] + ': ' + x[1]).join('\n') || '—';
 const publish = async () => {
   const user = auth.currentUser;
   if (!user) return;
-  const data = { name: el('charName').value.trim(), verse: el('charVerse').value.trim(), story: el('story').value };
+  const data = { name: el('charName').value.trim(), verse: el('charVerse').value.trim(), story: el('story').value, about: el('about').value, playRole: el('playRole').value, favClass: el('favClass').value.trim() };
   try {
     if (!el('share').checked) {
       await deleteDoc(doc(db, 'players', user.uid));
@@ -906,7 +1011,7 @@ const loadShared = async (user) => {
     if (snap.exists()) {
       el('share').checked = true;
       const d = snap.data();
-      [['charName', d.name], ['charVerse', d.verse], ['story', d.story]].forEach(([id, v]) => { if (!el(id).value) el(id).value = v || ''; });
+      [['charName', d.name], ['charVerse', d.verse], ['story', d.story], ['about', d.about], ['playRole', d.playRole], ['favClass', d.favClass]].forEach(([id, v]) => { if (!el(id).value) el(id).value = v || ''; });
     }
     el('share').disabled = false;
   } catch (error) {
@@ -925,8 +1030,10 @@ el('findForm').addEventListener('submit', async (event) => {
     const result = await getDocs(query(collection(db, 'players'), orderBy('name'), startAt(q), endAt(q + '\uf8ff'), limit(10)));
     say('findMsg', result.empty ? 'کسی با این اسم پیدا نشد.' : '');
     result.forEach((item) => {
+      if (blocked.has(item.id)) return;
       const d = item.data();
       const card = document.createElement('details');
+      card.dataset.uid = item.id;
       const title = document.createElement('summary');
       title.textContent = d.name;
       const verse = document.createElement('p');
@@ -938,7 +1045,12 @@ el('findForm').addEventListener('submit', async (event) => {
       avatar.hidden = true;
       avatar.className = 'findAvatar';
       loadPhoto(item.id, avatar);
-      card.append(title, avatar, verse, story);
+      title.prepend(avatar);
+      const about = document.createElement('p');
+      about.textContent = d.about || 'هنوز چیزی ننوشته.';
+      const mine = document.createElement('p');
+      mine.textContent = mineText(d);
+      card.append(title, verse, story, about, mine);
       el('findList').append(card);
     });
   } catch (error) {
@@ -946,6 +1058,171 @@ el('findForm').addEventListener('submit', async (event) => {
     say('findMsg', 'جستجو انجام نشد. اینترنت یا VPN رو چک کن.');
   }
 });
+
+let blocked = new Set();
+let stops = [];
+const myName = async () => (await getDoc(doc(db, 'players', auth.currentUser.uid))).data()?.name || 'بازیکن';
+const friend = (a, b) => doc(db, 'players', a, 'friends', b);
+const accept = async (other, otherName) => {
+  const me = auth.currentUser.uid;
+  const name = await myName();
+  const batch = writeBatch(db);
+  batch.update(req(me, other), { status: 'accepted' });
+  batch.set(friend(me, other), { name: otherName });
+  batch.set(friend(other, me), { name });
+  await batch.commit();
+};
+const unfriend = async (other) => {
+  const me = auth.currentUser.uid;
+  const batch = writeBatch(db);
+  [friend(me, other), friend(other, me), req(me, other), req(other, me)].forEach((ref) => batch.delete(ref));
+  await batch.commit();
+};
+const button = (text, action, cls) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = text;
+  if (cls) b.className = cls;
+  b.onclick = async () => {
+    b.disabled = true;
+    try { await action(b); } catch (error) { console.error(error); b.textContent = 'انجام نشد'; }
+    b.disabled = false;
+  };
+  return b;
+};
+const row = (name, ...buttons) => {
+  const div = document.createElement('div');
+  div.className = 'invite';
+  const label = document.createElement('b');
+  label.textContent = name;
+  div.append(label, ...buttons);
+  return div;
+};
+const openPlayer = async (uid) => {
+  const d = (await getDoc(doc(db, 'players', uid))).data();
+  if (!d) throw new Error('hidden profile');
+  const card = document.createElement('details');
+  card.dataset.uid = uid;
+  const title = document.createElement('summary');
+  title.textContent = d.name;
+  const photo = document.createElement('img');
+  photo.hidden = true;
+  await loadPhoto(uid, photo);
+  title.prepend(photo);
+  card.append(title);
+  ['مولتی‌ورس: ' + (d.verse || '—'), d.story || 'هنوز پیشینه‌ای ننوشته.', d.about || 'هنوز چیزی ننوشته.', mineText(d)].forEach((text) => {
+    const p = document.createElement('p');
+    p.textContent = text;
+    card.append(p);
+  });
+  window.showPlayer(card);
+};
+const loadInbox = () => {};
+const dot = (on) => [el('burger'), document.querySelector('nav [data-t=lobby]')].forEach((n) => n?.classList.toggle('hasNew', on));
+const watch = (user) => {
+  stops.forEach((stop) => stop());
+  stops = [];
+  blocked = new Set();
+  dot(false);
+  const inbox = el('inbox');
+  const friends = el('myFriends');
+  const blockList = el('myBlocked');
+  inbox.replaceChildren(user ? '' : 'بعد از ورود، دعوت‌ها اینجا میان.');
+  friends.replaceChildren();
+  blockList.replaceChildren();
+  if (!user) return;
+  const me = user.uid;
+  const listen = (name, box, draw) => stops.push(onSnapshot(collection(db, 'players', me, name), draw,
+    (error) => { console.error(error); box.replaceChildren('خونده نشد. اینترنت یا VPN رو چک کن.'); }));
+  listen('requests', inbox, (result) => {
+    const pending = result.docs.filter((item) => item.data().status === 'pending' && !blocked.has(item.id));
+    dot(pending.length > 0);
+    inbox.replaceChildren(pending.length ? '' : 'دعوت تازه‌ای نداری.');
+    pending.forEach((item) => inbox.append(row(item.data().name,
+      button('دیدن', () => openPlayer(item.id)),
+      button('قبول 💖', () => accept(item.id, item.data().name)),
+      button('رد', () => deleteDoc(req(me, item.id))))));
+  });
+  listen('friends', friends, (result) => {
+    friends.replaceChildren(result.empty ? 'هنوز دوستی اضافه نکردی.' : '');
+    result.forEach((item) => friends.append(row(item.data().name,
+      button('پروفایل', () => openPlayer(item.id)),
+      button('حذف', (b) => (b.dataset.sure ? unfriend(item.id) : (b.dataset.sure = 1, b.textContent = 'مطمئنی؟'))))));
+  });
+  listen('blocked', blockList, (result) => {
+    blocked = new Set(result.docs.map((item) => item.id));
+    blockList.replaceChildren(result.empty ? 'کسی مسدود نیست.' : '');
+    result.forEach((item) => blockList.append(row(item.data().name,
+      button('رفع مسدودی', () => deleteDoc(doc(db, 'players', me, 'blocked', item.id))))));
+  });
+};
+const safety = (uid, box) => {
+  const me = auth.currentUser?.uid;
+  if (!me || me === uid) return;
+  const name = box.querySelector('h2').textContent;
+  const wrap = document.createElement('div');
+  wrap.className = 'safety';
+  const form = document.createElement('div');
+  form.hidden = true;
+  const why = document.createElement('textarea');
+  why.maxLength = 300;
+  why.rows = 3;
+  why.placeholder = 'چی شده؟';
+  form.append(why, button('ارسال گزارش', async (b) => {
+    if (!why.value.trim()) return why.focus();
+    await setDoc(doc(db, 'reports', me + '_' + uid), { from: me, about: uid, name, reason: why.value.trim() });
+    b.textContent = 'گزارش رسید ✓';
+  }));
+  wrap.append(
+    button('🚫 مسدود کردن', async (b) => {
+      if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'مطمئنی؟ دوباره بزن'; return; }
+      await setDoc(doc(db, 'players', me, 'blocked', uid), { name });
+      await unfriend(uid);
+      blocked.add(uid);
+      document.querySelector('#findList details[data-uid="' + CSS.escape(uid) + '"]')?.remove();
+      box.close();
+    }),
+    button('⚠️ گزارش', () => { form.hidden = !form.hidden; }),
+    form);
+  box.append(wrap);
+};
+const req = (to, from) => doc(db, 'players', to, 'requests', from);
+const seal = (text, action) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'seal';
+  const icon = document.createElement('span');
+  icon.innerHTML = '<img alt="" src="data:image/webp;base64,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">';
+  const label = document.createElement('b');
+  label.textContent = text;
+  button.append(icon, label);
+  button.disabled = !action;
+  if (action) button.onclick = async () => {
+    button.disabled = true;
+    try { await action(); } catch (error) { console.error(error); label.textContent = 'انجام نشد'; button.disabled = false; }
+  };
+  return button;
+};
+const drawFriend = async (uid, host) => {
+  const me = auth.currentUser?.uid;
+  if (!me || !uid) return host.replaceChildren(seal('اول وارد شو'));
+  if (me === uid) return host.replaceChildren(seal('این خودتی'));
+  try {
+    const [sent, got] = await Promise.all([getDoc(req(uid, me)), getDoc(req(me, uid))]);
+    const again = async () => { await drawFriend(uid, host); loadInbox(); };
+    if (sent.data()?.status === 'accepted' || got.data()?.status === 'accepted') return host.replaceChildren(seal('دوستید ✓'));
+    if (blocked.has(uid)) return host.replaceChildren(seal('مسدودش کردی'));
+    if (got.exists()) return host.replaceChildren(seal('قبول دوستی', async () => { await accept(uid, got.data().name); await again(); }));
+    if (sent.exists()) return host.replaceChildren(seal('درخواست رفت (لغو)', async () => { await deleteDoc(req(uid, me)); await again(); }));
+    const mine = await getDoc(doc(db, 'players', me));
+    if (!mine.exists()) return host.replaceChildren(seal('اول پروفایلت رو قابل جستجو کن'));
+    host.replaceChildren(seal('درخواست دوستی', async () => { await setDoc(req(uid, me), { name: mine.data().name, status: 'pending' }); await again(); }));
+  } catch (error) {
+    console.error(error);
+    host.replaceChildren(seal('ارتباط برقرار نشد'));
+  }
+};
+window.addEventListener('player-open', (event) => { drawFriend(event.detail.uid, event.detail.host); safety(event.detail.uid, event.detail.box); });
 
 onAuthStateChanged(auth, (user) => {
   userKey = user ? 'inquisitors-' + user.uid + '-' : null;
@@ -957,6 +1234,7 @@ onAuthStateChanged(auth, (user) => {
     el(id).value = saved;
   });
   loadShared(user);
+  watch(user);
   say('photoMsg', '');
   if (user) loadPhoto(user.uid, el('userPhoto'));
   el('storyMsg').textContent = '';
@@ -1014,13 +1292,16 @@ el('logout').addEventListener('click', async () => {
 </script>
 <header><img src="asset-24b8cdde.jpg" alt="Inquisitors"></header>
 <main>
-<nav><button data-t="lib" aria-pressed="false">کتابخانه</button><button data-t="home" aria-pressed="true">خانه</button><button data-t="dicebox" aria-pressed="false">تاس</button><button data-t="comics" aria-pressed="false"><bdi dir="ltr">Rulebooks</bdi></button></nav>
-<section id="comics" hidden>
+<nav><button data-t="lobby" aria-pressed="false">لابی</button><button data-t="dicebox" aria-pressed="false">تاس</button><button data-t="home" aria-pressed="true">خانه</button><button data-t="comics" aria-pressed="false"><bdi dir="ltr">Rulebooks</bdi></button><button data-t="lib" aria-pressed="false">کتابخانه</button></nav>
+<section id="comics" hidden></section>
+<section id="lobby" hidden>
 <div class="finder">
-  <h3>جستجوی بازیکن</h3>
+  <h3>جستجوی بازیکن</h3><p class="vpnNote">برای ورود، عکس پروفایل و جستجوی بازیکن، فیلترشکن رو روشن کن.</p>
   <form id="findForm"><input id="findName" type="search" maxlength="60" placeholder="اول نام شخصیت…" aria-label="نام شخصیت"><button type="submit">بگرد</button></form>
   <p id="findMsg" role="status"></p>
   <div id="findList"></div>
+  <h3>دوستی‌ها</h3>
+  <div id="inbox"><p>بعد از ورود، دعوت‌ها اینجا میان.</p></div>
 </div>
 </section>
 <section id="home"><div id="car" dir="ltr" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:20px;border-radius:16px"></div><div id="dots" dir="ltr" style="display:flex;justify-content:center;gap:6px;margin-top:10px"></div>
@@ -1071,7 +1352,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(ca
 <script>
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const press=(all,el)=>all.forEach(b=>b.setAttribute('aria-pressed',b===el));
-const SECTIONS=['home','lib','dicebox','comics'];
+const SECTIONS=['home','lib','dicebox','comics','lobby'];
 let switching=false;
 function switchSection(targetId){
   if(switching)return;
@@ -1397,4 +1678,55 @@ if(bookGrid){
 <style id="sorcerer-card">.elfCard.sorcerer{background:#3f1030}#classList .elfCard.sorcerer::before{background:#19061a url(sorcerer-card.jpg) center 15%/cover no-repeat}</style>
 <style id="warlock-card">.elfCard.warlock{background:#280f36}#classList .elfCard.warlock::before{background:#10051a url(warlock-card.jpg) center 10%/cover no-repeat}</style>
 <style id="wizard-card">.elfCard.wizard{background:#122643}#classList .elfCard.wizard::before{background:#07101f url(wizard-card.jpg) center 20%/cover no-repeat}</style>
+<dialog id="playerBox" aria-labelledby="pbName"></dialog>
+<script>
+(()=>{const box=document.getElementById('playerBox');
+document.getElementById('findList').addEventListener('click',(e)=>{const card=e.target.closest('details');if(!card||!card.open)return;e.preventDefault();show(card)});
+window.showPlayer=show;
+function show(card){
+const make=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
+const sum=card.querySelector('summary'),[verse,story,about,mine]=card.querySelectorAll('p');
+const close=make('button','→ برگشت','pbClose');close.type='button';close.onclick=()=>box.close();
+const pic=make('div','🎲','pbPic'),img=sum.querySelector('img');if(img&&!img.hidden&&img.src){const big=new Image();big.src=img.src;big.alt='';pic.replaceChildren(big)}
+const name=make('h2',sum.textContent);name.id='pbName';
+const host=make('div','','pbFriend');
+const row=make('div','','pbRow');row.append(make('p',verse.textContent,'pbVerse'));
+const nameRow=make('div','','pbNameRow');nameRow.append(name,host);
+box.replaceChildren(close,pic,nameRow,row,make('h3','پیشینه'),make('p',story.textContent,'pbStory'),make('h3','درباره‌ی بازیکن'),make('p',mine.textContent,'pbStory pbMine'),make('p',about.textContent,'pbStory'));
+box.showModal();box.scrollTop=0;
+window.dispatchEvent(new CustomEvent('player-open',{detail:{uid:card.dataset.uid,host,box}}))}
+addEventListener('hashchange',()=>box.close());
+})();
+</script>
+<style id="aarakocra-card">.elfCard.aarakocra{background:#1f3a52}#raceList .elfCard.aarakocra::before{background:#fff url(aarakocra-card.webp) center/contain no-repeat}</style>
+<style id="bugbear-card">.elfCard.bugbear{background:#3d2310}#raceList .elfCard.bugbear::before{background:#fff url(bugbear-card.webp) center/contain no-repeat}</style>
+<style id="centaur-card">.elfCard.centaur{background:#333d14}#raceList .elfCard.centaur::before{background:#fff url(centaur-card.jpg) center/contain no-repeat}</style>
+<style id="changeling-card">.elfCard.changeling{background:#2d263d}#raceList .elfCard.changeling::before{background:#fff url(changeling-card.webp) center/contain no-repeat}</style>
+<style id="duergar-card">.elfCard.duergar{background:#29262e}#raceList .elfCard.duergar::before{background:#a3a3a3 url(duergar-card.jpg) center/contain no-repeat}</style>
+<style id="eladrin-card">.elfCard.eladrin{background:#4a2a0c}#raceList .elfCard.eladrin::before{background:#fff url(eladrin-card.jpg) center/contain no-repeat}</style>
+<style id="fairy-card">.elfCard.fairy{background:#1d3550}#raceList .elfCard.fairy::before{background:#f7ecd2 url(fairy-card.jpg) center/contain no-repeat}</style>
+<style id="firbolg-card">.elfCard.firbolg{background:#27362a}#raceList .elfCard.firbolg::before{background:#8d9294 url(firbolg-card.jpg) center 12%/cover no-repeat}</style>
+<style id="genasi-card">.elfCard.genasi{background:#26243f}#raceList .elfCard.genasi::before{background:#2a2522 url(genasi-card.jpg) center/contain no-repeat}</style>
+<style id="githyanki-card">.elfCard.githyanki{background:#26262e}#raceList .elfCard.githyanki::before{background:#2a2724 url(githyanki-card.jpg) center/contain no-repeat}</style>
+<style id="githzerai-card">.elfCard.githzerai{background:#17352f}#raceList .elfCard.githzerai::before{background:#2b2b2d url(githzerai-card.jpg) center/contain no-repeat}</style>
+<style id="goblin-card">.elfCard.goblin{background:#322915}#raceList .elfCard.goblin::before{background:#fff url(goblin-card.webp) center/contain no-repeat}</style>
+<style id="harengon-card">.elfCard.harengon{background:#3a2c1d}#raceList .elfCard.harengon::before{background:#fff url(harengon-card.webp) center/contain no-repeat}</style>
+<style id="race-pager-style">#racePager{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 0 24px}#racePager button{min-width:44px;height:44px;border-radius:10px;border:1px solid #f2c14e;background:rgba(10,25,12,.75);color:#ffe7a3;font:700 16px Tahoma,sans-serif;cursor:pointer}#racePager button[aria-current="page"]{background:#f2c14e;color:#2a1800}</style>
+<script id="race-pager">(function(){
+var PER=14,list=document.getElementById('raceList');if(!list)return;
+var cards=list.querySelectorAll('.races .elfCard'),total=Math.ceil(cards.length/PER);if(total<2)return;
+var nav=document.createElement('div');nav.id='racePager';nav.setAttribute('aria-label','صفحه‌های نژادها');list.appendChild(nav);
+function show(n){cards.forEach(function(c,i){c.style.display=Math.floor(i/PER)+1===n?'':'none'});
+nav.querySelectorAll('button').forEach(function(b,i){if(i+1===n)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+try{sessionStorage.setItem('racePage',n)}catch(e){}}
+for(var p=1;p<=total;p++){(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=function(){show(n);var pg=document.getElementById('page');if(pg)pg.scrollTop=0;window.scrollTo(0,0)};nav.appendChild(b)})(p)}
+var saved=1;try{saved=+sessionStorage.getItem('racePage')||1}catch(e){}
+show(saved>=1&&saved<=total?saved:1)})();</script>
+<script id="header-avatar">
+(()=>{const photo=document.getElementById('userPhoto'),panel=document.getElementById('accountPanel'),btn=document.querySelector('.profile-btn');if(!photo||!panel||!btn)return;
+const mine=new Image();mine.alt='';
+const sync=()=>{const src=photo.getAttribute('src'),on=!panel.hidden&&!photo.hidden&&!!src;
+if(on){mine.src=src;if(mine.parentNode!==btn)btn.append(mine)}else mine.remove();btn.classList.toggle('hasAvatar',on)};
+const watch=new MutationObserver(sync);watch.observe(photo,{attributes:true,attributeFilter:['src','hidden']});watch.observe(panel,{attributes:true,attributeFilter:['hidden']});sync()})();
+</script>
 </body></html>
