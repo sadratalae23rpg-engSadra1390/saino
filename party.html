@@ -2,16 +2,145 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Party | Inquisitors</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+:root{--bg:#1a0a0c;--card:#2a0f14;--gold:#f2c14e;--ink:#fff3d6;--line:#5a2a30;--dm:#ffdf8a}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:15px/1.7 Vazirmatn,Tahoma,sans-serif;background:var(--bg)}
+a{color:var(--gold)}
+input,textarea,select,button{font:inherit;color:inherit}
+button,.pill{cursor:pointer;border:1px solid var(--gold);background:rgba(30,3,6,.7);color:var(--gold);border-radius:99px;padding:7px 16px;font-weight:700}
+.gold{background:linear-gradient(180deg,#ffe7a3,#e5ab38);color:#3b0509;border-color:var(--gold)}
+.danger{border-color:#ff7b7b;color:#ffb0b0}
+#lobbyWrap{max-width:560px;margin:auto;padding:16px}
+#lobbyWrap h1,#lobbyWrap h2,#lobbyWrap h3{font-family:Lalezar,sans-serif;font-weight:400;color:var(--gold);text-align:center;margin:14px 0 6px}
+#msg{text-align:center;min-height:1.6em;opacity:.9}
+.row{display:flex;align-items:center;gap:8px;margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(30,3,6,.55)}
+.row b{flex:1;min-width:0;overflow-wrap:anywhere}
+form label{display:block;margin:6px 0}
+form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:12px;border:1px solid #a8762a;background:#2a0408;color:var(--ink)}
+#vtt{position:fixed;inset:0;display:flex;flex-direction:column;background:#0d0608;z-index:5}
+#vttTop{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:rgba(20,8,10,.95);border-bottom:1px solid var(--line);z-index:20}
+#vttTop .title{flex:1;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--gold)}
+#vttBody{flex:1;display:flex;min-height:0;position:relative}
+#mapViewport{flex:1;position:relative;overflow:hidden;touch-action:none;background:#111;cursor:grab}
+#mapViewport.panning{cursor:grabbing}
+#mapStage{position:absolute;transform-origin:0 0;will-change:transform}
+#mapImg{display:block;max-width:none;user-select:none;pointer-events:none}
+#gridOverlay{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(242,193,78,.25) 1px,transparent 1px),linear-gradient(to bottom,rgba(242,193,78,.25) 1px,transparent 1px);background-size:50px 50px}
+.token{position:absolute;width:56px;height:56px;border-radius:50%;border:3px solid var(--gold);background:#222 center/cover no-repeat;box-shadow:0 4px 12px rgba(0,0,0,.5);transform:translate(-50%,-50%);cursor:grab;z-index:10;user-select:none;touch-action:none}
+.token.locked{border-color:#888;opacity:.85;cursor:default}
+.token.mine{border-color:#7dffb3;box-shadow:0 0 0 2px rgba(125,255,179,.35),0 4px 12px rgba(0,0,0,.5)}
+.token .label{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.72rem;font-weight:700;background:rgba(0,0,0,.75);padding:1px 7px;border-radius:6px;pointer-events:none}
+#sidePanel{width:280px;max-width:85vw;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:15;transition:transform .25s}
+#sidePanel .sideHead{padding:12px;border-bottom:1px solid var(--line);font-weight:700;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
+#sidePanel .sideBody{flex:1;overflow:auto;padding:10px}
+.member{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;margin-bottom:6px;background:rgba(0,0,0,.2)}
+.member img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#333}
+.member .info{flex:1;min-width:0}
+.member .info b{display:block;font-size:.92rem}
+.member .role{font-size:.75rem;opacity:.75}
+#toolsBar{flex:0 0 auto;display:flex;gap:6px;padding:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));background:rgba(20,8,10,.95);border-top:1px solid var(--line);overflow-x:auto;z-index:20}
+#toolsBar button,#toolsBar label.pill{flex:0 0 auto;white-space:nowrap;font-size:.82rem;padding:8px 12px}
+#chatBox{position:absolute;bottom:70px;left:10px;right:10px;max-width:420px;margin:auto;max-height:40vh;display:flex;flex-direction:column;background:rgba(20,8,10,.92);border:1px solid var(--line);border-radius:14px;z-index:25;overflow:hidden}
+#chatLog{flex:1;overflow:auto;padding:10px;font-size:.88rem}
+#chatLog div{margin-bottom:6px}
+#chatLog b{color:var(--gold)}
+#chatForm{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}
+#chatForm input{flex:1;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#1a0a0c}
+@media(max-width:720px){#sidePanel{position:absolute;top:0;bottom:0;right:0;transform:translateX(105%);box-shadow:-8px 0 24px rgba(0,0,0,.4)}#sidePanel.open{transform:translateX(0)}}
+#tokenMenu{position:fixed;z-index:40;display:flex;flex-direction:column;gap:6px;padding:8px;background:rgba(20,8,10,.96);border:1px solid var(--gold);border-radius:14px;min-width:140px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#tokenMenu[hidden]{display:none!important}
+#tokenMenu button{width:100%;text-align:center}
+#burgerSide{display:none}@media(max-width:720px){#burgerSide{display:inline-flex}}
+#fogCanvas{position:absolute;left:0;top:0;pointer-events:none;z-index:5}#mapStage.fog-edit #fogCanvas{pointer-events:auto;cursor:crosshair}#fogHint{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:var(--gold);padding:4px 12px;border-radius:8px;font-size:.8rem;z-index:30;pointer-events:none}.emptyMap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:rgba(255,255,255,.5);pointer-events:none;padding:20px}
+</style>
 </head>
 <body>
-<p style="font-family:sans-serif;text-align:center;margin-top:40px">در حال بارگذاری Party…</p>
-<script>
-fetch('https://cdn.jsdelivr.net/gh/Sadratalae23RPG-EngSadra1390/saino@e8b5623999bf0cbca1978d4b253d5f0e305937ea/party.html')
-.then(r=>{if(!r.ok)throw new Error(r.status);return r.text();})
-.then(html=>{document.open();document.write(html);document.close();})
-.catch(e=>{document.body.innerHTML='<p style="text-align:center;color:red">بارگذاری ناموفق بود. لطفاً صفحه را رفرش کن.</p><pre>'+e+'</pre>';});
-</script>
+<div id="lobbyWrap">
+<a href="./#lobby">→ برگشت به لابی</a>
+<h1>Party</h1>
+<p id="msg" role="status">در حال اتصال…</p>
+<section id="home" hidden>
+<p style="text-align:center"><a class="pill gold" href="#create">+ ساخت Party</a> <a class="pill" href="#join">ورود با کد</a></p>
+<h3 id="homeTitle"></h3><div id="mine"></div>
+<h3>دعوت‌نامه‌ها</h3><div id="invites"></div>
+</section>
+<section id="create" hidden>
+<a href="#">→ Partyهای من</a>
+<form id="createForm">
+<label>نام Party<input name="name" required maxlength="50"></label>
+<label>توضیح کوتاه<input name="desc" maxlength="200"></label>
+<label>رمز Party (حداقل ۶ حرف)<input name="pass" type="password" required minlength="6" autocomplete="new-password"></label>
+<label>نام کمپین<input name="campaign" maxlength="80"></label>
+<label>تصویر کاور<input name="cover" type="file" accept="image/*"></label>
+<label>عنوان داستان<input name="title" maxlength="80"></label>
+<label>داستان و Lore<textarea name="story" rows="4" maxlength="5000"></textarea></label>
+<label>ژانر<select name="genre"><option>فانتزی</option><option>تاریک</option><option>ترسناک</option><option>ماجراجویی</option><option>معمایی</option><option>طنز</option></select></label>
+<label>قوانین و توضیحات DM<textarea name="rules" rows="3" maxlength="3000"></textarea></label>
+<label>سیستم بازی<input name="system" maxlength="40" value="D&D 5e"></label>
+<p style="text-align:center"><button class="gold">ساخت Party</button></p>
+</form>
+</section>
+<section id="join" hidden>
+<a href="#">→ Partyهای من</a>
+<form id="joinForm">
+<label>کد Party<input name="code" required maxlength="6" dir="ltr"></label>
+<label>رمز Party<input name="pass" type="password" required></label>
+<p style="text-align:center"><button class="gold">ورود</button></p>
+</form>
+</section>
+</div>
+<div id="vtt" hidden>
+  <div id="vttTop">
+    <button type="button" id="btnBack">←</button>
+    <span class="title" id="vttTitle">Party</span>
+    <button type="button" id="burgerSide">اعضا</button>
+    <button type="button" id="btnLeave" class="danger" style="font-size:.8rem;padding:6px 10px">خروج</button>
+  </div>
+  <div id="vttBody">
+    <div id="sidePanel">
+      <div class="sideHead">اعضا <span id="memberCount"></span></div>
+      <div class="sideBody" id="memberList"></div>
+      <div style="padding:10px;border-top:1px solid var(--line)">
+        <button type="button" id="btnCopyInvite" style="width:100%">کپی لینک دعوت</button>
+      </div>
+    </div>
+    <div id="mapViewport">
+      <div id="mapStage">
+        <img id="mapImg" alt="نقشه" hidden>
+        <div id="gridOverlay" hidden></div>
+        <canvas id="fogCanvas"></canvas><div id="tokensLayer"></div><div id="fogHint" hidden></div>
+      </div>
+      <div class="emptyMap" id="emptyMap">هنوز نقشه‌ای بارگذاری نشده.<br>DM می‌تواند از نوار پایین نقشه اضافه کند.</div>
+      <div id="chatBox" hidden>
+        <div id="chatLog"></div>
+        <form id="chatForm"><input id="chatInput" maxlength="500" placeholder="پیام…" autocomplete="off"><button class="gold" type="submit">ارسال</button></form>
+      </div>
+    </div>
+  </div>
+  <div id="toolsBar">
+    <button type="button" id="btnZoomIn">＋</button>
+    <button type="button" id="btnZoomOut">－</button>
+    <button type="button" id="btnGrid">گرید</button>
+    <button type="button" id="btnChat">چت</button>
+    <button type="button" id="btnFog" hidden>مه</button><button type="button" id="btnFogReveal" hidden>آشکار</button><button type="button" id="btnFogHide" hidden>مخفی</button><button type="button" id="btnAddToken" hidden>+ مهره</button>
+    <label id="btnMapUpload" class="pill gold" style="display:none;align-items:center;cursor:pointer">نقشه
+      <input type="file" id="mapFile" accept="image/*" hidden>
+    </label>
+    <input type="file" id="npcFile" accept="image/*" hidden>
+    <div id="tokenMenu" hidden>
+      <button type="button" data-act="rename">تغییر نام</button>
+      <button type="button" data-act="photo">تغییر عکس</button>
+      <button type="button" data-act="del" class="danger">حذف</button>
+    </div>
+  </div>
+</div>
+<script src="./party-core.js"></script>
+<script type="module" src="./party-module.js"></script>
+<script src="./party-fog.js"></script>
 </body>
 </html>
