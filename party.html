@@ -54,6 +54,9 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
 #diceResult{position:absolute;top:60px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:var(--gold);font-size:2rem;font-weight:700;padding:10px 24px;border-radius:16px;z-index:30;pointer-events:none;opacity:0;transition:opacity .3s,transform .25s}
 #diceResult.show{opacity:1;transform:translateX(-50%) scale(1.05)}
 @media(max-width:720px){#sidePanel{position:absolute;top:0;bottom:0;right:0;transform:translateX(105%);box-shadow:-8px 0 24px rgba(0,0,0,.4)}#sidePanel.open{transform:translateX(0)}}
+#tokenMenu{position:fixed;z-index:40;display:flex;flex-direction:column;gap:6px;padding:8px;background:rgba(20,8,10,.96);border:1px solid var(--gold);border-radius:14px;min-width:140px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#tokenMenu[hidden]{display:none!important}
+#tokenMenu button{width:100%;text-align:center}
 #burgerSide{display:none}@media(max-width:720px){#burgerSide{display:inline-flex}}
 .emptyMap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:rgba(255,255,255,.5);pointer-events:none;padding:20px}
 </style>
@@ -133,6 +136,11 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
       <input type="file" id="mapFile" accept="image/*" hidden>
     </label>
     <input type="file" id="npcFile" accept="image/*" hidden>
+    <div id="tokenMenu" hidden>
+      <button type="button" data-act="rename">تغییر نام</button>
+      <button type="button" data-act="photo">تغییر عکس</button>
+      <button type="button" data-act="del" class="danger">حذف</button>
+    </div>
   </div>
 </div>
 <script>
@@ -222,15 +230,36 @@ function renderTokens(){
   });
   [...layer.children].forEach(n=>{if(!existing.has(n.dataset.id))n.remove();});
 }
+function isNpc(t){return !!t && (t.type==='npc' || String(t.id||'').startsWith('npc_'));}
+function hideTokenMenu(){const m=$('tokenMenu');if(m)m.hidden=true;}
+function showTokenMenu(id, clientX, clientY){
+  const m=$('tokenMenu');
+  m.dataset.id=id;
+  m.hidden=false;
+  const w=160,h=140;
+  let x=Math.min(clientX, window.innerWidth-w-8);
+  let y=Math.min(clientY, window.innerHeight-h-8);
+  m.style.left=Math.max(8,x)+'px';
+  m.style.top=Math.max(8,y)+'px';
+}
 function setupTokenDrag(node){
-  let dragging=false,start=null,orig=null;
+  let dragging=false,start=null,orig=null,moved=false;
   const onDown=e=>{const t=tokens[node.dataset.id];if(!t)return;
     if(t.locked&&!isDM)return;if(t.owner!==user.uid&&t.id!==user.uid&&!isDM)return;
-    dragging=true;const pt=e.touches?e.touches[0]:e;start={x:pt.clientX,y:pt.clientY};orig={x:t.x||100,y:t.y||100};e.preventDefault();};
+    dragging=true;moved=false;const pt=e.touches?e.touches[0]:e;start={x:pt.clientX,y:pt.clientY};orig={x:t.x||100,y:t.y||100};e.preventDefault();};
   const onMove=e=>{if(!dragging)return;const pt=e.touches?e.touches[0]:e;
-    node.style.left=(orig.x+(pt.clientX-start.x)/mapScale)+'px';
-    node.style.top=(orig.y+(pt.clientY-start.y)/mapScale)+'px';};
-  const onUp=async()=>{if(!dragging)return;dragging=false;
+    const dx=pt.clientX-start.x, dy=pt.clientY-start.y;
+    if(Math.hypot(dx,dy)>8) moved=true;
+    node.style.left=(orig.x+dx/mapScale)+'px';
+    node.style.top=(orig.y+dy/mapScale)+'px';};
+  const onUp=async e=>{if(!dragging)return;dragging=false;
+    const pt=(e.changedTouches&&e.changedTouches[0])||e;
+    if(!moved && isDM && isNpc(tokens[node.dataset.id])){
+      node.style.left=orig.x+'px';
+      node.style.top=orig.y+'px';
+      showTokenMenu(node.dataset.id, pt.clientX, pt.clientY);
+      return;
+    }
     try{await api.moveToken(currentPartyId,node.dataset.id,parseFloat(node.style.left),parseFloat(node.style.top));}catch(err){console.error(err);}};
   node.addEventListener('mousedown',onDown);node.addEventListener('touchstart',onDown,{passive:false});
   window.addEventListener('mousemove',onMove);window.addEventListener('touchmove',onMove,{passive:false});
@@ -277,6 +306,51 @@ $('btnLeave').onclick=async()=>{if(!currentPartyId||!partyData)return;
 $('btnCopyInvite').onclick=async()=>{const url=location.href.split('#')[0]+'#join';
   await navigator.clipboard.writeText(url+'\nکد Party: '+currentPartyId);alert('لینک و کد کپی شد');};
 $('burgerSide').onclick=()=>$('sidePanel').classList.toggle('open');
+function pickNpcPhoto(){
+  return new Promise(resolve=>{
+    const inp=$('npcFile');
+    inp.value='';
+    let done=false;
+    const finish=v=>{if(done)return;done=true;inp.removeEventListener('change',onChange);resolve(v||'');};
+    const onChange=async()=>{
+      if(!inp.files||!inp.files[0])return finish('');
+      try{finish(await shrink(inp.files[0],200,0.7));}
+      catch(e){console.error(e);finish('');}
+    };
+    inp.addEventListener('change',onChange);
+    inp.click();
+    setTimeout(()=>finish(''),60000);
+  });
+}
+$('tokenMenu').onclick=async e=>{
+  const act=e.target.closest('button')?.dataset.act;
+  const id=$('tokenMenu').dataset.id;
+  const tok=tokens[id];
+  hideTokenMenu();
+  if(!act||!tok||!isDM||!currentPartyId)return;
+  if(act==='del'){
+    if(!confirm('این مهره حذف شود؟'))return;
+    try{await api.deleteToken(currentPartyId,id);}catch(err){console.error(err);alert('حذف نشد.');}
+    return;
+  }
+  if(act==='rename'){
+    const name=prompt('نام جدید:', tok.name||'');
+    if(!name)return;
+    try{await api.setToken(currentPartyId,id,{name});}catch(err){console.error(err);alert('ذخیره نشد.');}
+    return;
+  }
+  if(act==='photo'){
+    const img=await pickNpcPhoto();
+    if(!img)return;
+    try{await api.setToken(currentPartyId,id,{img});}catch(err){console.error(err);alert('عکس ذخیره نشد.');}
+  }
+};
+document.addEventListener('pointerdown',e=>{
+  const m=$('tokenMenu');
+  if(!m||m.hidden)return;
+  if(e.target.closest('#tokenMenu'))return;
+  hideTokenMenu();
+});
 $('mapFile').onchange=async e=>{const file=e.target.files[0];if(!file||!isDM)return;
   const img=await shrink(file,1200,0.75);
   await api.setBoard(currentPartyId,{img,title:'نقشه',note:'',grid:true,cell:50});e.target.value='';};
@@ -286,21 +360,7 @@ $('btnAddToken').onclick=async()=>{
   if(!name)return;
   let imgData='';
   const wantPhoto=confirm('عکس هم برای مهره انتخاب کنی؟\nOK = انتخاب عکس\nCancel = بدون عکس');
-  if(wantPhoto){
-    imgData=await new Promise(resolve=>{
-      const inp=$('npcFile');
-      inp.value='';
-      const onChange=async()=>{
-        inp.removeEventListener('change',onChange);
-        if(!inp.files||!inp.files[0])return resolve('');
-        try{resolve(await shrink(inp.files[0],200,0.7));}
-        catch(e){console.error(e);resolve('');}
-      };
-      inp.addEventListener('change',onChange);
-      inp.click();
-      setTimeout(()=>{inp.removeEventListener('change',onChange);resolve(imgData||'');},60000);
-    });
-  }
+  if(wantPhoto){imgData=await pickNpcPhoto();}
   const id='npc_'+Date.now().toString(36);
   await api.setToken(currentPartyId,id,{
     x:180+Math.random()*100,y:180+Math.random()*100,
@@ -356,6 +416,7 @@ window.api={
   remove:id=>deleteDoc(party(id)),
   async setBoard(id,data){await setDoc(doc(db,'parties',id,'board','main'),data,{merge:true});},
   async setToken(id,tokenId,data){await setDoc(doc(db,'parties',id,'tokens',tokenId),data,{merge:true});},
+  async deleteToken(id,tokenId){await deleteDoc(doc(db,'parties',id,'tokens',tokenId));},
   async moveToken(id,tokenId,x,y){await updateDoc(doc(db,'parties',id,'tokens',tokenId),{x,y});},
   async sendChat(id,text){const name=await myName();const ref=doc(collection(db,'parties',id,'chat'));await setDoc(ref,{uid:me(),name,text,ts:Date.now()});},
   async getAvatar(uid){const snap=await getDoc(doc(db,'avatars',uid));return snap.exists()?(snap.data().photo||''):'';}
