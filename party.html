@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Party | Inquisitors</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;700&display=swap">
+<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;color:#fff3d6;font:15px/1.9 Vazirmatn,Tahoma,sans-serif;background:#3b0509}body::before{content:'';position:fixed;inset:0 0 -30vh;z-index:-1;background:radial-gradient(ellipse 90% 40% at 50% 0,rgba(255,196,64,.5),transparent 70%),linear-gradient(165deg,#7a0f16,#3b0509 55%,#8a1a10)}main{max-width:560px;margin:auto;padding:16px}a{color:#ffdf8a}h1,h2,h3{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;color:#ffdf8a;margin:16px 0 6px;text-align:center}
+input,textarea,select{width:100%;margin:4px 0 10px;padding:9px 12px;border-radius:12px;border:1px solid #a8762a;background:#2a0408;color:#fff3d6;font:inherit}button,.pill{display:inline-block;padding:6px 18px;border-radius:99px;border:1px solid #f2c14e;background:rgba(30,3,6,.6);color:#ffe7a3;font:700 .85rem/1.8 Vazirmatn,Tahoma,sans-serif;text-decoration:none}.gold{background:linear-gradient(180deg,#ffe7a3,#e5ab38);color:#3b0509}.row{display:flex;align-items:center;gap:8px;margin:8px 0;padding:10px 12px;border:1px solid #a8762a;border-radius:14px;background:rgba(30,3,6,.6)}.row b{flex:1;min-width:0;overflow-wrap:anywhere}.cover{display:block;width:100%;border-radius:16px;border:2px solid #f2c14e}.long{white-space:pre-wrap;overflow-wrap:anywhere}.meta{text-align:center;opacity:.8}.danger{display:block;margin:28px auto 0;border-color:#ff7b7b}#msg{text-align:center;min-height:1.9em}</style>
+</head>
+<body><main>
+<a href="./#lobby">→ برگشت به لابی</a>
+<h1>Party</h1>
+<p id="msg" role="status">در حال اتصال… (فیلترشکن رو روشن کن)</p>
+<section id="home" hidden><p style="text-align:center"><a class="pill gold" href="#create">+ ساخت Party</a> <a class="pill" href="#join">ورود با کد</a></p><h3 id="homeTitle"></h3><div id="mine"></div><h3>دعوت‌نامه‌ها</h3><div id="invites"></div></section>
+<section id="create" hidden><a href="#">→ Partyهای من</a><form id="createForm"><label>نام Party<input name="name" required maxlength="50"></label><label>توضیح کوتاه<input name="desc" maxlength="200"></label><label>رمز Party (حداقل ۶ حرف)<input name="pass" type="password" required minlength="6" autocomplete="new-password"></label><label>نام کمپین<input name="campaign" maxlength="80"></label><label>تصویر کاور<input name="cover" type="file" accept="image/*"></label><label>عنوان داستان<input name="title" maxlength="80"></label><label>داستان و Lore<textarea name="story" rows="5" maxlength="5000"></textarea></label><label>ژانر<select name="genre"><option>فانتزی</option><option>تاریک</option><option>ترسناک</option><option>ماجراجویی</option><option>معمایی</option><option>طنز</option></select></label><label>قوانین و توضیحات DM<textarea name="rules" rows="3" maxlength="3000"></textarea></label><label>سیستم بازی<input name="system" maxlength="40" value="D&amp;D 5e"></label><p style="text-align:center"><button class="gold">ساخت Party</button></p></form></section>
+<section id="join" hidden><a href="#">→ Partyهای من</a><form id="joinForm"><label>کد Party<input name="code" required maxlength="6" dir="ltr"></label><label>رمز Party<input name="pass" type="password" required></label><p style="text-align:center"><button class="gold">ورود</button></p></form></section>
+<section id="room" hidden></section>
+</main>
+<script>
+const $=(id)=>document.getElementById(id),el=(t,x,c)=>{const n=document.createElement(t);if(x)n.textContent=x;if(c)n.className=c;return n};
+let user=null,stops=[];
+const say=(t)=>{$('msg').textContent=t};
+const btn=(text,act,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=async()=>{b.disabled=true;try{await act(b)}catch(e){console.error(e);say('انجام نشد. اینترنت، VPN یا دسترسی رو چک کن.')}b.disabled=false};return b};
+const show=(id)=>['home','create','join','room'].forEach(v=>$(v).hidden=v!==id);
+const rows=(box,list,empty,draw)=>{box.replaceChildren(...(list.length?list.map(draw):[el('p',empty)]))};
+function route(){stops.forEach(s=>s());stops=[];say('');const h=location.hash.slice(1);
+if(!user){show('');return say('اول از سایت وارد حساب شو.')}
+if(h==='create')return show('create');if(h==='join')return show('join');
+if(h.startsWith('p='))return room(h.slice(2));
+show('home');const friend=h.startsWith('invite=')?h.slice(7):'';$('homeTitle').textContent=friend?'دوستت رو به کدوم Party دعوت کنم؟':'Partyهای من';
+stops.push(api.watchParties(l=>rows($('mine'),l,'هنوز عضو Partyای نیستی.',p=>{const d=el('div','', 'row');d.append(el('b',p.name),friend?btn('دعوت',async b=>{await api.invite(p.id,friend,p.name);b.textContent='فرستاده شد ✓'}):btn('ورود',()=>{location.hash='p='+p.id}));return d})));
+stops.push(api.watchInvites(l=>rows($('invites'),friend?[]:l,friend?'':'دعوتی نداری.',i=>{const d=el('div','','row');d.append(el('b',i.name+' — از '+i.from),btn('قبول',async()=>{await api.accept(i.id);location.hash='p='+i.id}),btn('رد',()=>api.decline(i.id)));return d})))}
+function room(id){show('room');const box=$('room');box.replaceChildren(el('p','در حال ورود…'));let friends=[];
+let party=null;const draw=()=>{const p=party;if(!p)return box.replaceChildren(el('p','به این Party دسترسی نداری یا حذف شده.'));
+const dm=p.dm===user.uid,out=[];if(p.cover){const i=el('img','','cover');i.src=p.cover;i.alt='';out.push(i)}
+out.push(el('h2',p.name),el('p',[p.campaign,p.genre,p.system].filter(Boolean).join(' • '),'meta'),el('p',p.desc));
+const code=el('div','','row');code.append(el('b','کد: '+id),btn('کپی دعوت',async b=>{await navigator.clipboard.writeText(location.href.split('#')[0]+'#join\nکد Party: '+id);b.textContent='کپی شد ✓'}));out.push(code);
+out.push(el('h3','اعضا ('+p.members.length+' از ۵)'));p.members.forEach(u=>{const d=el('div','','row');d.append(el('b',p.names[u]||'بازیکن'),el('span',u===p.dm?'👑 DM':'بازیکن'));out.push(d)});
+if(p.members.length<5){out.push(el('h3','دعوت دوستان'));const free=friends.filter(f=>!p.members.includes(f.id));if(!free.length)out.push(el('p','دوستِ دیگه‌ای برای دعوت نیست.'));free.forEach(f=>{const d=el('div','','row');d.append(el('b',f.name),btn('دعوت',async b=>{await api.invite(id,f.id,p.name);b.textContent='فرستاده شد ✓'}));out.push(d)})}
+[['داستان: '+(p.title||''),p.story],['قوانین و توضیحات DM',p.rules]].forEach(([t,x])=>{if(x)out.push(el('h3',t),el('p',x,'long'))});
+out.push(btn(dm?'حذف Party':'خروج از Party',async b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='مطمئنی؟ دوباره بزن';return}await(dm?api.remove(id):api.leave(id));location.hash=''},'danger'));
+box.replaceChildren(...out)};
+stops.push(api.watchParty(id,p=>{party=p;draw()}),api.watchFriends(l=>{friends=l;if(party)draw()}))}
+const shrink=async(file)=>{if(!file)return'';const img=new Image();img.src=URL.createObjectURL(file);await img.decode();const k=Math.min(1,640/img.width),c=document.createElement('canvas');c.width=img.width*k;c.height=Math.min(img.height*k,480);c.getContext('2d').drawImage(img,0,0,img.width*k,img.height*k);return c.toDataURL('image/jpeg',.7)};
+$('createForm').onsubmit=async(e)=>{e.preventDefault();const f=e.target,go=f.querySelector('button');go.disabled=true;say('در حال ساخت…');
+try{const d=Object.fromEntries(['name','desc','campaign','title','story','genre','rules','system'].map(k=>[k,f.elements[k].value.trim()]));d.cover=await shrink(f.elements.cover.files[0]);const id=await api.create(d,f.elements.pass.value);f.reset();location.hash='p='+id}
+catch(x){console.error(x);say('ساخته نشد. قانون‌های Firebase و اینترنت رو چک کن.')}go.disabled=false};
+$('joinForm').onsubmit=async(e)=>{e.preventDefault();const f=e.target,code=f.elements.code.value.trim().toUpperCase();say('در حال بررسی…');
+try{await api.join(code,f.elements.pass.value);f.reset();location.hash='p='+code}catch(x){console.error(x);say('کد یا رمز اشتباهه، یا Party پره.')}};
+addEventListener('hashchange',route);
+</script>
+<script type="module">import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import { getFirestore, doc, collection, query, where, getDoc, setDoc, updateDoc, deleteDoc, writeBatch, onSnapshot, arrayUnion, arrayRemove, deleteField } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+const firebaseConfig = {
+  apiKey: 'AIzaSyD9P8wTN9bv6fEG0ob2mgvuNF_FvJ-x3BI',
+  authDomain: 'inquisitors.firebaseapp.com',
+  projectId: 'inquisitors',
+  storageBucket: 'inquisitors.firebasestorage.app',
+  messagingSenderId: '538967926219',
+  appId: '1:538967926219:web:020ab9808936f92ec6024e',
+  measurementId: 'G-Q291Q997JB'
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const me=()=>auth.currentUser.uid,party=(id)=>doc(db,'parties',id);
+const myName=async()=>((await getDoc(doc(db,'players',me()))).data()?.name)||'بازیکن';
+const hash=async(t)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const list=(ref,cb)=>onSnapshot(ref,s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{console.error(e);say('خونده نشد. اینترنت یا VPN رو چک کن.')});
+const enter=async(id,extra)=>{const name=await myName();const b=writeBatch(db);extra?.(b);b.update(party(id),{members:arrayUnion(me()),['names.'+me()]:name});await b.commit()};
+window.api={
+watchParties:(cb)=>list(query(collection(db,'parties'),where('members','array-contains',me())),cb),
+watchInvites:(cb)=>list(collection(db,'players',me(),'invites'),cb),
+watchFriends:(cb)=>list(collection(db,'players',me(),'friends'),cb),
+watchParty:(id,cb)=>onSnapshot(party(id),s=>cb(s.data()||null),()=>cb(null)),
+async create(d,pass){const abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',id=[...crypto.getRandomValues(new Uint8Array(6))].map(n=>abc[n%32]).join('');
+const b=writeBatch(db);b.set(party(id),{...d,dm:me(),members:[me()],names:{[me()]:await myName()}});b.set(doc(db,'parties',id,'secret','key'),{key:await hash(id+':'+pass)});await b.commit();return id},
+async join(id,pass){const key=await hash(id+':'+pass);await enter(id,b=>b.set(doc(db,'parties',id,'joins',me()),{key}))},
+async accept(id){await enter(id);await deleteDoc(doc(db,'players',me(),'invites',id))},
+decline:(id)=>deleteDoc(doc(db,'players',me(),'invites',id)),
+async invite(id,friend,name){await setDoc(doc(db,'players',friend,'invites',id),{name,from:await myName()})},
+leave:(id)=>updateDoc(party(id),{members:arrayRemove(me()),['names.'+me()]:deleteField()}),
+remove:(id)=>deleteDoc(party(id))};
+onAuthStateChanged(auth,(u)=>{user=u;route()});</script>
+</body></html>
