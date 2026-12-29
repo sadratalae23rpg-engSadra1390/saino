@@ -101,34 +101,56 @@ function renderTokens(){
   [...layer.children].forEach(n=>{if(!keep.has(n.dataset.id))n.remove();});
 }
 function setupTokenDrag(node){
-  let dragging=false,moved=false,start={},orig={},tid=null;
+  let dragging=false,moved=false,start={},orig={},tid=null,lastX=0,lastY=0;
   const onDown=e=>{
-    const t=tokens[node.dataset.id];if(!t||t.locked)return;
+    const t=tokens[node.dataset.id];if(!t)return;
     if(!(isDM||t.owner===user.uid))return;
     dragging=true;moved=false;tid=node.dataset.id;
-    const pt=e.touches?e.touches[0]:e;start={x:pt.clientX,y:pt.clientY};orig={x:t.x||100,y:t.y||100};e.preventDefault();
+    const pt=e.touches?e.touches[0]:e;
+    lastX=pt.clientX;lastY=pt.clientY;
+    start={x:pt.clientX,y:pt.clientY};orig={x:t.x||100,y:t.y||100};
+    e.preventDefault();
   };
-  const onMove=e=>{if(!dragging)return;const pt=e.touches?e.touches[0]:e;
+  const onMove=e=>{
+    if(!dragging)return;
+    const pt=e.touches?e.touches[0]:e;
+    lastX=pt.clientX;lastY=pt.clientY;
     const dx=pt.clientX-start.x,dy=pt.clientY-start.y;
-    if(Math.abs(dx)>4||Math.abs(dy)>4)moved=true;
-    node.style.left=(orig.x+dx/mapScale)+'px';
-    node.style.top=(orig.y+dy/mapScale)+'px';};
-  const onUp=async()=>{
-    if(!dragging||!tid)return;dragging=false;
-    if(moved){const x=parseFloat(node.style.left)||0,y=parseFloat(node.style.top)||0;
-      try{await api.moveToken(currentPartyId,tid,x,y);}catch(err){console.error(err);}}
-    tid=null;
+    if(Math.abs(dx)>6||Math.abs(dy)>6){
+      if(tokens[tid]&&tokens[tid].locked)return;
+      moved=true;
+      node.style.left=(orig.x+dx/mapScale)+'px';
+      node.style.top=(orig.y+dy/mapScale)+'px';
+    }
   };
-  node.addEventListener('mousedown',onDown);node.addEventListener('touchstart',onDown,{passive:false});
-  window.addEventListener('mousemove',onMove);window.addEventListener('touchmove',onMove,{passive:false});
-  window.addEventListener('mouseup',onUp);window.addEventListener('touchend',onUp);
+  const onUp=async()=>{
+    if(!dragging||!tid)return;
+    dragging=false;
+    const id=tid;tid=null;
+    if(moved){
+      const x=parseFloat(node.style.left)||0,y=parseFloat(node.style.top)||0;
+      try{await api.moveToken(currentPartyId,id,x,y);}catch(err){console.error(err);}
+    } else {
+      showTokenMenu(node,lastX,lastY);
+    }
+  };
+  node.addEventListener('mousedown',onDown);
+  node.addEventListener('touchstart',onDown,{passive:false});
+  window.addEventListener('mousemove',onMove);
+  window.addEventListener('touchmove',onMove,{passive:false});
+  window.addEventListener('mouseup',onUp);
+  window.addEventListener('touchend',onUp);
   node.addEventListener('contextmenu',e=>{e.preventDefault();showTokenMenu(node,e.clientX,e.clientY);});
-  node.addEventListener('dblclick',e=>{showTokenMenu(node,e.clientX,e.clientY);});
 }
 function showTokenMenu(node,x,y){
   const t=tokens[node.dataset.id];if(!t)return;
   if(!(isDM||t.owner===user.uid))return;
-  const m=$('tokenMenu');m.hidden=false;m.style.left=Math.min(x,innerWidth-160)+'px';m.style.top=Math.min(y,innerHeight-120)+'px';
+  const m=$('tokenMenu');
+  m.hidden=false;
+  const left=Math.max(8,Math.min(x,innerWidth-160));
+  const top=Math.max(8,Math.min(y,innerHeight-140));
+  m.style.left=left+'px';
+  m.style.top=top+'px';
   m.dataset.tid=node.dataset.id;
 }
 function hideTokenMenu(){$('tokenMenu').hidden=true;}
