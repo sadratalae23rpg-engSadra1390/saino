@@ -43,7 +43,8 @@ function openVTT(id){
     partyData=p;if(!p){say('Party پیدا نشد.');return;}
     isDM=p.dm===user.uid;window.isDM=isDM;window.currentPartyId=id;
     $('vttTitle').textContent=p.name+(isDM?' (DM)':'');
-    $('btnAddToken').hidden=!isDM;if(window.PartyFog)window.PartyFog.setDM(isDM);$('btnMapUpload').style.display=isDM?'inline-flex':'none';$('btnMapUpload').hidden=!isDM;
+    $('btnAddToken').hidden=!isDM;
+    $('btnMapUpload').style.display=isDM?'inline-flex':'none';$('btnMapUpload').hidden=!isDM;
     const members=Object.entries(p.names||{});
     $('memberCount').textContent='('+members.length+')';
     rows($('memberList'),members,'',([uid,name])=>{
@@ -59,11 +60,10 @@ function openVTT(id){
       const img=$('mapImg');img.src=b.img;img.hidden=false;$('emptyMap').hidden=true;
       $('gridOverlay').hidden=!b.grid;
       if(b.cell)$('gridOverlay').style.backgroundSize=b.cell+'px '+b.cell+'px';
-      if(img.complete){/*ok*/}else img.onload=()=>{if(window.PartyFog)window.PartyFog.onBoard(b);};
     } else {
       $('mapImg').hidden=true;$('emptyMap').hidden=false;$('gridOverlay').hidden=true;
     }
-    if(window.PartyFog)window.PartyFog.onBoard(b);}));
+  }));
   stops.push(api.watchTokens(id,list=>{
     tokens={};list.forEach(t=>tokens[t.id]=t);
     renderTokens();
@@ -95,7 +95,8 @@ function renderTokens(){
     else node.style.backgroundImage='';
     node.querySelector('.label').textContent=t.name||'';
     node.classList.toggle('mine',t.owner===user.uid);
-    node.classList.toggle('locked',!!t.locked);if(window.PartyFog)window.PartyFog.hideTokenIfFog(node,t);
+    node.classList.toggle('locked',!!t.locked);
+    node.style.display='';
   });
   [...layer.children].forEach(n=>{if(!keep.has(n.dataset.id))n.remove();});
 }
@@ -138,11 +139,11 @@ $('burgerSide').onclick=()=>$('sidePanel').classList.toggle('open');
 (function setupPan(){
   const vp=$('mapViewport');
   let start={},orig={};
-  const down=e=>{if(e.target.closest('.token'))return;if(window.PartyFog&&window.PartyFog.interceptPan(e))return;panning=true;vp.classList.add('panning');
+  const down=e=>{if(e.target.closest('.token'))return;panning=true;vp.classList.add('panning');
     const pt=e.touches?e.touches[0]:e;start={x:pt.clientX,y:pt.clientY};orig={x:mapX,y:mapY};};
-  const move=e=>{if(window.PartyFog&&window.PartyFog.onPanMove(e))return;if(!panning)return;const pt=e.touches?e.touches[0]:e;
+  const move=e=>{if(!panning)return;const pt=e.touches?e.touches[0]:e;
     mapX=orig.x+(pt.clientX-start.x);mapY=orig.y+(pt.clientY-start.y);applyMapTransform();e.preventDefault();};
-  const up=()=>{panning=false;if(window.PartyFog)window.PartyFog.onPanUp();vp.classList.remove('panning');};
+  const up=()=>{panning=false;vp.classList.remove('panning');};
   vp.addEventListener('mousedown',down);vp.addEventListener('touchstart',down,{passive:true});
   window.addEventListener('mousemove',move);window.addEventListener('touchmove',move,{passive:true});
   window.addEventListener('mouseup',up);window.addEventListener('touchend',up);
