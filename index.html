@@ -2,17 +2,22 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Inquisitors</title>
 <script>
-// Load last known-good full index from jsDelivr (commit b65bbdd)
-fetch('https://cdn.jsdelivr.net/gh/sadratalae23rpg-engSadra1390/saino@b65bbddc6a639c0b5734a58fdc2d4ba4cc43e9aa/index.html')
-  .then(r => r.text())
-  .then(html => { document.open(); document.write(html); document.close(); })
-  .catch(() => { document.body.innerHTML = '<p style="text-align:center;margin:2rem;font-family:Tahoma">بارگذاری ناموفق. <a href="https://cdn.jsdelivr.net/gh/sadratalae23rpg-engSadra1390/saino@b65bbddc6a639c0b5734a58fdc2d4ba4cc43e9aa/index.html">اینجا کلیک کنید</a></p>'; });
+(function(){
+  var url = 'https://cdn.jsdelivr.net/gh/sadratalae23rpg-engSadra1390/saino@b65bbddc6a639c0b5734a58fdc2d4ba4cc43e9aa/index.html';
+  fetch(url).then(function(r){ return r.text(); }).then(function(html){
+    document.open();
+    document.write(html);
+    document.close();
+  }).catch(function(){
+    document.body.innerHTML = '<p style="font-family:Tahoma;text-align:center;margin:3rem">بارگذاری نشد. <a href="'+url+'">اینجا باز کنید</a></p>';
+  });
+})();
 </script>
 </head>
 <body>
-<p style="text-align:center;margin:2rem;font-family:Tahoma">در حال بازگردانی سایت…</p>
+<p style="font-family:Tahoma;text-align:center;margin:3rem">در حال بارگذاری سایت…</p>
 </body>
 </html>
