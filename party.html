@@ -132,6 +132,7 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
     <label id="btnMapUpload" class="pill gold" style="display:none;align-items:center;cursor:pointer">نقشه
       <input type="file" id="mapFile" accept="image/*" hidden>
     </label>
+    <input type="file" id="npcFile" accept="image/*" hidden>
   </div>
 </div>
 <script>
@@ -279,16 +280,32 @@ $('burgerSide').onclick=()=>$('sidePanel').classList.toggle('open');
 $('mapFile').onchange=async e=>{const file=e.target.files[0];if(!file||!isDM)return;
   const img=await shrink(file,1200,0.75);
   await api.setBoard(currentPartyId,{img,title:'نقشه',note:'',grid:true,cell:50});e.target.value='';};
-$('btnAddToken').onclick=async()=>{if(!isDM)return;
-  const name=prompt('نام مهره (NPC یا دشمن):','دشمن');if(!name)return;
-  const wantPhoto=confirm('عکس هم برای مهره انتخاب کنی؟');
+$('btnAddToken').onclick=async()=>{
+  if(!isDM)return;
+  const name=prompt('نام مهره (NPC یا دشمن):','دشمن');
+  if(!name)return;
   let imgData='';
-  if(wantPhoto){imgData=await new Promise(resolve=>{const inp=document.createElement('input');
-    inp.type='file';inp.accept='image/*';
-    inp.onchange=async()=>{if(!inp.files[0])return resolve('');try{resolve(await shrink(inp.files[0],200,0.7));}catch{resolve('');}};
-    inp.click();setTimeout(()=>resolve(imgData||''),20000);});}
+  const wantPhoto=confirm('عکس هم برای مهره انتخاب کنی؟\nOK = انتخاب عکس\nCancel = بدون عکس');
+  if(wantPhoto){
+    imgData=await new Promise(resolve=>{
+      const inp=$('npcFile');
+      inp.value='';
+      const onChange=async()=>{
+        inp.removeEventListener('change',onChange);
+        if(!inp.files||!inp.files[0])return resolve('');
+        try{resolve(await shrink(inp.files[0],200,0.7));}
+        catch(e){console.error(e);resolve('');}
+      };
+      inp.addEventListener('change',onChange);
+      inp.click();
+      setTimeout(()=>{inp.removeEventListener('change',onChange);resolve(imgData||'');},60000);
+    });
+  }
   const id='npc_'+Date.now().toString(36);
-  await api.setToken(currentPartyId,id,{x:180+Math.random()*100,y:180+Math.random()*100,name,img:imgData||'',owner:user.uid,type:'npc',locked:false});
+  await api.setToken(currentPartyId,id,{
+    x:180+Math.random()*100,y:180+Math.random()*100,
+    name,img:imgData||'',owner:user.uid,type:'npc',locked:false
+  });
 };
 async function ensureMyToken(pid){try{
   const name=await api.myName();const photo=await loadAvatar(user.uid);
