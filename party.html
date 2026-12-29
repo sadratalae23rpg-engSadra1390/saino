@@ -51,17 +51,10 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
 #chatLog b{color:var(--gold)}
 #chatForm{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}
 #chatForm input{flex:1;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#1a0a0c}
-#diceResult{position:absolute;top:60px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:var(--gold);font-size:2rem;font-weight:700;padding:10px 24px;border-radius:16px;z-index:30;pointer-events:none;opacity:0;transition:opacity .3s,transform .25s}
-#diceResult.show{opacity:1;transform:translateX(-50%) scale(1.05)}
 @media(max-width:720px){#sidePanel{position:absolute;top:0;bottom:0;right:0;transform:translateX(105%);box-shadow:-8px 0 24px rgba(0,0,0,.4)}#sidePanel.open{transform:translateX(0)}}
 #tokenMenu{position:fixed;z-index:40;display:flex;flex-direction:column;gap:6px;padding:8px;background:rgba(20,8,10,.96);border:1px solid var(--gold);border-radius:14px;min-width:140px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 #tokenMenu[hidden]{display:none!important}
 #tokenMenu button{width:100%;text-align:center}
-#dieStage{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);width:min(42vw,210px);height:min(48vw,230px);z-index:60;pointer-events:none;display:block}
-#dieStage[hidden]{display:none!important}
-#dieCanvas{width:100%;height:100%;display:block}
-#dieNum{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-family:Lalezar,sans-serif;font-size:1.7rem;color:#ffe7a3;text-shadow:0 2px 0 #3b2200,0 6px 12px #000;opacity:0}
-#dieNum.show{opacity:1;transition:opacity .2s}
 #burgerSide{display:none}@media(max-width:720px){#burgerSide{display:inline-flex}}
 .emptyMap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:rgba(255,255,255,.5);pointer-events:none;padding:20px}
 </style>
@@ -123,22 +116,16 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
         <div id="tokensLayer"></div>
       </div>
       <div class="emptyMap" id="emptyMap">هنوز نقشه‌ای بارگذاری نشده.<br>DM می‌تواند از نوار پایین نقشه اضافه کند.</div>
-      <div id="diceResult"></div>
       <div id="chatBox" hidden>
         <div id="chatLog"></div>
         <form id="chatForm"><input id="chatInput" maxlength="500" placeholder="پیام…" autocomplete="off"><button class="gold" type="submit">ارسال</button></form>
       </div>
     </div>
   </div>
-  <div id="dieStage" hidden>
-    <canvas id="dieCanvas" width="280" height="280"></canvas>
-    <div id="dieNum"></div>
-  </div>
   <div id="toolsBar">
     <button type="button" id="btnZoomIn">＋</button>
     <button type="button" id="btnZoomOut">－</button>
     <button type="button" id="btnGrid">گرید</button>
-    <button type="button" id="btnDice">تاس D20</button>
     <button type="button" id="btnChat">چت</button>
     <button type="button" id="btnAddToken" hidden>+ مهره</button>
     <label id="btnMapUpload" class="pill gold" style="display:none;align-items:center;cursor:pointer">نقشه
@@ -297,180 +284,6 @@ $('btnZoomIn').onclick=()=>{mapScale=Math.min(4,mapScale*1.2);applyMapTransform(
 $('btnZoomOut').onclick=()=>{mapScale=Math.max(0.2,mapScale/1.2);applyMapTransform();};
 $('btnGrid').onclick=async()=>{if(!isDM||!currentPartyId)return;
   await api.setBoard(currentPartyId,{...(board||{}),grid:!(board&&board.grid),cell:(board&&board.cell)||50});};
-let dieRigPromise=null;
-function ensureDieRig(){
-  if(dieRigPromise)return dieRigPromise;
-  dieRigPromise=new Promise(resolve=>{
-    const build=()=>{
-      try{
-        const T=THREE;
-        const canvas=$('dieCanvas');
-        const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
-        renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
-        renderer.setSize(210,230,false);
-        const scene=new T.Scene();
-        const cam=new T.PerspectiveCamera(30,210/230,0.1,40);
-        cam.position.set(0.15,2.05,3.7);
-        cam.lookAt(0,0.22,0);
-        scene.add(new T.AmbientLight(0xfff6e4,0.78));
-        const key=new T.DirectionalLight(0xfff4d4,0.9);key.position.set(2.4,5,2.2);scene.add(key);
-        const fill=new T.DirectionalLight(0x9eb6ff,0.28);fill.position.set(-3,2,-2);scene.add(fill);
-        const floor=new T.Mesh(
-          new T.CircleGeometry(1.7,48),
-          new T.MeshStandardMaterial({color:0x24110e,roughness:1,metalness:0})
-        );
-        floor.rotation.x=-Math.PI/2;scene.add(floor);
-        const ring=new T.Mesh(
-          new T.RingGeometry(1.55,1.7,48),
-          new T.MeshBasicMaterial({color:0xc9a15a,side:T.DoubleSide,transparent:true,opacity:0.85})
-        );
-        ring.rotation.x=-Math.PI/2;ring.position.y=0.003;scene.add(ring);
-        const shadow=new T.Mesh(
-          new T.CircleGeometry(0.38,24),
-          new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.32})
-        );
-        shadow.rotation.x=-Math.PI/2;shadow.position.y=0.008;scene.add(shadow);
-        const R=0.42;
-        const die=new T.Group();
-        const core=new T.Mesh(
-          new T.IcosahedronGeometry(R*0.98,0),
-          new T.MeshStandardMaterial({color:0x102448,roughness:0.55,metalness:0.08,flatShading:true})
-        );
-        die.add(core);
-        const src=new T.IcosahedronGeometry(R,0).toNonIndexed();
-        const p=src.attributes.position;
-        const faces=[];
-        for(let i=0;i<20;i++){
-          const A=new T.Vector3().fromBufferAttribute(p,i*3);
-          const B=new T.Vector3().fromBufferAttribute(p,i*3+1);
-          const C=new T.Vector3().fromBufferAttribute(p,i*3+2);
-          const center=A.clone().add(B).add(C).multiplyScalar(1/3);
-          let normal=B.clone().sub(A).cross(C.clone().sub(A)).normalize();
-          if(normal.dot(center)<0)normal.negate();
-          const inset=v=>v.clone().lerp(center,0.08).add(normal.clone().multiplyScalar(0.012));
-          const a=inset(A),b=inset(B),c=inset(C);
-          const geo=new T.BufferGeometry();
-          geo.setAttribute('position',new T.Float32BufferAttribute([a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z],3));
-          geo.setAttribute('uv',new T.Float32BufferAttribute([0.5,1, 0.06,0.06, 0.94,0.06],2));
-          geo.computeVertexNormals();
-          const cv=document.createElement('canvas');cv.width=256;cv.height=256;
-          const g=cv.getContext('2d');
-          g.clearRect(0,0,256,256);
-          const dark=i%2===0;
-          g.beginPath();g.moveTo(128,16);g.lineTo(16,236);g.lineTo(240,236);g.closePath();
-          const grd=g.createLinearGradient(40,20,210,240);
-          grd.addColorStop(0,dark?'#3d74d6':'#2a5bb8');
-          grd.addColorStop(1,dark?'#17367a':'#122a5e');
-          g.fillStyle=grd;g.fill();
-          g.lineWidth=14;g.strokeStyle='#e7c56a';g.stroke();
-          g.fillStyle='#fff6d8';
-          g.font='700 86px Vazirmatn,Tahoma,sans-serif';
-          g.textAlign='center';g.textBaseline='middle';
-          g.fillText(String(i+1),128,156);
-          const tex=new T.CanvasTexture(cv);tex.anisotropy=4;
-          const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({map:tex,transparent:true}));
-          die.add(mesh);
-          faces.push(normal.clone().normalize());
-        }
-        scene.add(die);
-        renderer.render(scene,cam);
-        resolve({T,renderer,scene,cam,die,shadow,R,faces});
-      }catch(e){console.error(e);resolve(null);}
-    };
-    if(window.THREE)build();
-    else{
-      const s=document.createElement('script');
-      s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-      s.onload=build;s.onerror=()=>resolve(null);
-      document.head.appendChild(s);
-    }
-  });
-  return dieRigPromise;
-}
-function spinBy(q,w,dt){
-  const dq=new THREE.Quaternion(w.x*dt*0.5,w.y*dt*0.5,w.z*dt*0.5,0);
-  dq.multiply(q);
-  q.x+=dq.x;q.y+=dq.y;q.z+=dq.z;q.w+=dq.w;
-  q.normalize();
-}
-async function showD20Roll(){
-  const stage=$('dieStage'),label=$('dieNum');
-  stage.hidden=false;label.classList.remove('show');label.textContent='';
-  const rig=await ensureDieRig();
-  if(!rig){
-    const n=1+Math.floor(Math.random()*20);
-    label.textContent=String(n);label.classList.add('show');
-    await new Promise(r=>setTimeout(r,800));
-    stage.hidden=true;return n;
-  }
-  const {T,renderer,scene,cam,die,shadow,R,faces}=rig;
-  const side=Math.random()<0.5?-1:1;
-  const pos=new T.Vector3(side*(1.15+Math.random()*0.15),1.85+Math.random()*0.2,(Math.random()-0.5)*0.25);
-  const vel=new T.Vector3(-side*(1.35+Math.random()*0.35),1.15+Math.random()*0.35,(Math.random()-0.5)*0.55);
-  const ang=new T.Vector3((Math.random()*2-1)*6.5,(Math.random()*2-1)*6.5,(Math.random()*2-1)*5.5);
-  die.position.copy(pos);
-  die.quaternion.set(Math.random(),Math.random(),Math.random(),Math.random()).normalize();
-  let rest=0;
-  const t0=performance.now();
-  await new Promise(done=>{
-    let last=t0;
-    const frame=now=>{
-      let dt=Math.min(0.02,(now-last)/1000);last=now;
-      const steps=2;
-      for(let s=0;s<steps;s++){
-        const h=dt/steps;
-        vel.y-=9.2*h;
-        pos.addScaledVector(vel,h);
-        spinBy(die.quaternion,ang,h);
-        if(pos.y<=R){
-          pos.y=R;
-          if(vel.y<0)vel.y=-vel.y*0.34;
-          vel.x*=0.86;vel.z*=0.86;
-          ang.multiplyScalar(0.86);
-          ang.x+=vel.z*0.8;ang.z-=vel.x*0.8;
-        }
-      }
-      if(pos.y<=R+0.004 && Math.hypot(vel.x,vel.y,vel.z)<0.35 && ang.length()<1.1){
-        rest+=dt*steps;
-        vel.multiplyScalar(0.9);ang.multiplyScalar(0.88);
-        if(rest>0.18){vel.set(0,0,0);ang.set(0,0,0);pos.y=R;}
-      }else rest=0;
-      die.position.copy(pos);
-      const lift=Math.max(0,pos.y-R);
-      shadow.position.set(pos.x*0.92,0.01,pos.z*0.92);
-      const sc=Math.max(0.45,0.95-lift*0.35);
-      shadow.scale.setScalar(sc);
-      shadow.material.opacity=0.18+0.16*(1-Math.min(1,lift));
-      renderer.render(scene,cam);
-      if(now-t0<2400)requestAnimationFrame(frame);else done();
-    };
-    requestAnimationFrame(frame);
-  });
-  let best=0,bestY=-2;
-  faces.forEach((n,i)=>{
-    const y=n.clone().applyQuaternion(die.quaternion).y;
-    if(y>bestY){bestY=y;best=i;}
-  });
-  const n=best+1;
-  label.textContent=n===20?'20  بیست':(n===1?'1  یک':String(n));
-  label.classList.add('show');
-  renderer.render(scene,cam);
-  await new Promise(r=>setTimeout(r,1150));
-  stage.hidden=true;
-  return n;
-}
-$('btnDice').onclick=async()=>{
-  const btn=$('btnDice');
-  if(btn.dataset.rolling)return;
-  btn.dataset.rolling='1';btn.textContent='…';
-  try{
-    const r=await showD20Roll();
-    const crit=r===20?' Critical!':(r===1?' Fumble':'');
-    if(currentPartyId&&api.sendChat)api.sendChat(currentPartyId,'تاس D20: '+r+crit).catch(()=>{});
-  }catch(e){console.error(e);}
-  btn.textContent='تاس D20';delete btn.dataset.rolling;
-};
-
 $('btnChat').onclick=()=>{$('chatBox').hidden=!$('chatBox').hidden;};
 $('chatForm').onsubmit=async e=>{e.preventDefault();const text=$('chatInput').value.trim();if(!text||!currentPartyId)return;
   $('chatInput').value='';await api.sendChat(currentPartyId,text);};
