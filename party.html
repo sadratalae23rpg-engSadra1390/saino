@@ -1,1 +1,17 @@
-PLACEHOLDER
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Party | Inquisitors</title>
+</head>
+<body>
+<p style="font-family:sans-serif;text-align:center;margin-top:40px">در حال بارگذاری Party…</p>
+<script>
+fetch('https://cdn.jsdelivr.net/gh/Sadratalae23RPG-EngSadra1390/saino@e8b5623999bf0cbca1978d4b253d5f0e305937ea/party.html')
+.then(r=>{if(!r.ok)throw new Error(r.status);return r.text();})
+.then(html=>{document.open();document.write(html);document.close();})
+.catch(e=>{document.body.innerHTML='<p style="text-align:center;color:red">بارگذاری ناموفق بود. لطفاً صفحه را رفرش کن.</p><pre>'+e+'</pre>';});
+</script>
+</body>
+</html>
