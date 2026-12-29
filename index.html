@@ -5,15 +5,74 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Inquisitors</title>
 <script>
-(function(){
-  var url = 'https://cdn.jsdelivr.net/gh/sadratalae23rpg-engSadra1390/saino@b65bbddc6a639c0b5734a58fdc2d4ba4cc43e9aa/index.html';
-  fetch(url).then(function(r){ return r.text(); }).then(function(html){
-    document.open();
-    document.write(html);
-    document.close();
-  }).catch(function(){
-    document.body.innerHTML = '<p style="font-family:Tahoma;text-align:center;margin:3rem">بارگذاری نشد. <a href="'+url+'">اینجا باز کنید</a></p>';
-  });
+(function () {
+  var BASE = 'https://cdn.jsdelivr.net/gh/sadratalae23rpg-engSadra1390/saino@b65bbddc6a639c0b5734a58fdc2d4ba4cc43e9aa/index.html';
+  var SKIN = 'library-cabinet-skin.jpg';
+
+  function injectCabinet() {
+    if (document.querySelector('#lib .cabinet-shell')) return;
+    var lib = document.getElementById('lib');
+    var grid = document.getElementById('bookGrid');
+    if (!lib || !grid) return;
+
+    if (!document.getElementById('cabinet-css')) {
+      var style = document.createElement('style');
+      style.id = 'cabinet-css';
+      style.textContent = [
+        '#lib .cabinet-shell{position:relative;width:100%;max-width:860px;margin:0 auto 20px;overflow:hidden;border-radius:12px;background:#1b0e08;border:1px solid rgba(176,141,69,.65);box-shadow:0 16px 38px rgba(0,0,0,.42),inset 0 0 0 4px rgba(40,20,10,.7)}',
+        '#lib .cabinet-shell:before{content:"";position:absolute;z-index:2;inset:5px;border:1px solid rgba(222,183,126,.18);border-radius:8px;pointer-events:none}',
+        '#lib .cabinet-skin{display:block;width:100%;height:auto;margin:0;border:0}',
+        '#lib .cabinet-add{position:absolute;z-index:4;left:50%;top:22.4%;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(42px,5.6vw,58px);height:clamp(42px,5.6vw,58px);padding:0;border-radius:50%;border:1px solid #e8c98f;color:#fff0c9;background:linear-gradient(145deg,#8a6136,#432615);box-shadow:0 3px 12px rgba(0,0,0,.72),inset 0 1px 3px rgba(255,235,194,.42);font:400 clamp(27px,4vw,36px)/1 Georgia,serif;text-shadow:0 1px 2px #241309;cursor:pointer}',
+        '#lib .cabinet-add:after{content:"";position:absolute;inset:4px;border:1px solid rgba(245,215,164,.35);border-radius:50%;pointer-events:none}',
+        '#lib .cabinet-add:active{transform:translate(-50%,-50%) scale(.94)}',
+        '#lib .bookGrid{scroll-margin-top:76px}',
+        'body:has(#lib:not([hidden])) main{max-width:900px;padding-left:clamp(8px,2vw,18px);padding-right:clamp(8px,2vw,18px)}'
+      ].join('');
+      document.head.appendChild(style);
+    }
+
+    var shell = document.createElement('div');
+    shell.className = 'cabinet-shell';
+    shell.setAttribute('aria-label', 'قفسه‌ی کتابخانه‌ی شخصی');
+
+    var img = document.createElement('img');
+    img.className = 'cabinet-skin';
+    img.src = SKIN;
+    img.alt = 'قفسه‌ی چوبی تیره با سه طبقه و سه کشو';
+
+    var btn = document.createElement('button');
+    btn.className = 'cabinet-add';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'افزودن کتاب');
+    btn.title = 'افزودن کتاب';
+    btn.textContent = '+';
+    btn.onclick = function () {
+      var g = document.getElementById('bookGrid');
+      if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    shell.appendChild(img);
+    shell.appendChild(btn);
+    grid.parentNode.insertBefore(shell, grid);
+  }
+
+  fetch(BASE)
+    .then(function (r) { return r.text(); })
+    .then(function (html) {
+      document.open();
+      document.write(html);
+      document.close();
+      // after rewrite, scripts in written doc run; inject on next tick
+      setTimeout(injectCabinet, 0);
+      setTimeout(injectCabinet, 300);
+      setTimeout(injectCabinet, 1000);
+    })
+    .catch(function () {
+      document.body.innerHTML =
+        '<p style="font-family:Tahoma;text-align:center;margin:3rem">بارگذاری نشد. <a href="' +
+        BASE +
+        '">اینجا باز کنید</a></p>';
+    });
 })();
 </script>
 </head>
