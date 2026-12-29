@@ -77,10 +77,7 @@ function openVTT(id){
   ensureMyToken(id);
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));}
-function applyMapTransform(){
-  window.mapScale=mapScale;window.mapX=mapX;window.mapY=mapY;
-  $('mapStage').style.transform=`translate(${mapX}px,${mapY}px) scale(${mapScale})`;
-}
+function applyMapTransform(){window.mapScale=mapScale;window.mapX=mapX;window.mapY=mapY;$('mapStage').style.transform=`translate(${mapX}px,${mapY}px) scale(${mapScale})`;}
 function renderTokens(){
   const layer=$('tokensLayer');
   const keep=new Set();
@@ -103,38 +100,27 @@ function renderTokens(){
   [...layer.children].forEach(n=>{if(!keep.has(n.dataset.id))n.remove();});
 }
 function setupTokenDrag(node){
-  let dragging=false,ox=0,oy=0,tid=null;
-  const down=e=>{
+  let dragging=false,moved=false,start={},orig={},tid=null;
+  const onDown=e=>{
     const t=tokens[node.dataset.id];if(!t||t.locked)return;
     if(!(isDM||t.owner===user.uid))return;
-    dragging=true;tid=node.dataset.id;
-    const pt=e.touches?e.touches[0]:e;
-    const vp=$('mapViewport').getBoundingClientRect();
-    ox=(pt.clientX-vp.left-mapX)/mapScale-(t.x||0);
-    oy=(pt.clientY-vp.top-mapY)/mapScale-(t.y||0);
-    e.preventDefault();e.stopPropagation();
+    dragging=true;moved=false;tid=node.dataset.id;
+    const pt=e.touches?e.touches[0]:e;start={x:pt.clientX,y:pt.clientY};orig={x:t.x||100,y:t.y||100};e.preventDefault();
   };
-  const move=e=>{
-    if(!dragging||!tid)return;
-    const pt=e.touches?e.touches[0]:e;
-    const vp=$('mapViewport').getBoundingClientRect();
-    const x=(pt.clientX-vp.left-mapX)/mapScale-ox;
-    const y=(pt.clientY-vp.top-mapY)/mapScale-oy;
-    node.style.left=x+'px';node.style.top=y+'px';
-    e.preventDefault();
-  };
-  const up=async()=>{
+  const onMove=e=>{if(!dragging)return;const pt=e.touches?e.touches[0]:e;
+    const dx=pt.clientX-start.x,dy=pt.clientY-start.y;
+    if(Math.abs(dx)>4||Math.abs(dy)>4)moved=true;
+    node.style.left=(orig.x+dx/mapScale)+'px';
+    node.style.top=(orig.y+dy/mapScale)+'px';};
+  const onUp=async()=>{
     if(!dragging||!tid)return;dragging=false;
-    const x=parseFloat(node.style.left)||0,y=parseFloat(node.style.top)||0;
-    try{await api.moveToken(currentPartyId,tid,x,y);}catch(err){console.error(err);}
+    if(moved){const x=parseFloat(node.style.left)||0,y=parseFloat(node.style.top)||0;
+      try{await api.moveToken(currentPartyId,tid,x,y);}catch(err){console.error(err);}}
     tid=null;
   };
-  node.addEventListener('pointerdown',down);
-  node.addEventListener('touchstart',down,{passive:false});
-  addEventListener('pointermove',move);
-  addEventListener('touchmove',move,{passive:false});
-  addEventListener('pointerup',up);
-  addEventListener('touchend',up);
+  node.addEventListener('mousedown',onDown);node.addEventListener('touchstart',onDown,{passive:false});
+  window.addEventListener('mousemove',onMove);window.addEventListener('touchmove',onMove,{passive:false});
+  window.addEventListener('mouseup',onUp);window.addEventListener('touchend',onUp);
   node.addEventListener('contextmenu',e=>{e.preventDefault();showTokenMenu(node,e.clientX,e.clientY);});
   node.addEventListener('dblclick',e=>{showTokenMenu(node,e.clientX,e.clientY);});
 }
@@ -149,23 +135,32 @@ $('btnBack').onclick=()=>{location.hash='';};
 $('btnLeave').onclick=async()=>{if(!confirm('از Party خارج شی؟'))return;await api.leave(currentPartyId);location.hash='';};
 $('btnCopyInvite').onclick=()=>{const url=location.origin+location.pathname+'#invite='+user.uid;navigator.clipboard.writeText(url).then(()=>alert('لینک دعوت کپی شد'));};
 $('burgerSide').onclick=()=>$('sidePanel').classList.toggle('open');
-$('btnZoomIn').onclick=()=>{mapScale=Math.min(3,mapScale*1.2);applyMapTransform();};
-$('btnZoomOut').onclick=()=>{mapScale=Math.max(0.3,mapScale/1.2);applyMapTransform();};
-$('btnGrid').onclick=async()=>{if(!isDM||!board)return;await api.setBoard(currentPartyId,{grid:!board.grid});};
-$('btnChat').onclick=()=>$('chatBox').hidden=!$('chatBox').hidden;
-$('chatForm').onsubmit=async e=>{e.preventDefault();const inp=$('chatInput');const t=inp.value.trim();if(!t)return;inp.value='';await api.sendChat(currentPartyId,t);};
 (function setupPan(){
   const vp=$('mapViewport');
+  let start={},orig={};
   const down=e=>{if(e.target.closest('.token'))return;if(window.PartyFog&&window.PartyFog.interceptPan(e))return;panning=true;vp.classList.add('panning');
-    const pt=e.touches?e.touches[0]:e;vp._lx=pt.clientX;vp._ly=pt.clientY;};
+    const pt=e.touches?e.touches[0]:e;start={x:pt.clientX,y:pt.clientY};orig={x:mapX,y:mapY};};
   const move=e=>{if(window.PartyFog&&window.PartyFog.onPanMove(e))return;if(!panning)return;const pt=e.touches?e.touches[0]:e;
-    mapX+=(pt.clientX-vp._lx);mapY+=(pt.clientY-vp._ly);vp._lx=pt.clientX;vp._ly=pt.clientY;applyMapTransform();e.preventDefault();};
+    mapX=orig.x+(pt.clientX-start.x);mapY=orig.y+(pt.clientY-start.y);applyMapTransform();e.preventDefault();};
   const up=()=>{panning=false;if(window.PartyFog)window.PartyFog.onPanUp();vp.classList.remove('panning');};
-  vp.addEventListener('pointerdown',down);vp.addEventListener('touchstart',down,{passive:false});
-  addEventListener('pointermove',move);addEventListener('touchmove',move,{passive:false});
-  addEventListener('pointerup',up);addEventListener('touchend',up);
-  vp.addEventListener('wheel',e=>{e.preventDefault();const d=e.deltaY>0?0.9:1.1;mapScale=Math.min(3,Math.max(0.3,mapScale*d));applyMapTransform();},{passive:false});
+  vp.addEventListener('mousedown',down);vp.addEventListener('touchstart',down,{passive:true});
+  window.addEventListener('mousemove',move);window.addEventListener('touchmove',move,{passive:true});
+  window.addEventListener('mouseup',up);window.addEventListener('touchend',up);
+  vp.addEventListener('wheel',e=>{e.preventDefault();mapScale=Math.min(4,Math.max(0.2,mapScale*(e.deltaY>0?0.9:1.1)));applyMapTransform();},{passive:false});
 })();
+(()=>{const vp=$('mapViewport');let pinchStartDist=0,pinchStartScale=1;
+  const dist=(t1,t2)=>Math.hypot(t1.clientX-t2.clientX,t1.clientY-t2.clientY);
+  vp.addEventListener('touchstart',e=>{if(e.touches.length===2){pinchStartDist=dist(e.touches[0],e.touches[1]);pinchStartScale=mapScale;panning=false;}},{passive:true});
+  vp.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinchStartDist>0){e.preventDefault();
+    mapScale=Math.min(4,Math.max(0.2,pinchStartScale*(dist(e.touches[0],e.touches[1])/pinchStartDist)));applyMapTransform();}},{passive:false});
+  vp.addEventListener('touchend',e=>{if(e.touches.length<2)pinchStartDist=0;},{passive:true});
+})();
+$('btnZoomIn').onclick=()=>{mapScale=Math.min(4,mapScale*1.2);applyMapTransform();};
+$('btnZoomOut').onclick=()=>{mapScale=Math.max(0.2,mapScale/1.2);applyMapTransform();};
+$('btnGrid').onclick=async()=>{if(!isDM||!currentPartyId)return;
+  await api.setBoard(currentPartyId,{...(board||{}),grid:!(board&&board.grid)});};
+$('btnChat').onclick=()=>$('chatBox').hidden=!$('chatBox').hidden;
+$('chatForm').onsubmit=async e=>{e.preventDefault();const inp=$('chatInput');const t=inp.value.trim();if(!t)return;inp.value='';await api.sendChat(currentPartyId,t);};
 $('tokenMenu').onclick=async e=>{
   const act=e.target.dataset.act;if(!act)return;
   const id=$('tokenMenu').dataset.tid;const t=tokens[id];if(!t)return;hideTokenMenu();
