@@ -22,9 +22,6 @@ button,.pill{cursor:pointer;border:1px solid var(--gold);background:rgba(30,3,6,
 .row b{flex:1;min-width:0;overflow-wrap:anywhere}
 form label{display:block;margin:6px 0}
 form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:12px;border:1px solid #a8762a;background:#2a0408;color:var(--ink)}
-.cover{display:block;width:100%;border-radius:16px;border:2px solid var(--gold)}
-.long{white-space:pre-wrap;overflow-wrap:anywhere}
-.meta{text-align:center;opacity:.8;font-size:.9rem}
 #vtt{position:fixed;inset:0;display:flex;flex-direction:column;background:#0d0608;z-index:5}
 #vttTop{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:rgba(20,8,10,.95);border-bottom:1px solid var(--line);z-index:20}
 #vttTop .title{flex:1;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--gold)}
@@ -34,7 +31,7 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
 #mapStage{position:absolute;transform-origin:0 0;will-change:transform}
 #mapImg{display:block;max-width:none;user-select:none;pointer-events:none}
 #gridOverlay{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(242,193,78,.25) 1px,transparent 1px),linear-gradient(to bottom,rgba(242,193,78,.25) 1px,transparent 1px);background-size:50px 50px}
-.token{position:absolute;width:56px;height:56px;border-radius:50%;border:3px solid var(--gold);background:#222 center/cover;box-shadow:0 4px 12px rgba(0,0,0,.5);transform:translate(-50%,-50%);cursor:grab;z-index:10;user-select:none;touch-action:none}
+.token{position:absolute;width:56px;height:56px;border-radius:50%;border:3px solid var(--gold);background:#222 center/cover no-repeat;box-shadow:0 4px 12px rgba(0,0,0,.5);transform:translate(-50%,-50%);cursor:grab;z-index:10;user-select:none;touch-action:none}
 .token.locked{border-color:#888;opacity:.85;cursor:default}
 .token.mine{border-color:#7dffb3;box-shadow:0 0 0 2px rgba(125,255,179,.35),0 4px 12px rgba(0,0,0,.5)}
 .token .label{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.72rem;font-weight:700;background:rgba(0,0,0,.75);padding:1px 7px;border-radius:6px;pointer-events:none}
@@ -56,12 +53,8 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
 #chatForm input{flex:1;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#1a0a0c}
 #diceResult{position:absolute;top:60px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:var(--gold);font-size:2rem;font-weight:700;padding:10px 24px;border-radius:16px;z-index:30;pointer-events:none;opacity:0;transition:opacity .3s,transform .25s}
 #diceResult.show{opacity:1;transform:translateX(-50%) scale(1.05)}
-@media(max-width:720px){
-  #sidePanel{position:absolute;top:0;bottom:0;right:0;transform:translateX(105%);box-shadow:-8px 0 24px rgba(0,0,0,.4)}
-  #sidePanel.open{transform:translateX(0)}
-}
-#burgerSide{display:none}
-@media(max-width:720px){#burgerSide{display:inline-flex}}
+@media(max-width:720px){#sidePanel{position:absolute;top:0;bottom:0;right:0;transform:translateX(105%);box-shadow:-8px 0 24px rgba(0,0,0,.4)}#sidePanel.open{transform:translateX(0)}}
+#burgerSide{display:none}@media(max-width:720px){#burgerSide{display:inline-flex}}
 .emptyMap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:rgba(255,255,255,.5);pointer-events:none;padding:20px}
 </style>
 </head>
@@ -72,10 +65,8 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
 <p id="msg" role="status">در حال اتصال…</p>
 <section id="home" hidden>
 <p style="text-align:center"><a class="pill gold" href="#create">+ ساخت Party</a> <a class="pill" href="#join">ورود با کد</a></p>
-<h3 id="homeTitle"></h3>
-<div id="mine"></div>
-<h3>دعوت‌نامه‌ها</h3>
-<div id="invites"></div>
+<h3 id="homeTitle"></h3><div id="mine"></div>
+<h3>دعوت‌نامه‌ها</h3><div id="invites"></div>
 </section>
 <section id="create" hidden>
 <a href="#">→ Partyهای من</a>
@@ -104,9 +95,9 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
 </div>
 <div id="vtt" hidden>
   <div id="vttTop">
-    <button type="button" id="btnBack" title="برگشت">←</button>
+    <button type="button" id="btnBack">←</button>
     <span class="title" id="vttTitle">Party</span>
-    <button type="button" id="burgerSide" title="اعضا">اعضا</button>
+    <button type="button" id="burgerSide">اعضا</button>
     <button type="button" id="btnLeave" class="danger" style="font-size:.8rem;padding:6px 10px">خروج</button>
   </div>
   <div id="vttBody">
@@ -138,452 +129,221 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
     <button type="button" id="btnDice">تاس D20</button>
     <button type="button" id="btnChat">چت</button>
     <button type="button" id="btnAddToken" hidden>+ مهره</button>
-    <label id="btnMapUpload" class="pill gold" style="display:none;align-items:center;cursor:pointer">
-      نقشه
+    <label id="btnMapUpload" class="pill gold" style="display:none;align-items:center;cursor:pointer">نقشه
       <input type="file" id="mapFile" accept="image/*" hidden>
     </label>
   </div>
 </div>
 <script>
-const $ = id => document.getElementById(id);
-const el = (t, x, c) => { const n = document.createElement(t); if (x) n.textContent = x; if (c) n.className = c; return n; };
-let user = null, stops = [], currentPartyId = null, partyData = null, isDM = false;
-let mapScale = 1, mapX = 0, mapY = 0, panning = false;
-let tokens = {}, board = null;
-
-const say = t => { $('msg').textContent = t; };
-const btn = (text, act, cls) => {
-  const b = el('button', text, cls); b.type = 'button';
-  b.onclick = async () => { b.disabled = true; try { await act(b); } catch (e) { console.error(e); say('انجام نشد.'); } b.disabled = false; };
-  return b;
-};
-const showLobby = id => {
-  $('vtt').hidden = true; $('lobbyWrap').hidden = false;
-  ['home','create','join'].forEach(v => $(v).hidden = v !== id);
-};
-const rows = (box, list, empty, draw) => {
-  box.replaceChildren(...(list.length ? list.map(draw) : [el('p', empty)]));
-};
-
-function route() {
-  stops.forEach(s => s && s()); stops = [];
-  say('');
-  const h = location.hash.slice(1);
-  if (!user) { showLobby(''); return say('اول از سایت وارد حساب شو.'); }
-  if (h === 'create') return showLobby('create');
-  if (h === 'join') return showLobby('join');
-  if (h.startsWith('p=')) return openVTT(h.slice(2));
+const $=id=>document.getElementById(id);
+const el=(t,x,c)=>{const n=document.createElement(t);if(x)n.textContent=x;if(c)n.className=c;return n;};
+let user=null,stops=[],currentPartyId=null,partyData=null,isDM=false;
+let mapScale=1,mapX=0,mapY=0,panning=false;
+let tokens={},board=null;
+const avatarCache={};
+async function loadAvatar(uid){
+  if(avatarCache[uid]!==undefined)return avatarCache[uid];
+  try{const snap=await api.getAvatar(uid);avatarCache[uid]=snap||'';return avatarCache[uid];}
+  catch{avatarCache[uid]='';return '';}
+}
+const say=t=>{$('msg').textContent=t;};
+const btn=(text,act,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=async()=>{b.disabled=true;try{await act(b);}catch(e){console.error(e);say('انجام نشد.');}b.disabled=false;};return b;};
+const showLobby=id=>{$('vtt').hidden=true;$('lobbyWrap').hidden=false;['home','create','join'].forEach(v=>$(v).hidden=v!==id);};
+const rows=(box,list,empty,draw)=>{box.replaceChildren(...(list.length?list.map(draw):[el('p',empty)]));};
+function route(){
+  stops.forEach(s=>s&&s());stops=[];say('');
+  const h=location.hash.slice(1);
+  if(!user){showLobby('');return say('اول از سایت وارد حساب شو.');}
+  if(h==='create')return showLobby('create');
+  if(h==='join')return showLobby('join');
+  if(h.startsWith('p='))return openVTT(h.slice(2));
   showLobby('home');
-  const friend = h.startsWith('invite=') ? h.slice(7) : '';
-  $('homeTitle').textContent = friend ? 'دوستت رو به کدوم Party دعوت کنم؟' : 'Partyهای من';
-  stops.push(api.watchParties(l => rows($('mine'), l, 'هنوز عضو Partyای نیستی.', p => {
-    const d = el('div', '', 'row');
-    d.append(el('b', p.name), friend
-      ? btn('دعوت', async b => { await api.invite(p.id, friend, p.name); b.textContent = 'فرستاده شد ✓'; })
-      : btn('ورود', () => { location.hash = 'p=' + p.id; }));
+  const friend=h.startsWith('invite=')?h.slice(7):'';
+  $('homeTitle').textContent=friend?'دوستت رو به کدوم Party دعوت کنم؟':'Partyهای من';
+  stops.push(api.watchParties(l=>rows($('mine'),l,'هنوز عضو Partyای نیستی.',p=>{
+    const d=el('div','','row');
+    d.append(el('b',p.name),friend?btn('دعوت',async b=>{await api.invite(p.id,friend,p.name);b.textContent='فرستاده شد ✓';}):btn('ورود',()=>{location.hash='p='+p.id;}));
     return d;
   })));
-  stops.push(api.watchInvites(l => rows($('invites'), friend ? [] : l, friend ? '' : 'دعوتی نداری.', i => {
-    const d = el('div', '', 'row');
-    d.append(el('b', i.name + ' — از ' + i.from),
-      btn('قبول', async () => { await api.accept(i.id); location.hash = 'p=' + i.id; }),
-      btn('رد', () => api.decline(i.id)));
+  stops.push(api.watchInvites(l=>rows($('invites'),friend?[]:l,friend?'':'دعوتی نداری.',i=>{
+    const d=el('div','','row');
+    d.append(el('b',i.name+' — از '+i.from),btn('قبول',async()=>{await api.accept(i.id);location.hash='p='+i.id;}),btn('رد',()=>api.decline(i.id)));
     return d;
   })));
 }
-
-function openVTT(id) {
-  currentPartyId = id;
-  $('lobbyWrap').hidden = true;
-  $('vtt').hidden = false;
-  $('vttTitle').textContent = 'در حال ورود…';
-  $('memberList').replaceChildren();
-  $('tokensLayer').replaceChildren();
-  $('mapImg').hidden = true;
-  $('gridOverlay').hidden = true;
-  $('emptyMap').hidden = false;
-  mapScale = 1; mapX = 0; mapY = 0; applyMapTransform();
-
-  stops.push(api.watchParty(id, p => {
-    partyData = p;
-    if (!p) { $('vttTitle').textContent = 'دسترسی نداری'; return; }
-    isDM = p.dm === user.uid;
-    $('vttTitle').textContent = p.name || 'Party';
-    $('btnAddToken').hidden = !isDM;
-    $('btnMapUpload').style.display = isDM ? 'inline-flex' : 'none';
-    $('btnMapUpload').hidden = !isDM;
-    renderMembers(p);
-  }));
-
-  stops.push(api.watchBoard(id, b => {
-    board = b;
-    if (b && b.img) {
-      $('mapImg').src = b.img;
-      $('mapImg').hidden = false;
-      $('emptyMap').hidden = true;
-      const cell = b.cell || 50;
-      $('gridOverlay').style.backgroundSize = cell + 'px ' + cell + 'px';
-      $('gridOverlay').hidden = !b.grid;
-    } else {
-      $('mapImg').hidden = true;
-      $('emptyMap').hidden = false;
-      $('gridOverlay').hidden = true;
-    }
-  }));
-
-  stops.push(api.watchTokens(id, list => {
-    tokens = {};
-    list.forEach(t => tokens[t.id] = t);
-    renderTokens();
-  }));
-
-  stops.push(api.watchChat(id, msgs => {
-    const log = $('chatLog');
-    log.replaceChildren(...msgs.map(m => {
-      const d = el('div');
-      d.innerHTML = '<b>' + escapeHtml(m.name) + ':</b> ' + escapeHtml(m.text);
-      return d;
-    }));
-    log.scrollTop = log.scrollHeight;
-  }));
-
+function openVTT(id){
+  currentPartyId=id;$('lobbyWrap').hidden=true;$('vtt').hidden=false;
+  $('vttTitle').textContent='در حال ورود…';$('memberList').replaceChildren();$('tokensLayer').replaceChildren();
+  $('mapImg').hidden=true;$('gridOverlay').hidden=true;$('emptyMap').hidden=false;
+  mapScale=1;mapX=0;mapY=0;applyMapTransform();
+  stops.push(api.watchParty(id,p=>{partyData=p;if(!p){$('vttTitle').textContent='دسترسی نداری';return;}
+    isDM=p.dm===user.uid;$('vttTitle').textContent=p.name||'Party';
+    $('btnAddToken').hidden=!isDM;$('btnMapUpload').style.display=isDM?'inline-flex':'none';$('btnMapUpload').hidden=!isDM;
+    renderMembers(p);}));
+  stops.push(api.watchBoard(id,b=>{board=b;
+    if(b&&b.img){$('mapImg').src=b.img;$('mapImg').hidden=false;$('emptyMap').hidden=true;
+      const cell=b.cell||50;$('gridOverlay').style.backgroundSize=cell+'px '+cell+'px';$('gridOverlay').hidden=!b.grid;}
+    else{$('mapImg').hidden=true;$('emptyMap').hidden=false;$('gridOverlay').hidden=true;}}));
+  stops.push(api.watchTokens(id,list=>{tokens={};list.forEach(t=>tokens[t.id]=t);renderTokens();}));
+  stops.push(api.watchChat(id,msgs=>{const log=$('chatLog');
+    log.replaceChildren(...msgs.map(m=>{const d=el('div');d.innerHTML='<b>'+escapeHtml(m.name)+':</b> '+escapeHtml(m.text);return d;}));
+    log.scrollTop=log.scrollHeight;}));
   ensureMyToken(id);
 }
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
-}
-
-function renderMembers(p) {
-  const list = $('memberList');
-  list.replaceChildren();
-  $('memberCount').textContent = '(' + (p.members?.length || 0) + '/5)';
-  (p.members || []).forEach(uid => {
-    const d = el('div', '', 'member');
-    const img = el('img'); img.alt = '';
-    img.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="%23333"/></svg>';
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));}
+function renderMembers(p){
+  const list=$('memberList');list.replaceChildren();
+  $('memberCount').textContent='('+(p.members?.length||0)+'/5)';
+  (p.members||[]).forEach(async uid=>{
+    const d=el('div','','member');
+    const img=el('img');img.alt='';
+    img.src='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="%23333"/></svg>';
     d.append(img);
-    const info = el('div', '', 'info');
-    info.append(el('b', p.names?.[uid] || 'بازیکن'));
-    info.append(el('span', uid === p.dm ? 'DM' : 'بازیکن', 'role'));
-    d.append(info);
-    list.append(d);
+    const info=el('div','','info');
+    info.append(el('b',p.names?.[uid]||'بازیکن'));
+    info.append(el('span',uid===p.dm?'DM':'بازیکن','role'));
+    d.append(info);list.append(d);
+    const photo=await loadAvatar(uid);if(photo)img.src=photo;
   });
 }
-
-function renderTokens() {
-  const layer = $('tokensLayer');
-  const existing = new Set();
-  Object.values(tokens).forEach(t => {
+function renderTokens(){
+  const layer=$('tokensLayer');const existing=new Set();
+  Object.values(tokens).forEach(t=>{
     existing.add(t.id);
-    let node = layer.querySelector('[data-id="' + t.id + '"]');
-    if (!node) {
-      node = el('div', '', 'token');
-      node.dataset.id = t.id;
-      const lab = el('span', '', 'label');
-      node.append(lab);
-      layer.append(node);
-      setupTokenDrag(node);
-    }
-    node.style.left = (t.x || 100) + 'px';
-    node.style.top = (t.y || 100) + 'px';
-    node.querySelector('.label').textContent = t.name || '';
-    if (t.img) node.style.backgroundImage = 'url(' + t.img + ')';
-    node.classList.toggle('mine', t.owner === user.uid || t.id === user.uid);
-    node.classList.toggle('locked', !!t.locked);
+    let node=layer.querySelector('[data-id="'+t.id+'"]');
+    if(!node){node=el('div','','token');node.dataset.id=t.id;node.append(el('span','','label'));layer.append(node);setupTokenDrag(node);}
+    node.style.left=(t.x||100)+'px';node.style.top=(t.y||100)+'px';
+    node.querySelector('.label').textContent=t.name||'';
+    if(t.img)node.style.backgroundImage='url('+t.img+')';
+    else node.style.backgroundImage='';
+    node.classList.toggle('mine',t.owner===user.uid||t.id===user.uid);
+    node.classList.toggle('locked',!!t.locked);
   });
-  [...layer.children].forEach(n => { if (!existing.has(n.dataset.id)) n.remove(); });
+  [...layer.children].forEach(n=>{if(!existing.has(n.dataset.id))n.remove();});
 }
-
-function setupTokenDrag(node) {
-  let dragging = false, start = null, orig = null;
-  const onDown = e => {
-    const t = tokens[node.dataset.id];
-    if (!t) return;
-    if (t.locked && !isDM) return;
-    if (t.owner !== user.uid && t.id !== user.uid && !isDM) return;
-    dragging = true;
-    const pt = e.touches ? e.touches[0] : e;
-    start = { x: pt.clientX, y: pt.clientY };
-    orig = { x: t.x || 100, y: t.y || 100 };
-    e.preventDefault();
-  };
-  const onMove = e => {
-    if (!dragging) return;
-    const pt = e.touches ? e.touches[0] : e;
-    const dx = (pt.clientX - start.x) / mapScale;
-    const dy = (pt.clientY - start.y) / mapScale;
-    node.style.left = (orig.x + dx) + 'px';
-    node.style.top = (orig.y + dy) + 'px';
-  };
-  const onUp = async () => {
-    if (!dragging) return;
-    dragging = false;
-    const left = parseFloat(node.style.left);
-    const top = parseFloat(node.style.top);
-    try { await api.moveToken(currentPartyId, node.dataset.id, left, top); } catch (err) { console.error(err); }
-  };
-  node.addEventListener('mousedown', onDown);
-  node.addEventListener('touchstart', onDown, { passive: false });
-  window.addEventListener('mousemove', onMove);
-  window.addEventListener('touchmove', onMove, { passive: false });
-  window.addEventListener('mouseup', onUp);
-  window.addEventListener('touchend', onUp);
+function setupTokenDrag(node){
+  let dragging=false,start=null,orig=null;
+  const onDown=e=>{const t=tokens[node.dataset.id];if(!t)return;
+    if(t.locked&&!isDM)return;if(t.owner!==user.uid&&t.id!==user.uid&&!isDM)return;
+    dragging=true;const pt=e.touches?e.touches[0]:e;start={x:pt.clientX,y:pt.clientY};orig={x:t.x||100,y:t.y||100};e.preventDefault();};
+  const onMove=e=>{if(!dragging)return;const pt=e.touches?e.touches[0]:e;
+    node.style.left=(orig.x+(pt.clientX-start.x)/mapScale)+'px';
+    node.style.top=(orig.y+(pt.clientY-start.y)/mapScale)+'px';};
+  const onUp=async()=>{if(!dragging)return;dragging=false;
+    try{await api.moveToken(currentPartyId,node.dataset.id,parseFloat(node.style.left),parseFloat(node.style.top));}catch(err){console.error(err);}};
+  node.addEventListener('mousedown',onDown);node.addEventListener('touchstart',onDown,{passive:false});
+  window.addEventListener('mousemove',onMove);window.addEventListener('touchmove',onMove,{passive:false});
+  window.addEventListener('mouseup',onUp);window.addEventListener('touchend',onUp);
 }
-
-function applyMapTransform() {
-  $('mapStage').style.transform = `translate(${mapX}px,${mapY}px) scale(${mapScale})`;
-}
-
-(() => {
-  const vp = $('mapViewport');
-  let start = null, orig = null;
-  const down = e => {
-    if (e.target.closest('.token')) return;
-    panning = true; vp.classList.add('panning');
-    const pt = e.touches ? e.touches[0] : e;
-    start = { x: pt.clientX, y: pt.clientY };
-    orig = { x: mapX, y: mapY };
-  };
-  const move = e => {
-    if (!panning) return;
-    const pt = e.touches ? e.touches[0] : e;
-    mapX = orig.x + (pt.clientX - start.x);
-    mapY = orig.y + (pt.clientY - start.y);
-    applyMapTransform();
-  };
-  const up = () => { panning = false; vp.classList.remove('panning'); };
-  vp.addEventListener('mousedown', down);
-  vp.addEventListener('touchstart', down, { passive: true });
-  window.addEventListener('mousemove', move);
-  window.addEventListener('touchmove', move, { passive: true });
-  window.addEventListener('mouseup', up);
-  window.addEventListener('touchend', up);
-  vp.addEventListener('wheel', e => {
-    e.preventDefault();
-    const delta = e.deltaY > 0 ? 0.9 : 1.1;
-    mapScale = Math.min(4, Math.max(0.2, mapScale * delta));
-    applyMapTransform();
-  }, { passive: false });
+function applyMapTransform(){$('mapStage').style.transform=`translate(${mapX}px,${mapY}px) scale(${mapScale})`;}
+(()=>{const vp=$('mapViewport');let start=null,orig=null;
+  const down=e=>{if(e.target.closest('.token'))return;panning=true;vp.classList.add('panning');
+    const pt=e.touches?e.touches[0]:e;start={x:pt.clientX,y:pt.clientY};orig={x:mapX,y:mapY};};
+  const move=e=>{if(!panning)return;const pt=e.touches?e.touches[0]:e;
+    mapX=orig.x+(pt.clientX-start.x);mapY=orig.y+(pt.clientY-start.y);applyMapTransform();};
+  const up=()=>{panning=false;vp.classList.remove('panning');};
+  vp.addEventListener('mousedown',down);vp.addEventListener('touchstart',down,{passive:true});
+  window.addEventListener('mousemove',move);window.addEventListener('touchmove',move,{passive:true});
+  window.addEventListener('mouseup',up);window.addEventListener('touchend',up);
+  vp.addEventListener('wheel',e=>{e.preventDefault();mapScale=Math.min(4,Math.max(0.2,mapScale*(e.deltaY>0?0.9:1.1)));applyMapTransform();},{passive:false});
 })();
-
-// Pinch-to-zoom (two fingers)
-(() => {
-  const vp = $('mapViewport');
-  let pinchStartDist = 0, pinchStartScale = 1;
-  const dist = (t1, t2) => Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
-  vp.addEventListener('touchstart', e => {
-    if (e.touches.length === 2) {
-      pinchStartDist = dist(e.touches[0], e.touches[1]);
-      pinchStartScale = mapScale;
-      panning = false;
-    }
-  }, { passive: true });
-  vp.addEventListener('touchmove', e => {
-    if (e.touches.length === 2 && pinchStartDist > 0) {
-      e.preventDefault();
-      const d = dist(e.touches[0], e.touches[1]);
-      mapScale = Math.min(4, Math.max(0.2, pinchStartScale * (d / pinchStartDist)));
-      applyMapTransform();
-    }
-  }, { passive: false });
-  vp.addEventListener('touchend', e => {
-    if (e.touches.length < 2) pinchStartDist = 0;
-  }, { passive: true });
+(()=>{const vp=$('mapViewport');let pinchStartDist=0,pinchStartScale=1;
+  const dist=(t1,t2)=>Math.hypot(t1.clientX-t2.clientX,t1.clientY-t2.clientY);
+  vp.addEventListener('touchstart',e=>{if(e.touches.length===2){pinchStartDist=dist(e.touches[0],e.touches[1]);pinchStartScale=mapScale;panning=false;}},{passive:true});
+  vp.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinchStartDist>0){e.preventDefault();
+    mapScale=Math.min(4,Math.max(0.2,pinchStartScale*(dist(e.touches[0],e.touches[1])/pinchStartDist)));applyMapTransform();}},{passive:false});
+  vp.addEventListener('touchend',e=>{if(e.touches.length<2)pinchStartDist=0;},{passive:true});
 })();
-
-$('btnZoomIn').onclick = () => { mapScale = Math.min(4, mapScale * 1.2); applyMapTransform(); };
-$('btnZoomOut').onclick = () => { mapScale = Math.max(0.2, mapScale / 1.2); applyMapTransform(); };
-$('btnGrid').onclick = async () => {
-  if (!isDM || !currentPartyId) return;
-  const grid = !(board && board.grid);
-  await api.setBoard(currentPartyId, { ...(board || {}), grid, cell: (board && board.cell) || 50 });
+$('btnZoomIn').onclick=()=>{mapScale=Math.min(4,mapScale*1.2);applyMapTransform();};
+$('btnZoomOut').onclick=()=>{mapScale=Math.max(0.2,mapScale/1.2);applyMapTransform();};
+$('btnGrid').onclick=async()=>{if(!isDM||!currentPartyId)return;
+  await api.setBoard(currentPartyId,{...(board||{}),grid:!(board&&board.grid),cell:(board&&board.cell)||50});};
+$('btnDice').onclick=async()=>{const btn=$('btnDice');if(btn.dataset.rolling)return;btn.dataset.rolling='1';btn.textContent='…';
+  const box=$('diceResult');let ticks=0;
+  const anim=setInterval(()=>{box.textContent='D20 → '+(1+Math.floor(Math.random()*20));box.classList.add('show');ticks++;
+    if(ticks>8){clearInterval(anim);const r=1+Math.floor(Math.random()*20);
+      const crit=r===20?' Critical!':(r===1?' Fumble':'');
+      box.textContent='D20 → '+r+crit;box.classList.add('show');btn.textContent='تاس D20';delete btn.dataset.rolling;
+      if(currentPartyId&&api.sendChat)api.sendChat(currentPartyId,'تاس D20: '+r+crit).catch(()=>{});
+      setTimeout(()=>box.classList.remove('show'),2500);}},60);};
+$('btnChat').onclick=()=>{$('chatBox').hidden=!$('chatBox').hidden;};
+$('chatForm').onsubmit=async e=>{e.preventDefault();const text=$('chatInput').value.trim();if(!text||!currentPartyId)return;
+  $('chatInput').value='';await api.sendChat(currentPartyId,text);};
+$('btnBack').onclick=()=>{location.hash='';};
+$('btnLeave').onclick=async()=>{if(!currentPartyId||!partyData)return;
+  if(!confirm(isDM?'Party حذف شود؟':'از Party خارج شوی؟'))return;
+  if(isDM)await api.remove(currentPartyId);else await api.leave(currentPartyId);location.hash='';};
+$('btnCopyInvite').onclick=async()=>{const url=location.href.split('#')[0]+'#join';
+  await navigator.clipboard.writeText(url+'\nکد Party: '+currentPartyId);alert('لینک و کد کپی شد');};
+$('burgerSide').onclick=()=>$('sidePanel').classList.toggle('open');
+$('mapFile').onchange=async e=>{const file=e.target.files[0];if(!file||!isDM)return;
+  const img=await shrink(file,1200,0.75);
+  await api.setBoard(currentPartyId,{img,title:'نقشه',note:'',grid:true,cell:50});e.target.value='';};
+$('btnAddToken').onclick=async()=>{if(!isDM)return;
+  const name=prompt('نام مهره (NPC یا دشمن):','دشمن');if(!name)return;
+  const wantPhoto=confirm('عکس هم برای مهره انتخاب کنی؟');
+  let imgData='';
+  if(wantPhoto){imgData=await new Promise(resolve=>{const inp=document.createElement('input');
+    inp.type='file';inp.accept='image/*';
+    inp.onchange=async()=>{if(!inp.files[0])return resolve('');try{resolve(await shrink(inp.files[0],200,0.7));}catch{resolve('');}};
+    inp.click();setTimeout(()=>resolve(imgData||''),20000);});}
+  const id='npc_'+Date.now().toString(36);
+  await api.setToken(currentPartyId,id,{x:180+Math.random()*100,y:180+Math.random()*100,name,img:imgData||'',owner:user.uid,type:'npc',locked:false});
 };
-$('btnDice').onclick = async () => {
-  const btn = $('btnDice');
-  if (btn.dataset.rolling) return;
-  btn.dataset.rolling = '1';
-  btn.textContent = '…';
-  const box = $('diceResult');
-  let ticks = 0;
-  const anim = setInterval(() => {
-    box.textContent = 'D20 → ' + (1 + Math.floor(Math.random() * 20));
-    box.classList.add('show');
-    ticks++;
-    if (ticks > 8) {
-      clearInterval(anim);
-      const r = 1 + Math.floor(Math.random() * 20);
-      const crit = r === 20 ? ' Critical!' : (r === 1 ? ' Fumble' : '');
-      box.textContent = 'D20 → ' + r + crit;
-      box.classList.add('show');
-      btn.textContent = 'تاس D20';
-      delete btn.dataset.rolling;
-      if (currentPartyId && api.sendChat) {
-        api.sendChat(currentPartyId, 'تاس D20: ' + r + crit).catch(()=>{});
-      }
-      setTimeout(() => box.classList.remove('show'), 2500);
-    }
-  }, 60);
-};
-$('btnChat').onclick = () => { $('chatBox').hidden = !$('chatBox').hidden; };
-$('chatForm').onsubmit = async e => {
-  e.preventDefault();
-  const text = $('chatInput').value.trim();
-  if (!text || !currentPartyId) return;
-  $('chatInput').value = '';
-  await api.sendChat(currentPartyId, text);
-};
-$('btnBack').onclick = () => { location.hash = ''; };
-$('btnLeave').onclick = async () => {
-  if (!currentPartyId || !partyData) return;
-  if (!confirm(isDM ? 'Party حذف شود؟' : 'از Party خارج شوی؟')) return;
-  if (isDM) await api.remove(currentPartyId);
-  else await api.leave(currentPartyId);
-  location.hash = '';
-};
-$('btnCopyInvite').onclick = async () => {
-  const url = location.href.split('#')[0] + '#join';
-  await navigator.clipboard.writeText(url + '\nکد Party: ' + currentPartyId);
-  alert('لینک و کد کپی شد');
-};
-$('burgerSide').onclick = () => $('sidePanel').classList.toggle('open');
-
-$('mapFile').onchange = async e => {
-  const file = e.target.files[0];
-  if (!file || !isDM) return;
-  const img = await shrink(file, 1200, 0.75);
-  await api.setBoard(currentPartyId, { img, title: 'نقشه', note: '', grid: true, cell: 50 });
-  e.target.value = '';
-};
-
-$('btnAddToken').onclick = async () => {
-  if (!isDM) return;
-  const name = prompt('نام مهره (NPC یا دشمن):', 'دشمن');
-  if (!name) return;
-  const id = 'npc_' + Date.now().toString(36);
-  await api.setToken(currentPartyId, id, { x: 200, y: 200, name, img: '', owner: user.uid, type: 'npc', locked: false });
-};
-
-async function ensureMyToken(pid) {
-  try {
-    const name = await api.myName();
-    await api.setToken(pid, user.uid, { x: 150, y: 150, name, img: '', owner: user.uid, type: 'player', locked: false });
-  } catch (e) {}
-}
-
-const shrink = async (file, maxW = 640, quality = 0.7) => {
-  if (!file) return '';
-  const img = new Image();
-  img.src = URL.createObjectURL(file);
-  await img.decode();
-  const k = Math.min(1, maxW / img.width);
-  const c = document.createElement('canvas');
-  c.width = Math.round(img.width * k);
-  c.height = Math.round(img.height * k);
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', quality);
-};
-
-$('createForm').onsubmit = async e => {
-  e.preventDefault();
-  const f = e.target, go = f.querySelector('button');
-  go.disabled = true; say('در حال ساخت…');
-  try {
-    const d = Object.fromEntries(['name','desc','campaign','title','story','genre','rules','system'].map(k => [k, f.elements[k].value.trim()]));
-    d.cover = await shrink(f.elements.cover.files[0]);
-    const id = await api.create(d, f.elements.pass.value);
-    f.reset(); location.hash = 'p=' + id;
-  } catch (x) { console.error(x); say('ساخته نشد. Rules و اینترنت رو چک کن.'); }
-  go.disabled = false;
-};
-$('joinForm').onsubmit = async e => {
-  e.preventDefault();
-  const f = e.target, code = f.elements.code.value.trim().toUpperCase();
-  say('در حال بررسی…');
-  try { await api.join(code, f.elements.pass.value); f.reset(); location.hash = 'p=' + code; }
-  catch (x) { console.error(x); say('کد یا رمز اشتباهه، یا Party پره.'); }
-};
-addEventListener('hashchange', route);
+async function ensureMyToken(pid){try{
+  const name=await api.myName();const photo=await loadAvatar(user.uid);
+  await api.setToken(pid,user.uid,{x:150,y:150,name,img:photo||'',owner:user.uid,type:'player',locked:false});
+}catch(e){}}
+const shrink=async(file,maxW=640,quality=0.7)=>{if(!file)return'';
+  const img=new Image();img.src=URL.createObjectURL(file);await img.decode();
+  const k=Math.min(1,maxW/img.width);const c=document.createElement('canvas');
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',quality);};
+$('createForm').onsubmit=async e=>{e.preventDefault();const f=e.target,go=f.querySelector('button');
+  go.disabled=true;say('در حال ساخت…');
+  try{const d=Object.fromEntries(['name','desc','campaign','title','story','genre','rules','system'].map(k=>[k,f.elements[k].value.trim()]));
+    d.cover=await shrink(f.elements.cover.files[0]);const id=await api.create(d,f.elements.pass.value);f.reset();location.hash='p='+id;}
+  catch(x){console.error(x);say('ساخته نشد. Rules و اینترنت رو چک کن.');}go.disabled=false;};
+$('joinForm').onsubmit=async e=>{e.preventDefault();const f=e.target,code=f.elements.code.value.trim().toUpperCase();say('در حال بررسی…');
+  try{await api.join(code,f.elements.pass.value);f.reset();location.hash='p='+code;}
+  catch(x){console.error(x);say('کد یا رمز اشتباهه، یا Party پره.');}};
+addEventListener('hashchange',route);
 </script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 import { getFirestore, doc, collection, query, where, getDoc, setDoc, updateDoc, deleteDoc, writeBatch, onSnapshot, arrayUnion, arrayRemove, deleteField } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
-
-const firebaseConfig = {
-  apiKey: 'AIzaSyD9P8wTN9bv6fEG0ob2mgvuNF_FvJ-x3BI',
-  authDomain: 'inquisitors.firebaseapp.com',
-  projectId: 'inquisitors',
-  storageBucket: 'inquisitors.firebasestorage.app',
-  messagingSenderId: '538967926219',
-  appId: '1:538967926219:web:020ab9808936f92ec6024e',
-  measurementId: 'G-Q291Q997JB'
-};
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const me = () => auth.currentUser.uid;
-const party = id => doc(db, 'parties', id);
-
-const myName = async () => ((await getDoc(doc(db, 'players', me()))).data()?.name) || 'بازیکن';
-const hash = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
-const list = (ref, cb) => onSnapshot(ref, s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))), e => { console.error(e); say('خونده نشد.'); });
-
-const enter = async (id, extra) => {
-  const name = await myName();
-  const b = writeBatch(db);
-  extra?.(b);
-  b.update(party(id), { members: arrayUnion(me()), ['names.' + me()]: name });
-  await b.commit();
-};
-
-window.api = {
+const firebaseConfig={apiKey:'AIzaSyD9P8wTN9bv6fEG0ob2mgvuNF_FvJ-x3BI',authDomain:'inquisitors.firebaseapp.com',projectId:'inquisitors',storageBucket:'inquisitors.firebasestorage.app',messagingSenderId:'538967926219',appId:'1:538967926219:web:020ab9808936f92ec6024e',measurementId:'G-Q291Q997JB'};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const me=()=>auth.currentUser.uid,party=id=>doc(db,'parties',id);
+const myName=async()=>((await getDoc(doc(db,'players',me()))).data()?.name)||'بازیکن';
+const hash=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const list=(ref,cb)=>onSnapshot(ref,s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{console.error(e);say('خونده نشد.');});
+const enter=async(id,extra)=>{const name=await myName();const b=writeBatch(db);extra?.(b);b.update(party(id),{members:arrayUnion(me()),['names.'+me()]:name});await b.commit();};
+window.api={
   myName,
-  watchParties: cb => list(query(collection(db, 'parties'), where('members', 'array-contains', me())), cb),
-  watchInvites: cb => list(collection(db, 'players', me(), 'invites'), cb),
-  watchFriends: cb => list(collection(db, 'players', me(), 'friends'), cb),
-  watchParty: (id, cb) => onSnapshot(party(id), s => cb(s.data() || null), () => cb(null)),
-  watchBoard: (id, cb) => onSnapshot(doc(db, 'parties', id, 'board', 'main'), s => cb(s.exists() ? s.data() : null)),
-  watchTokens: (id, cb) => list(collection(db, 'parties', id, 'tokens'), cb),
-  watchChat: (id, cb) => onSnapshot(query(collection(db, 'parties', id, 'chat'), where('ts', '>', 0)), s => {
-    const arr = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.ts - b.ts);
-    cb(arr.slice(-80));
-  }),
-  async create(d, pass) {
-    const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    const id = [...crypto.getRandomValues(new Uint8Array(6))].map(n => abc[n % 32]).join('');
-    const b = writeBatch(db);
-    b.set(party(id), { ...d, dm: me(), members: [me()], names: { [me()]: await myName() } });
-    b.set(doc(db, 'parties', id, 'secret', 'key'), { key: await hash(id + ':' + pass) });
-    await b.commit();
-    return id;
-  },
-  async join(id, pass) {
-    const key = await hash(id + ':' + pass);
-    await enter(id, b => b.set(doc(db, 'parties', id, 'joins', me()), { key }));
-  },
-  async accept(id) { await enter(id); await deleteDoc(doc(db, 'players', me(), 'invites', id)); },
-  decline: id => deleteDoc(doc(db, 'players', me(), 'invites', id)),
-  async invite(id, friend, name) { await setDoc(doc(db, 'players', friend, 'invites', id), { name, from: await myName() }); },
-  leave: id => updateDoc(party(id), { members: arrayRemove(me()), ['names.' + me()]: deleteField() }),
-  remove: id => deleteDoc(party(id)),
-  async setBoard(id, data) {
-    await setDoc(doc(db, 'parties', id, 'board', 'main'), data, { merge: true });
-  },
-  async setToken(id, tokenId, data) {
-    await setDoc(doc(db, 'parties', id, 'tokens', tokenId), data, { merge: true });
-  },
-  async moveToken(id, tokenId, x, y) {
-    await updateDoc(doc(db, 'parties', id, 'tokens', tokenId), { x, y });
-  },
-  async sendChat(id, text) {
-    const name = await myName();
-    const ref = doc(collection(db, 'parties', id, 'chat'));
-    await setDoc(ref, { uid: me(), name, text, ts: Date.now() });
-  }
+  watchParties:cb=>list(query(collection(db,'parties'),where('members','array-contains',me())),cb),
+  watchInvites:cb=>list(collection(db,'players',me(),'invites'),cb),
+  watchFriends:cb=>list(collection(db,'players',me(),'friends'),cb),
+  watchParty:(id,cb)=>onSnapshot(party(id),s=>cb(s.data()||null),()=>cb(null)),
+  watchBoard:(id,cb)=>onSnapshot(doc(db,'parties',id,'board','main'),s=>cb(s.exists()?s.data():null)),
+  watchTokens:(id,cb)=>list(collection(db,'parties',id,'tokens'),cb),
+  watchChat:(id,cb)=>onSnapshot(query(collection(db,'parties',id,'chat'),where('ts','>',0)),s=>{const arr=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.ts-b.ts);cb(arr.slice(-80));}),
+  async create(d,pass){const abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const id=[...crypto.getRandomValues(new Uint8Array(6))].map(n=>abc[n%32]).join('');
+    const b=writeBatch(db);b.set(party(id),{...d,dm:me(),members:[me()],names:{[me()]:await myName()}});b.set(doc(db,'parties',id,'secret','key'),{key:await hash(id+':'+pass)});await b.commit();return id;},
+  async join(id,pass){const key=await hash(id+':'+pass);await enter(id,b=>b.set(doc(db,'parties',id,'joins',me()),{key}));},
+  async accept(id){await enter(id);await deleteDoc(doc(db,'players',me(),'invites',id));},
+  decline:id=>deleteDoc(doc(db,'players',me(),'invites',id)),
+  async invite(id,friend,name){await setDoc(doc(db,'players',friend,'invites',id),{name,from:await myName()});},
+  leave:id=>updateDoc(party(id),{members:arrayRemove(me()),['names.'+me()]:deleteField()}),
+  remove:id=>deleteDoc(party(id)),
+  async setBoard(id,data){await setDoc(doc(db,'parties',id,'board','main'),data,{merge:true});},
+  async setToken(id,tokenId,data){await setDoc(doc(db,'parties',id,'tokens',tokenId),data,{merge:true});},
+  async moveToken(id,tokenId,x,y){await updateDoc(doc(db,'parties',id,'tokens',tokenId),{x,y});},
+  async sendChat(id,text){const name=await myName();const ref=doc(collection(db,'parties',id,'chat'));await setDoc(ref,{uid:me(),name,text,ts:Date.now()});},
+  async getAvatar(uid){const snap=await getDoc(doc(db,'avatars',uid));return snap.exists()?(snap.data().photo||''):'';}
 };
-
-onAuthStateChanged(auth, u => { user = u; route(); });
+onAuthStateChanged(auth,u=>{user=u;route();});
 </script>
 </body>
 </html>
