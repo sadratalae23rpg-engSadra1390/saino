@@ -56,7 +56,7 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
 #tokenMenu[hidden]{display:none!important}
 #tokenMenu button{width:100%;text-align:center}
 #burgerSide{display:none}@media(max-width:720px){#burgerSide{display:inline-flex}}
-#fogCanvas{position:absolute;left:0;top:0;pointer-events:none;z-index:5}#mapStage.fog-edit #fogCanvas{pointer-events:auto;cursor:crosshair}#fogHint{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:var(--gold);padding:4px 12px;border-radius:8px;font-size:.8rem;z-index:30;pointer-events:none}.emptyMap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:rgba(255,255,255,.5);pointer-events:none;padding:20px}
+.emptyMap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:rgba(255,255,255,.5);pointer-events:none;padding:20px}
 </style>
 </head>
 <body>
@@ -113,7 +113,7 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
       <div id="mapStage">
         <img id="mapImg" alt="نقشه" hidden>
         <div id="gridOverlay" hidden></div>
-        <canvas id="fogCanvas"></canvas><div id="tokensLayer"></div><div id="fogHint" hidden></div>
+        <div id="tokensLayer"></div>
       </div>
       <div class="emptyMap" id="emptyMap">هنوز نقشه‌ای بارگذاری نشده.<br>DM می‌تواند از نوار پایین نقشه اضافه کند.</div>
       <div id="chatBox" hidden>
@@ -127,7 +127,7 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
     <button type="button" id="btnZoomOut">－</button>
     <button type="button" id="btnGrid">گرید</button>
     <button type="button" id="btnChat">چت</button>
-    <button type="button" id="btnFog" hidden>مه</button><button type="button" id="btnFogReveal" hidden>آشکار</button><button type="button" id="btnFogHide" hidden>مخفی</button><button type="button" id="btnAddToken" hidden>+ مهره</button>
+    <button type="button" id="btnAddToken" hidden>+ مهره</button>
     <label id="btnMapUpload" class="pill gold" style="display:none;align-items:center;cursor:pointer">نقشه
       <input type="file" id="mapFile" accept="image/*" hidden>
     </label>
@@ -139,8 +139,7 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
     </div>
   </div>
 </div>
-<script src="./party-core.js?v=2"></script>
-<script type="module" src="./party-module.js?v=2"></script>
-<script src="./party-fog.js?v=2"></script>
+<script src="./party-core.js?v=3"></script>
+<script type="module" src="./party-module.js?v=3"></script>
 </body>
 </html>
