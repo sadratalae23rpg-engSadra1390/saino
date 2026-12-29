@@ -1,0 +1,1 @@
+window.CABINET_SKIN='';
