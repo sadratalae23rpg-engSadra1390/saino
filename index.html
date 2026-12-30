@@ -105,6 +105,12 @@ body:has(#comics:not([hidden]))::after{background:radial-gradient(ellipse 90% 35
 #detail.tray .die{position:absolute;left:0;top:0;margin:0;max-width:none;will-change:transform}
 #detail.tray .floor{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgba(20,10,0,.75),transparent);pointer-events:none}
 </style>
+<style id="inquisitors-home-auth-visibility-v1">
+/* Visitors see the welcome panel; signed-in members go straight to the showcase. */
+body:not(.auth-ready) #homeIntro,
+body.is-signed-in #homeIntro { display:none !important; }
+body.auth-ready:not(.is-signed-in) #homeIntro { display:block; }
+</style>
 </head><body>
 <div id="splash" style="position:fixed;inset:0;z-index:99;background:#f7f8f8;display:flex;align-items:center;justify-content:center;transition:opacity .5s">
 <video id="intro" autoplay muted playsinline style="width:100%;height:100%;object-fit:contain" src="intro-small.mp4"></video>
@@ -1250,6 +1256,10 @@ const drawFriend = async (uid, host) => {
 window.addEventListener('player-open', (event) => { drawFriend(event.detail.uid, event.detail.host); safety(event.detail.uid, event.detail.box); });
 
 onAuthStateChanged(auth, (user) => {
+  // The home welcome panel is reserved for visitors who are not signed in.
+  // Wait for Firebase's first auth result so signed-in users never see a flash of the panel.
+  document.body.classList.add('auth-ready');
+  document.body.classList.toggle('is-signed-in', !!user);
   userKey = user ? 'inquisitors-' + user.uid + '-' : null;
   fields.forEach((id) => {
     let saved = '';
@@ -1336,12 +1346,12 @@ el('logout').addEventListener('click', async () => {
 <div id="partyInvites"></div>
 </section>
 <section id="home">
-<div class="home-intro">
+<div class="home-intro" id="homeIntro">
   <div class="home-intro-kicker"><span class="home-kicker-mark">✦</span> دنیایی برای ماجراجویان</div>
   <h2>ماجراجویی از اینجا آغاز می‌شود</h2>
   <p>شخصیتت را بساز، جهان را کشف کن و داستانی را رقم بزن که فقط به خودت تعلق دارد.</p>
   <div class="home-actions">
-    <button type="button" class="home-action home-action-primary" onclick="document.querySelector('nav [data-t=lobby]').click()"><span aria-hidden="true">⌖</span> ورود به لابی</button>
+    <button type="button" class="home-action home-action-primary" onclick="location.hash='login'"><span aria-hidden="true">⌖</span> ورود به لابی</button>
     <button type="button" class="home-action home-action-secondary" onclick="document.querySelector('nav [data-t=dicebox]').click()"><span aria-hidden="true">⚄</span> تاس بریز</button>
   </div>
   <div class="home-intro-foot"><span></span> INQUISITORS <span></span></div>
@@ -2599,4 +2609,71 @@ body:has(#dicebox:not([hidden])) #menu button:active{background:#f2c14e;color:#3
 @media(prefers-reduced-motion:reduce){#dicebox *{transition:none!important;animation:none!important}}
 </style>
 
+
+<style id="dice-picker-mobile-fit-v1">
+/* Keep every selectable die fully inside its own tile on narrow screens. */
+#dicebox,
+#dicebox .dice-picker-panel,
+#dice.dice,
+#dice .pick { min-width:0; max-width:100%; }
+#dice.dice {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(7px,1.8vw,10px);
+  width:100%;
+  padding:clamp(8px,2vw,12px);
+  overflow:hidden;
+  align-items:start;
+}
+#dice .pick {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+  gap:7px;
+  overflow:hidden;
+}
+#dice .pick button {
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  width:100%;
+  min-width:0;
+  max-width:84px;
+  min-height:74px;
+  aspect-ratio:1 / 1;
+  padding:5px;
+  overflow:hidden;
+}
+#dice .pick .die,
+#dice .pick svg {
+  box-sizing:border-box;
+  display:block;
+  width:clamp(38px,10vw,54px);
+  max-width:calc(100% - 2px);
+  height:auto;
+  margin:auto;
+  flex:0 1 auto;
+}
+#dice .pick .die { aspect-ratio:1 / 1; background-size:contain; }
+#dice .pick input {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:84px;
+}
+@media (max-width:480px) {
+  #dice.dice { grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+  #dice .pick button { max-width:92px; min-height:78px; }
+  #dice .pick .die,
+  #dice .pick svg { width:clamp(42px,13vw,58px); }
+  #dice .pick input { max-width:92px; }
+}
+@media (max-width:350px) {
+  #dice.dice { gap:7px; padding:8px 7px; }
+  #dice .pick button { min-height:68px; padding:4px; }
+  #dice .pick .die,
+  #dice .pick svg { width:clamp(36px,12vw,44px); }
+}
+</style>
 </body></html>
