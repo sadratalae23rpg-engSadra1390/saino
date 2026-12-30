@@ -3,34 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Inquisitors</title>
+<style>html,body{margin:0;background:#15142b;min-height:100%}</style>
 <script>
 (function () {
   var BASE = 'https://cdn.jsdelivr.net/gh/sadratalae23rpg-engSadra1390/saino@b65bbddc6a639c0b5734a58fdc2d4ba4cc43e9aa/index.html';
-  var url = BASE + (BASE.indexOf('?') >= 0 ? '&' : '?') + 'v=clean5&t=' + Date.now();
-  fetch(url, { cache: 'no-store' })
+  fetch(BASE + '?v=6&t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.text(); })
     .then(function (html) {
-      // ensure no leftover cabinet hooks if any CDN cache weirdness
-      html = html.replace(/cabinet-shell/g, 'x-removed');
-      html = html.replace(/cabinet-css/g, 'x-removed');
       document.open();
       document.write(html);
       document.close();
     })
     .catch(function () {
-      document.body.innerHTML =
-        '<p style="font-family:Tahoma;text-align:center;margin:3rem">بارگذاری نشد. <a href="' +
-        BASE +
-        '">نسخه مستقیم</a></p>';
+      location.replace(BASE);
     });
 })();
 </script>
 </head>
-<body>
-<p style="font-family:Tahoma;text-align:center;margin:3rem">بارگذاری نسخه تمیز…</p>
-</body>
+<body></body>
 </html>
