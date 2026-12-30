@@ -1,8 +1,1851 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8">
-<script>location.replace("https://cdn.jsdelivr.net/gh/sadratalae23rpg-engSadra1390/saino@b65bbddc6a639c0b5734a58fdc2d4ba4cc43e9aa/index.html");</script>
-</head>
-<body></body>
-</html>
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inquisitors | مرجع فارسی DnD، نژادها و تاس‌ریز</title>
+<meta name="description" content="Inquisitors، سایت فارسی دانجنز اند دراگونز (DnD): معرفی نژادها مثل الف، دورف و انسان، تاس‌ریز آنلاین و کتابخانه نقش‌آفرینی.">
+<link rel="canonical" href="https://sadratalae23rpg-engsadra1390.github.io/saino/">
+<meta property="og:title" content="Inquisitors | مرجع فارسی DnD، نژادها و تاس‌ریز">
+<meta property="og:description" content="Inquisitors، سایت فارسی دانجنز اند دراگونز (DnD): معرفی نژادها مثل الف، دورف و انسان، تاس‌ریز آنلاین و کتابخانه نقش‌آفرینی.">
+<meta property="og:url" content="https://sadratalae23rpg-engsadra1390.github.io/saino/">
+<meta name="claude:search" content="Persian website for Inquisitors with a searchable library and an RPG dice roller supporting d4 to d100, modifiers, advantage and disadvantage. Navy and gold design.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lalezar&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f7fa;--card:#fff;--ink:#24214f;--gold:#b08d45;--flame:#ee8a2c;--line:#d9d7e6;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#15142b;--card:#1f1d3c;--ink:#eeecfa;--gold:#d3ae62;--line:#3b3866}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#15142b;--card:#1f1d3c;--ink:#eeecfa;--gold:#d3ae62;--line:#3b3866}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8}
+main,header{max-width:640px;margin:auto;padding:16px}header{text-align:center}
+header img{width:min(220px,60%);border-radius:50%;background:#fff}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;gap:8px;background:var(--bg);border-top:2px solid var(--gold);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}main{padding-bottom:90px}
+button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+button{cursor:pointer}body:has(#home:not([hidden])) header img{display:none}
+nav button{flex:1;font-weight:700}
+body:has(#dicebox:not([hidden])) header img{display:none}body:has(#dicebox:not([hidden])) header{padding-top:52px}
+body{min-height:100vh}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(92,6,14,.92),rgba(140,22,24,.6) 18%,rgba(214,160,50,.4) 36%,transparent 55%),radial-gradient(ellipse 90% 45% at 50% 0,rgba(214,166,72,.32),transparent 70%),radial-gradient(circle at 50% 110%,rgba(238,138,44,.18),transparent 55%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23b08d45' stroke-opacity='.2' stroke-width='1.5'%3E%3Ccircle cx='0' cy='0' r='36'/%3E%3Ccircle cx='72' cy='0' r='36'/%3E%3Ccircle cx='0' cy='72' r='36'/%3E%3Ccircle cx='72' cy='72' r='36'/%3E%3Ccircle cx='36' cy='36' r='36'/%3E%3Cpath d='M36 28l2.5 5.5L44 36l-5.5 2.5L36 44l-2.5-5.5L28 36l5.5-2.5z'/%3E%3C/svg%3E")}
+[aria-pressed=true],#roll{background:var(--gold);color:#17152e;border-color:var(--gold)}
+.dice{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:stretch}.row label{flex:1}.row input{width:100%}
+#roll{width:100%;font-weight:700;font-size:1.25rem;min-height:52px;border-radius:14px;letter-spacing:.02em;transition:transform .15s,box-shadow .2s,filter .2s;box-shadow:0 4px 16px rgba(176,141,69,.35)}
+#roll:hover{filter:brightness(1.06)}
+#roll:active{transform:scale(.97)}
+#roll:disabled{opacity:.65;cursor:wait;transform:none}
+#roll.rolling{animation:rollPulse .9s ease-in-out infinite}
+@keyframes rollPulse{0%,100%{box-shadow:0 4px 16px rgba(176,141,69,.35)}50%{box-shadow:0 4px 28px rgba(238,138,44,.55)}}
+#total{font-size:clamp(2.8rem,12vw,4.4rem);font-weight:700;text-align:center;color:var(--flame);margin:12px 0 4px;min-height:1.15em;transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.2,.4,1);text-shadow:0 2px 12px rgba(238,138,44,.35)}
+#total.pop{transform:scale(1.12)}
+#detail,#hist{text-align:center}#hist{list-style:none;padding:0;margin:12px 0 0;max-height:220px;overflow:auto}
+#hist li{border-bottom:1px solid var(--line);padding:8px 6px;font-size:.92rem;opacity:.92;animation:histIn .35s ease}
+@keyframes histIn{from{opacity:0;transform:translateY(-6px)}to{opacity:.92;transform:none}}
+#q{width:100%}
+.die{display:block;position:relative;width:90px;max-width:100%;aspect-ratio:1;margin:auto;background-size:contain;background-repeat:no-repeat;background-position:center;direction:ltr;will-change:transform,background-position,filter;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5)) drop-shadow(0 0 10px rgba(242,193,78,.22))}
+.pick .die,.pick svg{width:68px;max-width:100%}
+#detail .die{width:96px}
+#detail{gap:12px;padding-top:32px;min-height:120px}
+.die b{position:absolute;transform:translate(-50%,-50%);color:#ffe7a3;font:700 19px/1 Georgia,serif;text-shadow:0 1px 0 #5a3b00,0 0 4px #000,0 0 2px #000}
+#detail .die{margin:0}
+#detail{padding-top:28px;min-height:110px;overflow:visible;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;perspective:600px}
+#detail svg{width:56px;margin:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+#detail .die.settle{animation:dieSettle .55s cubic-bezier(.2,1.15,.4,1) both}
+@keyframes dieSettle{0%{transform:scale(.85) rotate(-8deg);filter:drop-shadow(0 2px 4px rgba(0,0,0,.2)) brightness(1.2)}60%{transform:scale(1.06) rotate(2deg)}100%{transform:scale(1) rotate(0);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35)) brightness(1)}}
+#formula{text-align:center;font-size:.9rem;opacity:.75;min-height:1.4em;margin:0 0 4px}
+#dicePresets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;justify-content:center}
+#dicePresets button{font-size:.82rem;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+#dicePresets button:active{background:var(--gold);color:#17152e;border-color:var(--gold)}
+.pick{display:flex;flex-direction:column;gap:4px;min-width:0;align-items:center}
+.pick button{padding:6px;border-radius:12px;transition:transform .12s,box-shadow .2s}
+.pick button:active{transform:scale(.92)}
+.pick input{padding:6px 4px;text-align:center;border-radius:10px;width:100%;max-width:72px}
+#adv{justify-content:center}
+#adv button{flex:1;min-width:0;font-size:.9rem}
+#clear{width:100%;margin-top:4px}
+svg{display:block;width:100%;max-width:56px;margin:auto;fill:none;stroke:currentColor;stroke-width:4;stroke-linejoin:round}svg text{fill:currentColor;stroke:none;font-weight:700;font-size:26px;text-anchor:middle;dominant-baseline:central}
+#dicebox>img{max-height:160px;object-fit:cover;width:100%}
+#dicebox>p{text-align:center;opacity:.85;margin:6px 0 10px}
+/* Book library download cards */
+#lib{padding-bottom:24px}
+#lib .lib-head{text-align:center;margin:8px 0 18px}
+#lib .lib-head h2{margin:0 0 6px;color:var(--gold);font-size:1.35rem}
+#lib .lib-head p{margin:0;opacity:.8;font-size:.92rem}
+.bookGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.bookCard{position:relative;display:flex;flex-direction:column;background:linear-gradient(160deg,var(--card) 0%,rgba(30,25,70,.55) 100%);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.22);transition:transform .2s,box-shadow .25s,border-color .2s}
+.bookCard:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.3);border-color:var(--gold)}
+.bookCover{position:relative;aspect-ratio:3/4;max-height:220px;background:radial-gradient(ellipse at 30% 20%,rgba(255,230,160,.2),transparent 55%),linear-gradient(145deg,#2a2158,#17152e 55%,#0f0d22);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bookCover img{width:100%;height:100%;object-fit:cover}
+.bookCover .bookGlyph{font-size:4rem;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4));opacity:.9}
+.bookCover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,12,30,.75) 0%,transparent 45%);pointer-events:none}
+.bookBody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bookBody h3{margin:0;font-size:1.05rem;line-height:1.35;color:var(--gold)}
+.bookBody .bookSub{margin:0;font-size:.88rem;opacity:.82;line-height:1.55}
+.bookMeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.bookMeta span{font-size:.75rem;padding:4px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.bookDl{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--gold);background:var(--gold);color:#17152e;font-weight:700;font-size:.95rem;cursor:pointer;transition:filter .15s,transform .12s}
+.bookDl:hover{filter:brightness(1.06)}
+.bookDl:active{transform:scale(.98)}
+.bookDl:disabled{opacity:.6;cursor:wait}
+.bookDl svg{width:18px;height:18px;flex-shrink:0}
+.libEmpty{text-align:center;padding:28px 16px;border:1px dashed var(--line);border-radius:16px;opacity:.85}
+
+/* library cabinet */
+#lib .cabinet-shell{position:relative;width:100%;max-width:860px;margin:0 auto 20px;overflow:hidden;border-radius:12px;background:#1b0e08;border:1px solid rgba(176,141,69,.65);box-shadow:0 16px 38px rgba(0,0,0,.42),inset 0 0 0 4px rgba(40,20,10,.7)}
+#lib .cabinet-shell:before{content:"";position:absolute;z-index:2;inset:5px;border:1px solid rgba(222,183,126,.18);border-radius:8px;pointer-events:none}
+#lib .cabinet-skin{display:block;width:100%;height:auto;margin:0;border:0}
+#lib .cabinet-add{position:absolute;z-index:4;left:50%;top:22.4%;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(42px,5.6vw,58px);height:clamp(42px,5.6vw,58px);padding:0;border-radius:50%;border:1px solid #e8c98f;color:#fff0c9;background:linear-gradient(145deg,#8a6136,#432615);box-shadow:0 3px 12px rgba(0,0,0,.72),inset 0 1px 3px rgba(255,235,194,.42);font:400 clamp(27px,4vw,36px)/1 Georgia,serif;text-shadow:0 1px 2px #241309;cursor:pointer}
+#lib .cabinet-add:after{content:"";position:absolute;inset:4px;border:1px solid rgba(245,215,164,.35);border-radius:50%;pointer-events:none}
+#lib .cabinet-add:active{transform:translate(-50%,-50%) scale(.94)}
+#lib .bookGrid{scroll-margin-top:76px}
+body:has(#lib:not([hidden])) main{max-width:900px;padding-left:clamp(8px,2vw,18px);padding-right:clamp(8px,2vw,18px)}
+
+
+#sfxMute{border-radius:14px;font-size:1.15rem;line-height:1}
+#sfxMute[aria-pressed="true"]{opacity:.55;filter:grayscale(.8)}
+article{border-inline-start:4px solid var(--gold);background:var(--card);padding:8px 14px;margin:10px 0}h3{margin:0}
+body:has(#comics:not([hidden])) header img{display:none}
+body:has(#comics:not([hidden]))::after{background:radial-gradient(ellipse 90% 35% at 50% 0,rgba(255,255,255,.9),transparent 70%),linear-gradient(115deg,transparent 38%,rgba(242,193,78,.85) 46%,rgba(255,255,255,.9) 49%,rgba(242,193,78,.85) 52%,transparent 60%),radial-gradient(ellipse 100% 45% at 50% 100%,rgba(242,193,78,.6),transparent 70%),linear-gradient(165deg,#0a1f6b,#06154d 55%,#020a2e)}
+</style><style>#detail.tray{display:block;position:relative;overflow:hidden;padding:0!important;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 3px #ead7a8,inset 0 10px 26px rgba(90,50,10,.16);color:#2a2a3a}
+#detail.tray .die{position:absolute;left:0;top:0;margin:0;max-width:none;will-change:transform}
+#detail.tray .floor{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgba(20,10,0,.75),transparent);pointer-events:none}
+</style>
+</head><body>
+<div id="splash" style="position:fixed;inset:0;z-index:99;background:#f7f8f8;display:flex;align-items:center;justify-content:center;transition:opacity .5s">
+<video id="intro" autoplay muted playsinline style="width:100%;height:100%;object-fit:contain" src="intro-small.mp4"></video>
+<button id="skip" style="position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#fff;color:#24214f">رد کردن</button></div>
+<script>(()=>{const s=document.getElementById('splash'),v=document.getElementById('intro');try{if(sessionStorage.getItem('seen')){s.remove();return}sessionStorage.setItem('seen','1')}catch{}const done=()=>{s.style.opacity=0;s.style.pointerEvents='none';setTimeout(()=>s.remove(),500)};v.onended=v.onerror=document.getElementById('skip').onclick=done;v.play().catch(done);setTimeout(done,9000)})()</script>
+<style>#burger{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:40;font-size:1.5rem;line-height:1;padding:8px 12px;background:var(--card);border:1px solid var(--gold);border-radius:12px;color:var(--ink)}
+#menu{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));right:10px;z-index:40;min-width:160px;display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#menu button{width:100%;text-align:right;background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:700}
+#menu button:active{background:var(--gold);color:#17152e}
+#topBar{position:fixed;top:0;left:0;right:0;z-index:30;height:calc(56px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);pointer-events:none;background:linear-gradient(to bottom,var(--bg) 55%,transparent)}
+#topBar .profile-btn,#topBar .brand{pointer-events:auto}
+#topBar .profile-btn{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:10px;width:44px;height:44px;padding:8px;border-radius:50%;border:2px solid var(--gold);background:var(--card);color:var(--ink)}
+#topBar .brand{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:0;right:0;margin:0;text-align:center;pointer-events:none;color:var(--gold);font:700 1.15rem/44px Georgia,serif;letter-spacing:4px;text-indent:4px}
+body:has(#home:not([hidden])) #home{padding-top:calc(56px + env(safe-area-inset-top,0px))}
+#home #car{margin-top:8px!important}
+
+#login{position:fixed;inset:0;z-index:30;background:var(--bg);padding:calc(24px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));overflow:auto}#login[hidden],#menu[hidden]{display:none}#login .auth-box{max-width:380px;margin:36px auto;display:flex;flex-direction:column;gap:14px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 18px;box-shadow:0 10px 30px rgba(30,25,70,.08)}#googleSignIn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;font-weight:700;min-height:50px;background:#fff;color:#202124;border:1px solid #dadce0;border-radius:10px}#googleSignIn:disabled,#logout:disabled{opacity:.6;cursor:wait}#authMsg{min-height:1.6em;margin:0;font-size:.92rem}#accountPanel{display:flex;flex-direction:column;align-items:center;gap:8px}#userPhoto{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}#userEmail{direction:ltr;overflow-wrap:anywhere;font-size:.9rem;opacity:.8}#back{margin-top:4px}</style>
+<style id="inquisitors-account-panel-v2">
+/* Full-page account view: the page itself scrolls, not a nested profile panel. */
+#login{
+  position:fixed;
+  inset:0;
+  z-index:30;
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  padding:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  background:var(--bg);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+#login[hidden]{display:none!important}
+#login .auth-box{
+  width:100%;
+  max-width:none;
+  min-height:100dvh;
+  height:auto;
+  margin:0 auto!important;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  overflow:visible;
+  padding:calc(22px + env(safe-area-inset-top,0px)) 18px calc(22px + env(safe-area-inset-bottom,0px))!important;
+  border:0;
+  border-radius:0;
+  background:var(--bg);
+  box-shadow:none;
+  text-align:center;
+}
+.auth-sheet-handle{display:none!important}
+#authTitle{flex:0 0 auto;margin:2px 0 0;font-size:1.28rem}
+#authIntro{flex:0 0 auto;margin:0;font-size:.88rem;opacity:.78}
+#googleSignIn{flex:0 0 auto;min-height:48px}
+#googleSignIn[hidden]{display:none!important}
+#authMsg{flex:0 0 auto;min-height:1.35em;margin:0;font-size:.82rem}
+#backSignedOut{flex:0 0 auto;align-self:center;margin:0 0 6px;padding:7px 12px;font-size:.82rem}
+#backSignedOut[hidden]{display:none!important}
+#accountPanel{
+  display:flex;
+  flex:1 0 auto;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  width:100%;
+  min-height:0;
+  overflow:visible;
+  text-align:right;
+}
+#accountPanel[hidden]{display:none!important}
+.account-scroll{
+  flex:0 0 auto;
+  min-height:0;
+  height:auto;
+  overflow:visible;
+  overscroll-behavior:auto;
+  -webkit-overflow-scrolling:auto;
+  touch-action:auto;
+  scrollbar-width:none;
+  padding:4px 2px 18px;
+}
+.account-scroll::-webkit-scrollbar{display:none}
+.profile-identity{display:flex;align-items:center;gap:14px;padding:17px 15px;border:1px solid var(--line);border-radius:19px;background:var(--bg);text-align:right}
+.profile-avatar-wrap{width:72px;height:72px;flex:0 0 72px;display:grid;place-items:center;border-radius:50%;background:var(--line);overflow:hidden}
+#userPhoto{display:block;width:72px;height:72px;border:2px solid var(--gold);border-radius:50%;object-fit:cover}
+#userPhoto[hidden]{display:none!important}
+.profile-identity-copy{min-width:0;display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:4px}
+.profile-eyebrow{font-size:.64rem;letter-spacing:.13em;opacity:.62;direction:ltr;text-align:left}
+#userName{max-width:100%;font-size:1.07rem;line-height:1.45;overflow-wrap:anywhere}
+#userEmail{max-width:100%;direction:ltr;text-align:left;overflow-wrap:anywhere;font-size:.79rem;opacity:.72}
+.profile-workspace{margin-top:19px;padding:4px 2px 10px}
+.workspace-heading{margin:0 2px 13px}
+.workspace-heading h3{margin:5px 0 4px;font-size:1.12rem}
+.workspace-heading p{margin:0;font-size:.82rem;line-height:1.8;opacity:.73}
+.workspace-placeholder{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:150px;padding:19px 17px;border:1px dashed var(--line);border-radius:18px;background:linear-gradient(145deg,var(--bg),transparent);text-align:right}
+.workspace-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--line);font-size:1.15rem;color:var(--gold)}
+.workspace-placeholder strong{font-size:.92rem}
+.workspace-placeholder p{margin:0;font-size:.79rem;line-height:1.9;opacity:.72}
+.account-footer{
+  flex:0 0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  margin-top:auto;
+  padding:10px 0 0;
+  border-top:1px solid var(--line);
+  background:var(--bg);
+}
+#back{order:0;margin:0;padding:7px 14px;min-height:32px;font-size:.78rem;opacity:.82}
+#logout{order:1;width:auto;min-width:0;min-height:30px;margin:0;padding:5px 15px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:.72rem;line-height:1.2;opacity:.68}
+#logout:hover{opacity:1}
+#logout:disabled{opacity:.45;cursor:wait}
+@media (max-height:520px){
+  .profile-identity{padding:10px 12px}
+  .profile-avatar-wrap,#userPhoto{width:56px;height:56px;flex-basis:56px}
+}
+#login:has(#accountPanel:not([hidden])){color-scheme:dark;--bg:#2a070b;--card:#3d0c10;--ink:#fff3d6;--gold:#f2c14e;--line:#a8762a;color:var(--ink);background:radial-gradient(ellipse 90% 40% at 50% 0,rgba(255,196,64,.55),transparent 70%),radial-gradient(ellipse 80% 45% at 100% 100%,rgba(232,120,24,.4),transparent 70%),linear-gradient(165deg,#7a0f16,#3b0509 55%,#8a1a10)}
+#login:has(#accountPanel:not([hidden])) .auth-box,#login:has(#accountPanel:not([hidden])) .account-footer{background:transparent}
+#login:has(#accountPanel:not([hidden])) .profile-identity{background:rgba(30,3,6,.6);border-color:var(--gold);box-shadow:0 0 18px rgba(242,193,78,.35)}
+.char-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.char-row label{min-width:0;font-size:.85rem;font-weight:700;color:var(--gold)}
+.char-row input{display:block;width:100%;min-width:0;margin-top:4px;font-size:1rem;font-weight:400}
+.profile-eyebrow{letter-spacing:0!important;direction:rtl!important;text-align:right!important;font-size:.75rem!important}
+nav{background:linear-gradient(180deg,#5c0b11,#2a070b);border-top:2px solid #f2c14e;box-shadow:0 -4px 18px rgba(242,193,78,.35)}
+nav button{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:48px;padding:6px 2px;font-size:.85rem;line-height:1.6;color:#fff3d6;background:linear-gradient(165deg,#8a141b,#3b0509);border:1px solid #a8762a;border-radius:14px;transition:transform .15s,box-shadow .2s}
+nav button[aria-pressed=true]{color:#2a070b;background:linear-gradient(165deg,#ffe7a3,#f2c14e 55%,#c98a22);border-color:#ffe7a3;box-shadow:0 0 14px rgba(242,193,78,.7)}
+nav button:active{transform:scale(.94)}
+nav button{font-family:Lalezar,Vazirmatn,Tahoma,sans-serif;font-weight:400;font-size:1.2rem;letter-spacing:0}
+main{padding-bottom:90px}
+main section>p,#hist li,#detail:not(:empty),#books:not(:has(article)){background:var(--card);border-radius:10px;padding:6px 10px}
+main .row label{background:var(--card);border-radius:10px;padding:4px 8px}
+#dndSub{display:flex;flex-direction:column;gap:4px;padding-inline-start:14px;border-inline-start:3px solid var(--gold)}#dndSub[hidden]{display:none}
+.elfCard{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:14px;padding:0 0 10px;overflow:hidden;border:2px solid var(--gold);border-radius:16px;box-shadow:0 0 16px rgba(242,193,78,.45);background:#0b2b20;color:#fff3d6;text-align:center;text-decoration:none}
+.elfCard::before{content:'';width:100%;aspect-ratio:16/10;margin-bottom:6px;background:url(asset-fc938322.jpg) center 20%/cover}
+.elfCard strong{font:400 1.9rem/1.4 Lalezar,Vazirmatn,sans-serif;color:#ffdf8a}
+.elfCard span{font-size:.85rem;font-weight:700;line-height:1.7;padding:0 12px}
+.elfCard small{font-size:.65rem;opacity:.8}
+#page:has(#elfPage:not([hidden])){color:#f4efd8;background:radial-gradient(circle at 15% 25%,rgba(255,223,138,.35) 0 3px,transparent 14px),radial-gradient(circle at 85% 40%,rgba(190,255,170,.3) 0 2px,transparent 12px),radial-gradient(circle at 70% 80%,rgba(255,223,138,.25) 0 3px,transparent 14px),radial-gradient(ellipse 100% 55% at 50% 0,rgba(150,220,140,.45),transparent 70%),linear-gradient(175deg,#1d5a3f,#0b2b20 50%,#04140f)!important}
+#page:has(#elfPage:not([hidden])) #elfPage{--gold:#f2c14e;color:#f4efd8;background:rgba(3,22,15,.65);border:1px solid #a8762a}
+#page:has(#elfPage:not([hidden])) #ptitle{color:#ffdf8a}
+#elfPage{max-width:640px;margin:0 auto 16px;text-align:right;border:0;padding:14px;border-radius:14px}
+#page:has(#raceList:not([hidden])){color:#fff3d6;background:radial-gradient(ellipse 100% 45% at 50% 0,rgba(255,214,100,.65),transparent 70%),radial-gradient(ellipse 90% 45% at 100% 100%,rgba(242,193,78,.55),transparent 70%),linear-gradient(165deg,#24704a,#0d3b28 50%,#135136)!important}
+#page:has(#raceList:not([hidden])) #ptitle{color:#ffe7a3;text-shadow:0 2px 6px #000}
+#home .elfCard{width:150px;margin-left:auto;margin-right:0}
+#home .elfCard::before{aspect-ratio:700/954;background-size:contain}
+#home .elfCard strong{font-size:1.25rem}
+#home .elfCard span{font-size:.68rem;padding:0 6px}
+#raceList .elfCard{width:180px;margin-inline:auto;padding:8px 8px 10px}
+#raceList .elfCard::before{aspect-ratio:3/4;background-size:cover;background-repeat:no-repeat;background-position:center top;border:1px solid #f2c14e;border-radius:10px;overflow:hidden}
+#raceList .elfCard strong{font-size:1.25rem}
+#raceList .elfCard span{font-size:.68rem}
+.races{display:flex;justify-content:center;align-items:stretch;gap:10px}
+#home .races .elfCard,#raceList .races .elfCard{flex:1;width:auto;max-width:180px;margin:14px 0 0}
+.elfCard.dwarf{background:#3a200f}
+.elfCard.dwarf::before{background-image:url(asset-c911e931.jpg)}
+#dwarfPage{max-width:640px;margin:0 auto 16px;text-align:right;padding:14px;border-radius:14px}
+#dwarfBig{display:block;width:100%;max-width:360px;margin:0 auto;border:2px solid #f2c14e;border-radius:14px}
+#dwarfPage li{border:0}
+#page:has(#dwarfPage:not([hidden])){color:#f8ead2;background:radial-gradient(ellipse 100% 50% at 50% 0,rgba(255,150,50,.5),transparent 70%),radial-gradient(ellipse 90% 40% at 0 100%,rgba(230,90,20,.4),transparent 70%),linear-gradient(175deg,#5a3018,#2b1a12 55%,#17100d)!important}
+#page:has(#dwarfPage:not([hidden])) #dwarfPage{--gold:#f2c14e;color:#f8ead2;background:rgba(20,10,5,.65);border:1px solid #a8762a}
+#page:has(#dwarfPage:not([hidden])) #ptitle{color:#ffd489}
+.elfCard.dragon{background:#3d0f0a}
+.elfCard.dragon::before{background-image:url(asset-a23a8487.jpg)}
+#home .races,#raceList .races{display:grid;grid-template-columns:repeat(2,minmax(0,180px));justify-content:center;gap:12px;padding:8px 0 20px}
+#dragonPage{max-width:640px;margin:0 auto 16px;text-align:right;padding:14px;border-radius:14px}
+#dragonBig{display:block;width:100%;margin:0 auto;border:2px solid #f2c14e;border-radius:14px}
+#dragonPage li{border:0}#dragonPage table{width:100%;border-collapse:collapse}#dragonPage th,#dragonPage td{border:1px solid #a8762a;padding:4px 8px}
+#page:has(#dragonPage:not([hidden])){color:#fbe9d8;background:radial-gradient(ellipse 100% 50% at 50% 0,rgba(255,110,40,.5),transparent 70%),linear-gradient(175deg,#5a170d,#2a0806 50%,#120303)!important}
+#page:has(#dragonPage:not([hidden])) #dragonPage{--gold:#f2c14e;color:#fbe9d8;background:rgba(25,5,3,.65);border:1px solid #a8762a}
+#page:has(#dragonPage:not([hidden])) #ptitle{color:#ffc27a}
+.elfCard.human{background:#33202c}
+.elfCard.human::before{background-image:url(asset-2f263191.jpg)}
+#humanPage{max-width:640px;margin:0 auto 16px;text-align:right;padding:14px;border-radius:14px}
+#humanBig{display:block;width:100%;max-width:360px;margin:0 auto;border:2px solid #f2c14e;border-radius:14px}
+#humanPage li{border:0}
+#page:has(#humanPage:not([hidden])){color:#f6e9e4;background:radial-gradient(ellipse 100% 50% at 50% 0,rgba(214,150,190,.45),transparent 70%),linear-gradient(175deg,#5a3350,#2a1826 55%,#140c13)!important}
+#page:has(#humanPage:not([hidden])) #humanPage{--gold:#f2c14e;color:#f6e9e4;background:rgba(20,8,18,.65);border:1px solid #a8762a}
+#page:has(#humanPage:not([hidden])) #ptitle{color:#ffd9a0}
+body:has(#comics:not([hidden]))::after{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22260%22%20viewBox%3D%220%200%20220%20260%22%20fill%3D%22none%22%20stroke%3D%22%23f2c14e%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cg%20opacity%3D%22.55%22%3E%3Cpath%20d%3D%22M60%2014l40%2023v46l-40%2023-40-23V37zM60%2032l25%2043H35zM60%2014v18M100%2037L85%2075l15%208M20%2037l15%2038-15%208M35%2075l25%2031%2025-31M20%2037l40-5%2040%205%22/%3E%3C/g%3E%0A%3Cg%20opacity%3D%22.45%22%20transform%3D%22translate%28112%20132%29%22%3E%3Cpath%20d%3D%22M8%2020Q30%208%2048%2022Q66%208%2088%2020V84Q66%2072%2048%2086Q30%2072%208%2084zM48%2022V86M17%2032l22%202M17%2044l22%202M17%2056l22%202M57%2034l22-2M57%2046l22-2M57%2058l22-2%22/%3E%3C/g%3E%0A%3Cg%20stroke%3D%22none%22%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M165%2030l4%2012%2012%204-12%204-4%2012-4-12-12-4%2012-4zM45%20180l3%209%209%203-9%203-3%209-3-9-9-3%209-3z%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%2295%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22232%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22245%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%22128%22%20r%3D%221.6%22/%3E%3C/g%3E%3C/svg%3E") 0 0/220px 260px,radial-gradient(ellipse 80% 30% at 50% 0,rgba(255,255,255,.55),transparent 70%),radial-gradient(ellipse 100% 45% at 50% 100%,rgba(242,193,78,.55),transparent 70%),linear-gradient(170deg,#1238a8,#081d66 50%,#030b33)!important}
+nav button[data-t=comics]{font-size:.8rem;padding-inline:1px;overflow:hidden;white-space:nowrap}
+.finder{margin-top:16px;padding:14px;border-radius:16px;border:2px solid #f2c14e;background:rgba(3,11,51,.85);color:#fff}
+.finder h3{margin:0 0 8px;color:#ffdf8a;text-align:center}
+#findForm{display:flex;gap:8px}
+#findName{flex:1;min-width:0}
+#findForm button{background:#f2c14e;color:#081d66;font-weight:700}
+#findList details{margin-top:8px;padding:10px;border-radius:12px;background:#fff;color:#081d66;text-align:right;overflow-wrap:anywhere}
+#findList summary{font-weight:700;cursor:pointer}
+#findList p{white-space:pre-wrap;margin:6px 0 0}
+.share{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:700}
+.shareNote{font-size:.75rem;opacity:.8;margin:4px 0}
+#shareMsg{min-height:1.4em;font-size:.8rem;margin:0}
+#page[data-h="#class"]{color:#fff3d6;background:radial-gradient(ellipse 100% 45% at 50% 0,rgba(255,196,110,.6),transparent 70%),radial-gradient(ellipse 90% 45% at 50% 100%,rgba(235,120,45,.45),transparent 70%),linear-gradient(170deg,#8a4b2a,#54291a 50%,#2a140d)!important}
+#page[data-h="#class"] #ptitle{color:#ffe7a3;text-shadow:0 2px 8px #000}
+#page[data-h="#class"] #pempty{background:rgba(42,20,13,.75);border:1px solid #f2c14e;border-radius:12px;padding:10px}
+.elfCard.fighter{background:#2b3540}
+.elfCard.fighter::before{background-image:url(asset-22c4f1a1.jpg);background-color:#fff}
+#classList .races{flex-wrap:wrap}
+#classList .races .elfCard{width:180px;margin:14px 0 0;padding:8px 8px 10px}
+#classList .elfCard::before{aspect-ratio:700/954;background-size:contain;border-radius:10px}
+#classList .elfCard strong{font-size:1.25rem}
+#classList .elfCard span{font-size:.68rem}
+.elfCard.bard{background:#43145c}
+.elfCard.bard::before{background-image:url(asset-16649b61.webp)}
+.elfCard.barbarian{background:#5c100c}
+.elfCard.barbarian::before{background-image:url(asset-7bc952de.webp);background-color:#fff}
+#elfBig{display:block;width:100%;border:2px solid #f2c14e;border-radius:14px;max-height:70vh;margin:0 auto;filter:drop-shadow(0 0 18px rgba(255,223,138,.55))}
+#elfPage li{border:0}
+#story{display:block;width:100%;min-height:160px;resize:vertical;font:inherit;line-height:1.9;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+#story:focus{outline:2px solid var(--gold);outline-offset:1px}
+#storyMsg{min-height:1.6em;margin:4px 2px 0;font-size:.75rem;opacity:.7}
+/* Smooth section transitions */
+main{position:relative}
+main>section{transition:opacity .32s ease,transform .32s ease}
+main>section.is-leaving{opacity:0;transform:translateY(10px);pointer-events:none}
+main>section.is-entering{opacity:0;transform:translateY(-8px)}
+main>section.is-entering.is-visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  main>section{transition:none}
+  main>section.is-leaving,main>section.is-entering{opacity:1;transform:none}
+}
+/* Tiefling */
+.elfCard.tiefling{background:#2a0a12}
+.elfCard.tiefling::before{background-image:url(asset-c367bc6d.jpg);background-size:contain}
+#page:has(#tieflingPage:not([hidden])){color:#f8e6e0;background:radial-gradient(ellipse 100% 50% at 50% 0,rgba(255,80,40,.45),transparent 70%),radial-gradient(ellipse 90% 40% at 100% 100%,rgba(180,30,20,.4),transparent 70%),linear-gradient(175deg,#4a1018,#1a080c 55%,#0d0406)!important}
+#page:has(#tieflingPage:not([hidden])) #tieflingPage{--gold:#f2c14e;color:#f8e6e0;background:rgba(25,8,10,.7);border:1px solid #a8762a}
+#page:has(#tieflingPage:not([hidden])) #ptitle{color:#ffb89a}
+#tieflingPage{max-width:640px;margin:0 auto 16px;text-align:right;border:0;padding:14px;border-radius:14px}
+#tieflingPage img{width:100%;max-width:420px;border-radius:12px;margin:0 auto 12px;display:block;border:2px solid var(--gold)}
+#tieflingPage h2{color:#ffc9a8;margin:8px 0}
+#tieflingPage p{margin:10px 0;line-height:1.9}
+/* Halfling */
+.elfCard.halfling{background:#2a2410}
+.elfCard.halfling::before{background-image:url(asset-9a0ee68b.jpg);background-size:contain}
+.elfCard.orc{background:#1a2418}
+.elfCard.orc::before{background-image:url(asset-d5b7480d.jpg);background-size:contain}
+#orcPage{--gold:#f2c14e;color:#e8f5e6;background:rgba(10,16,10,.82);border:1px solid #a8762a;max-width:640px;margin:0 auto 16px;text-align:right;padding:14px;border-radius:14px}
+#page:has(#orcPage:not([hidden])){color:#e8f5e6;background:
+radial-gradient(ellipse 90% 50% at 50% 0%,rgba(80,120,40,.45),transparent 70%),
+radial-gradient(ellipse 70% 45% at 100% 100%,rgba(120,40,20,.35),transparent 65%),
+radial-gradient(ellipse 60% 40% at 0% 80%,rgba(40,60,20,.4),transparent 60%),
+linear-gradient(165deg,#1a2a14 0%,#0c140c 45%,#14100c 100%)!important}
+#page:has(#orcPage:not([hidden])) #ptitle{color:#c8e6a0;text-shadow:0 2px 8px #000}
+#orcBig{display:block;width:100%;max-width:360px;margin:0 auto 14px;padding:10px;border:2px solid #e4b84a;border-radius:16px;object-fit:contain;background:
+radial-gradient(ellipse 60% 50% at 50% 35%,rgba(140,160,70,.35),transparent 70%),
+radial-gradient(ellipse 80% 70% at 50% 100%,rgba(60,30,15,.5),transparent 55%),
+linear-gradient(180deg,#3a4a28 0%,#1c2818 40%,#121a10 100%);
+box-shadow:0 0 0 1px rgba(242,193,78,.25),0 12px 28px rgba(0,0,0,.45),inset 0 0 40px rgba(0,0,0,.25);filter:drop-shadow(0 0 12px rgba(180,200,80,.2))}
+.elfCard::before{background-repeat:no-repeat;background-position:center center}
+#raceList .elfCard.tiefling::before,#raceList .elfCard.orc::before,#raceList .elfCard.halfling::before{background-size:cover;background-repeat:no-repeat;background-position:center top}
+
+
+#page:has(#halflingPage:not([hidden])){color:#f5f0e0;background:radial-gradient(ellipse 100% 50% at 50% 0,rgba(180,200,80,.4),transparent 70%),radial-gradient(ellipse 90% 40% at 0 100%,rgba(120,160,60,.35),transparent 70%),linear-gradient(175deg,#3d4a20,#1a2210 55%,#0d1208)!important}
+#page:has(#halflingPage:not([hidden])) #halflingPage{--gold:#f2c14e;color:#f5f0e0;background:rgba(18,22,10,.72);border:1px solid #a8762a}
+#page:has(#halflingPage:not([hidden])) #ptitle{color:#e8f0a8}
+#halflingPage{max-width:640px;margin:0 auto 16px;text-align:right;border:0;padding:14px;border-radius:14px}
+#halflingPage img{width:100%;max-width:520px;border-radius:12px;margin:0 auto 12px;display:block;border:2px solid var(--gold)}
+#halflingPage h2{color:#e8f0a8;margin:8px 0}
+#halflingPage p{margin:10px 0;line-height:1.9}
+
+#classList .races{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+#classList .races .elfCard{width:auto;max-width:none;min-width:0}
+.photoBtn{display:block;width:max-content;margin:12px auto 0;padding:8px 20px;border:2px solid var(--gold);border-radius:12px;font-weight:700;cursor:pointer}
+#photoMsg{min-height:1.4em;margin:0;text-align:center;font-size:.8rem}
+.findAvatar{display:block;width:80px;height:80px;border-radius:50%;margin:8px auto;border:2px solid #f2c14e}
+.findAvatar[hidden]{display:none}
+.vpnNote{margin:8px auto;padding:6px 10px;max-width:420px;border:1px solid #f2c14e;border-radius:10px;font-size:.8rem;font-weight:700;text-align:center}
+#findList details{position:relative;margin-top:14px;padding:0 0 4px;overflow:hidden;border:2px solid #f2c14e;border-radius:18px;background:linear-gradient(150deg,#1a47c4,#0a1d66 55%,#040d38);color:#fff;box-shadow:0 0 16px rgba(242,193,78,.4);animation:cardIn .45s ease both}
+#findList details:nth-child(2){animation-delay:.08s}#findList details:nth-child(3){animation-delay:.16s}
+#findList details::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%) no-repeat -200% 0/220% 100%;animation:shine 3.5s ease-in-out infinite}
+#findList summary{display:flex;align-items:center;gap:12px;padding:12px;list-style:none;font:400 1.4rem/1.5 Lalezar,Vazirmatn,sans-serif;color:#ffdf8a}
+#findList summary::-webkit-details-marker{display:none}
+#findList summary::before{content:'🎲';flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:2px solid #f2c14e;background:#030b33}
+#findList summary:has(.findAvatar:not([hidden]))::before{display:none}
+#findList summary .findAvatar{flex:none;width:58px;height:58px;margin:0;box-shadow:0 0 12px rgba(242,193,78,.8)}
+#findList summary::after{content:'▼';margin-inline-start:auto;font-size:.8rem;transition:transform .25s}
+#findList details[open] summary::after{transform:rotate(180deg)}
+#findList details:active{transform:scale(.98)}
+#findList details p{margin:0 12px 10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.95);color:#081d66;animation:cardIn .3s ease both}
+#findList details p:first-of-type{background:linear-gradient(90deg,#ffe7a3,#f2c14e);font-weight:700}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1}}
+@keyframes shine{0%,55%{background-position:200% 0}100%{background-position:-100% 0}}
+@media(prefers-reduced-motion:reduce){#findList details,#findList details::after,#findList details p{animation:none}}
+#findList summary::after{content:'‹';font-size:1.6rem}
+#playerBox{box-sizing:border-box;width:min(92vw,440px);max-height:86vh;overflow-y:auto;padding:18px;border:2px solid #f2c14e;border-radius:22px;color:#fff;text-align:center;background:radial-gradient(ellipse 100% 35% at 50% 0,rgba(242,193,78,.45),transparent 70%),linear-gradient(170deg,#1a47c4,#0a1d66 45%,#030b33);box-shadow:0 0 30px rgba(242,193,78,.55);font:inherit}
+#playerBox[open]{animation:cardIn .35s ease}
+#playerBox::backdrop{background:rgba(1,4,20,.75);backdrop-filter:blur(4px)}
+.pbClose{position:absolute;top:10px;left:10px;width:38px;height:38px;border-radius:50%;border:1px solid #f2c14e;background:#030b33;color:#ffdf8a}
+.pbPic{display:grid;place-items:center;width:140px;height:140px;margin:8px auto;overflow:hidden;border-radius:50%;border:4px solid #f2c14e;background:#030b33;font-size:4rem;box-shadow:0 0 24px rgba(242,193,78,.8)}
+.pbPic img{width:100%;height:100%;object-fit:cover}
+#playerBox h2{margin:6px 0;font:400 2rem/1.5 Lalezar,Vazirmatn,sans-serif;color:#ffdf8a;overflow-wrap:anywhere}
+#playerBox h3{margin:16px 0 6px;color:#ffdf8a;text-align:right;border-bottom:1px solid #f2c14e}
+.pbVerse{display:inline-block;margin:0;padding:4px 14px;border-radius:99px;background:linear-gradient(90deg,#ffe7a3,#f2c14e);color:#081d66;font-weight:700;overflow-wrap:anywhere}
+.pbStory{margin:0;padding:12px;border-radius:12px;background:rgba(255,255,255,.95);color:#081d66;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere}
+#findList details p:nth-of-type(2){display:none}
+#findList details[open]::before{content:'دوباره بزن تا پروفایل کامل باز شه';display:block;position:absolute;bottom:2px;inset-inline:0;text-align:center;font-size:.65rem;color:#ffdf8a}
+#findList details[open]{padding-bottom:22px;cursor:pointer}
+#playerBox{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;border-radius:0;padding:18px max(18px,calc(50% - 240px))}
+.pbClose{position:static;display:block;width:auto;height:auto;padding:6px 16px;border-radius:99px}
+.pbFriend{min-height:130px;margin-top:14px}
+.seal{display:inline-flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:#ffdf8a;font:inherit;cursor:pointer}
+.seal span{display:grid;place-items:center;width:86px;height:86px;border-radius:50%;font-size:2.4rem;background:radial-gradient(circle at 35% 30%,#7b3fd1,#2a1466 65%,#120a35);border:4px double #f2c14e;box-shadow:0 0 22px rgba(255,110,160,.8),inset 0 0 14px rgba(0,0,0,.6);animation:pulse 2s ease-in-out infinite}
+.seal:active span{transform:scale(.9)}
+.seal:disabled span{animation:none;filter:saturate(.6)}
+.invite{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:12px;border:1px solid #f2c14e;background:#0a1d66;color:#fff}
+.invite b{flex:1;min-width:0;overflow-wrap:anywhere}
+.invite button{border-radius:8px;border:0;padding:4px 10px;background:#f2c14e;color:#081d66;font-weight:700}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.seal span{animation:none}}
+#findList details p:nth-of-type(n+2){display:none}
+.pbFriend{position:absolute;top:12px;left:14px;min-height:0;margin:0}
+.seal{gap:2px;max-width:96px;font-size:.65rem;line-height:1.5}
+.seal span{width:48px;height:48px;border:1px solid #f2c14e;background:#0a1d66;box-shadow:none;animation:none}
+.seal img{width:26px;height:auto}
+.aboutBox{display:block;margin-top:12px;font-weight:700}
+#about{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.pbFriend{top:72px;left:26px}
+.seal{max-width:80px}
+.seal span{width:52px;height:52px;border:0;background:none;overflow:hidden}
+.seal span img{width:100%;height:100%;border-radius:50%}
+.pbRow{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+.pbRow .pbVerse{min-width:0}
+.pbRow .pbFriend{position:static;flex:none;margin:0;min-height:0}
+.pbRow .seal{max-width:72px;font-size:.6rem}
+.pbRow .seal span{width:46px;height:46px}
+#playerBox .pbClose{position:absolute;top:12px;right:14px;left:auto}
+#playerBox .pbPic{margin-top:0}
+#playerBox{padding-top:12px}
+.pbRow .pbFriend{order:-1}
+.pbRow .pbVerse{flex:1;padding:14px 16px;border-radius:16px;font-size:1.15rem;line-height:1.8}
+.pbRow .pbFriend{position:relative;top:-14px}
+.pbRow .pbVerse{padding:20px 18px;font-size:1.3rem}
+.pbNameRow{position:relative;display:flex;align-items:center;justify-content:center;min-height:76px;padding:0 84px}
+.pbNameRow h2{min-width:0}
+#playerBox .pbNameRow .pbFriend{position:absolute;right:-18px;top:50%;transform:translateY(-50%);margin:0;min-height:0}
+.pbNameRow .seal{max-width:70px;font-size:.55rem}
+.pbNameRow .seal span{width:46px;height:46px}
+#playerBox .pbRow .pbVerse{box-sizing:border-box;width:100%;flex:1;padding:6px 16px;font-size:1.05rem;border-radius:12px}
+#playerBox .pbNameRow .pbFriend{left:auto;right:-5px;width:66px;text-align:center}
+.friendsBox{margin-top:16px;padding:14px;border:2px solid #f2c14e;border-radius:18px;background:linear-gradient(160deg,#5c1746,#2a0a3a);color:#fff;box-shadow:0 0 16px rgba(255,110,160,.35);text-align:right}
+.friendsBox h3{margin:0;text-align:center;color:#ffdf8a}
+.friendsBox summary{margin-top:10px;font-size:.8rem;cursor:pointer}
+.invite{flex-wrap:wrap}
+.hasNew{position:relative}
+#burger.hasNew{position:fixed}
+.hasNew::after{content:'';position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#ff2e4d;border:2px solid #fff}
+.safety{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.safety button{padding:6px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:inherit;font-size:.8rem}
+.safety div{width:100%}.safety textarea{box-sizing:border-box;width:100%;margin-bottom:6px;border-radius:12px;padding:8px;font:inherit}
+.meBox{margin-top:16px;padding:14px;border:2px solid #f2c14e;border-radius:18px;background:rgba(30,3,6,.6);box-shadow:0 0 18px rgba(242,193,78,.35);color:#fff;text-align:right}
+.meBox h3,.charTitle{margin:0;text-align:center;color:#ffdf8a}
+.charTitle{margin-top:18px}
+.meBox label{display:block;margin-top:10px;font-size:.85rem;font-weight:700;color:#ffdf8a}
+.meBox input,.meBox select,#playerBox .pbMine{white-space:pre-wrap}
+.meBox input,.meBox select,.meBox textarea{display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:8px 12px;border:1px solid #a8762a;border-radius:12px;background:#3d0c10;color:#fff3d6;font:inherit;font-weight:400}
+.meBox #about{background:#3d0c10;color:#fff3d6}
+#playerBox .pbMine{margin-bottom:8px}
+nav{gap:5px;padding-inline:5px}
+body:has(#lobby:not([hidden])) header img{display:none}
+body:has(#lobby:not([hidden]))::after{background:radial-gradient(ellipse 90% 40% at 50% 0,rgba(255,196,64,.55),transparent 70%),radial-gradient(ellipse 80% 45% at 100% 100%,rgba(232,120,24,.4),transparent 70%),linear-gradient(165deg,#7a0f16,#3b0509 55%,#8a1a10)!important}
+#lobby .finder{background:rgba(30,3,6,.65);box-shadow:0 0 18px rgba(242,193,78,.35)}
+#lobby #findList details{background:linear-gradient(150deg,#8a141b,#3b0509 60%,#2a0306)}
+#lobby .invite{background:#3d0c10}
+#lobby #findForm button{color:#3b0509}
+#lobby #findList details p{color:#3b0509}
+#playerBox{background:radial-gradient(ellipse 100% 35% at 50% 0,rgba(255,196,64,.55),transparent 70%),radial-gradient(ellipse 90% 40% at 100% 100%,rgba(232,120,24,.45),transparent 70%),linear-gradient(165deg,#7a0f16,#3b0509 55%,#8a1a10)}
+#playerBox .pbClose,#playerBox .pbPic{background:#3b0509}
+#playerBox .pbStory{color:#3b0509}
+#playerBox::backdrop{background:rgba(25,2,4,.8)}
+.hasAvatar{padding:0!important;overflow:hidden}
+.hasAvatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.hasAvatar>:not(img){display:none}
+.party{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.party button{display:inline-flex;align-items:center;gap:7px;min-width:0;padding:8px 18px;border-radius:99px;border:1px solid rgba(242,193,78,.75);background:rgba(30,3,6,.55);color:#ffe7a3;font:700 .85rem/1.7 Vazirmatn,Tahoma,sans-serif;letter-spacing:0;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.party svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.party #partyCreate{border-color:#ffe7a3;background:linear-gradient(180deg,#ffe7a3,#e5ab38);color:#3b0509;box-shadow:0 4px 14px rgba(242,193,78,.3)}
+.party button:active{transform:scale(.97)}
+</style>
+<div id="topBar"><button type="button" class="profile-btn" aria-label="پروفایل" onclick="location.hash='login'"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:100%;fill:currentColor;stroke:none"><circle cx="12" cy="7" r="5"/><path d="M2 23c0-6 4.500-9 10-9s10 3 10 9z"/></svg></button><h1 class="brand" dir="ltr">INQUISITORS</h1></div>
+<button id="burger" aria-label="منو" aria-expanded="false">☰</button>
+<div id="menu" hidden><button onclick="location.href='guide.html'">DnD چیه؟</button><button data-h="login" id="menuAuthBtn">ورود</button><button id="dnd" aria-expanded="false" aria-controls="dndSub"><bdi dir="ltr">DnD</bdi> ▾</button><div id="dndSub" hidden><button data-h="race">نژاد</button><button data-h="class">کلاس</button></div></div>
+<div id="page" hidden style="position:fixed;inset:0;z-index:15;background:var(--bg);padding:calc(70px + env(safe-area-inset-top,0px)) 16px 16px;overflow:auto;text-align:center"><h2 id="ptitle"></h2><p id="pempty">هنوز مطلبی اینجا نیست.</p><article id="dwarfPage" hidden><img loading="lazy" decoding="async" id="dwarfBig" src="asset-ffad4e7b.jpg" alt="یک دورف جنگجو با ریش قرمز و زره سنگین">
+<h2>دورف (Dwarf)</h2>
+<p><strong>فرزندان کوهستان، استادان آهن و وارثان پادشاهی‌های باستانی</strong></p>
+<p>دورف‌ها یکی از کهن‌ترین و سرسخت‌ترین نژادهای جهان دانجنز اند دراگونز هستند. آن‌ها به جثه‌ای کوتاه و تنومند، استقامت فوق‌العاده، مهارت در فلزکاری و معماری سنگی و فرهنگ غنی قبیله‌ای خود شهرت دارند.</p>
+<p>بسیاری از دورف‌ها در دل کوهستان‌ها و اعماق زمین زندگی می‌کنند؛ جایی که شهرهای عظیم سنگی، تالارهای باشکوه، معادن غنی و کوره‌های آهنگری تمدن آن‌ها را شکل داده‌اند.</p>
+<p>دورف‌ها معمولاً به وفاداری، شجاعت، نظم و احترام عمیق به سنت‌های خانوادگی اهمیت می‌دهند. آن‌ها به‌ندرت پیمان‌های خود را فراموش می‌کنند و خاطره دشمنی‌ها و خیانت‌ها ممکن است نسل‌ها در یک خاندان باقی بماند.</p>
+<p>برای یک دورف، نام خاندان، میراث اجداد و افتخار شخصی ارزش بسیار زیادی دارد. بااین‌حال، این ویژگی‌ها به معنای یکسان بودن تمام دورف‌ها نیست؛ برخی ماجراجویانی جسور هستند که ترجیح می‌دهند به‌جای زندگی در معادن و دژهای اجدادی، جهان را کشف کنند.</p>
+<h3>ویژگی‌های ظاهری و زیستی</h3>
+<ul>
+<li><bdi>طول عمر: دورف‌ها به‌طور میانگین حدود ۳۵۰ سال زندگی می‌کنند.</bdi></li>
+<li><bdi>بلوغ: تقریباً هم‌زمان با انسان‌ها بالغ می‌شوند، اما در برخی فرهنگ‌ها تا حدود ۵۰ سالگی همچنان جوان محسوب می‌شوند.</bdi></li>
+<li><bdi>قد: معمولاً بین ۴ تا ۵ فوت.</bdi></li>
+<li><bdi>اندام: کوتاه‌قامت، پهن‌هیکل و تنومند.</bdi></li>
+<li><bdi>ظاهر: ریش‌های بلند و آراسته، موهای معمولاً تیره یا خاکستری و چهره‌هایی با ویژگی‌های زمخت و استوار.</bdi></li>
+<li><bdi>محل زندگی: کوهستان‌ها، دژهای زیرزمینی، معادن و شهرهای سنگی باستانی.</bdi></li>
+</ul>
+<h3>قابلیت‌های نژادی (Dwarf Traits)</h3>
+<p>دورف‌ها به لطف میراث باستانی خود از مقاومت جسمانی و توانایی‌های ویژه‌ای برخوردارند که آن‌ها را به ماجراجویانی سرسخت تبدیل می‌کند.</p>
+<h4>۱. دید در تاریکی (Darkvision)</h4>
+<p>زندگی در اعماق زمین و تونل‌های تاریک باعث شده است دورف‌ها توانایی دیدن در محیط‌های بدون نور را داشته باشند.</p>
+<p>آن‌ها می‌توانند در محدوده ۱۲۰ فوت، محیط‌های کم‌نور را مانند نور عادی و تاریکی را مانند نور کم‌نور مشاهده کنند. البته در تاریکی مطلق تنها سایه‌های خاکستری قابل تشخیص هستند.</p>
+<h4>۲. مقاومت دورفی (Dwarven Resilience)</h4>
+<p>بدن دورف‌ها در برابر سموم و مواد سمی مقاومت طبیعی بالایی دارد.</p>
+<p>این قابلیت دو مزیت مهم به آن‌ها می‌دهد:</p>
+<ul>
+<li><bdi>مقاومت در برابر آسیب ناشی از سم (Poison Damage).</bdi></li>
+<li><bdi>برتری (Advantage) در پرتاب‌های نجات (Saving Throws) برای جلوگیری از وضعیت مسمومیت (Poisoned) یا پایان دادن به آن.</bdi></li>
+</ul>
+<h4>۳. استقامت دورفی (Dwarven Toughness)</h4>
+<p>یکی از برجسته‌ترین ویژگی‌های دورف‌ها استقامت و تحمل جسمانی آن‌هاست.</p>
+<p>حداکثر امتیاز سلامتی (Hit Points) آن‌ها در سطح اول یک واحد افزایش پیدا می‌کند و با هر بار افزایش سطح، یک واحد دیگر به حداکثر سلامتی‌شان اضافه می‌شود.</p>
+<p>این ویژگی باعث می‌شود دورف‌ها در برابر آسیب‌های مختلف دوام بیشتری داشته باشند.</p>
+<h4>۴. سنگ‌شناسی (Stonecunning)</h4>
+<p>دورف‌ها ارتباط ویژه‌ای با سنگ و زمین دارند و می‌توانند ارتعاشات موجود در سطوح سنگی را تشخیص دهند.</p>
+<p>با استفاده از این قابلیت، دورف می‌تواند با صرف یک اقدام جایزه (Bonus Action)، حس لرزش (Tremorsense) با برد ۶۰ فوت به دست آورد و برای مدت ۱۰ دقیقه از آن استفاده کند.</p>
+<p>برای فعال‌سازی این توانایی باید روی سطح سنگی قرار داشته باشد یا با آن تماس برقرار کند. این سطح می‌تواند طبیعی یا ساخته دست موجودات باشد.</p>
+<p>تعداد دفعات استفاده از این قابلیت برابر با ضریب مهارت (Proficiency Bonus) شخصیت است و تمام استفاده‌های مصرف‌شده پس از یک استراحت طولانی (Long Rest) بازیابی می‌شوند.</p>
+<h3>فرهنگ و جامعه دورف‌ها</h3>
+<p>جامعه دورفی معمولاً بر پایه خاندان‌ها، سنت‌ها و میراث اجدادی شکل گرفته است.</p>
+<p>هر خاندان ممکن است تاریخچه، نشان خانوادگی، قلمرو و مهارت‌های ویژه خود را داشته باشد. برخی خاندان‌ها به آهنگری و ساخت زره‌های افسانه‌ای شهرت دارند، درحالی‌که برخی دیگر در معماری، استخراج فلزات گران‌بها یا تجارت مهارت دارند.</p>
+<p>تالارهای بزرگ سنگی، مجسمه‌های اجداد، کوره‌های آهنگری و کتیبه‌های تاریخی از عناصر مهم تمدن‌های دورفی به شمار می‌روند.</p>
+<p>بسیاری از دورف‌ها به خدایان مرتبط با آهنگری، سنگ و صنعت وفادارند و ساخت یک اثر هنری یا ابزار بی‌نقص را نوعی ادای احترام به میراث خود می‌دانند.</p>
+<h3>تبارها و گروه‌های دورفی</h3>
+<p>در جهان‌های مختلف D&D، دورف‌ها دارای فرهنگ‌ها و تبارهای متفاوتی هستند. سه گروه شناخته‌شده آن‌ها عبارت‌اند از:</p>
+<h4>۱. دورف تپه‌ای (Hill Dwarf)</h4>
+<p>دورف‌های تپه‌ای معمولاً در تپه‌ها، دره‌ها و مناطق مرتفع زندگی می‌کنند. آن‌ها به استقامت، خرد و پیوندهای اجتماعی خود شهرت دارند.</p>
+<p>این دورف‌ها در بسیاری از جهان‌ها جوامعی مستحکم و سنت‌گرا تشکیل داده‌اند و اغلب به زندگی خانوادگی و حفظ میراث اجدادی اهمیت می‌دهند.</p>
+<p>در قوانین نسخه ۲۰۱۴، دورف‌های تپه‌ای از افزایش Wisdom و قابلیت Dwarven Toughness برخوردارند.</p>
+<h4>۲. دورف کوهستانی (Mountain Dwarf)</h4>
+<p>دورف‌های کوهستانی معمولاً در دژها و شهرهای عظیمی که در دل کوهستان‌ها ساخته شده‌اند زندگی می‌کنند.</p>
+<p>آن‌ها به قدرت جسمانی، مهارت‌های جنگی و استادی در فلزکاری شهرت دارند. بسیاری از خاندان‌های مشهور آهنگر و صنعتگر دورفی از این جوامع برخاسته‌اند.</p>
+<p>در قوانین نسخه ۲۰۱۴، این گروه از افزایش Strength و مهارت استفاده از زره‌های سبک و متوسط برخوردار است.</p>
+<h4>۳. دورف خاکستری (Duergar)</h4>
+<p>دورف‌های خاکستری که با نام Duergar شناخته می‌شوند، گروهی متفاوت از دورف‌ها هستند که در اعماق سرزمین‌های زیرزمینی و قلمرو Underdark زندگی می‌کنند.</p>
+<p>تاریخ و فرهنگ آن‌ها با برده‌داری، استبداد، درگیری‌های داخلی و مبارزه برای بقا گره خورده است. البته تمام دورف‌های خاکستری لزوماً شخصیت یا سرنوشت یکسانی ندارند.</p>
+<p>آن‌ها به توانایی‌های جادویی ویژه‌ای مانند نامرئی شدن و بزرگ کردن جثه خود شهرت دارند.</p>
+<h3>نقاط قوت دورف‌ها</h3>
+<ul>
+<li><bdi>مقاومت بالا در برابر آسیب‌های ناشی از سموم.</bdi></li>
+<li><bdi>میزان سلامتی بیشتر در مقایسه با بسیاری از نژادها.</bdi></li>
+<li><bdi>توانایی دید در تاریکی با برد ۱۲۰ فوت.</bdi></li>
+<li><bdi>قابلیت تشخیص ارتعاشات از طریق سطوح سنگی.</bdi></li>
+<li><bdi>سابقه فرهنگی غنی در صنعتگری، معماری و فلزکاری.</bdi></li>
+<li><bdi>مناسب برای شخصیت‌هایی که به استقامت و دوام در نبرد اهمیت می‌دهند.</bdi></li>
+</ul>
+<h3>نقش دورف‌ها در ماجراجویی</h3>
+<p>دورف‌ها انتخاب مناسبی برای شخصیت‌هایی هستند که به استقامت، قدرت دفاعی و دوام بالا اهمیت می‌دهند.</p>
+<p>آن‌ها می‌توانند در نقش جنگجویان خط مقدم، پالادین‌ها، روحانیون، آهنگران یا حتی ماجراجویانی ظاهر شوند که به دنبال کشف اسرار تمدن‌های فراموش‌شده هستند.</p>
+<p>بااین‌حال، دورف بودن به معنای جنگجو یا آهنگر بودن نیست. یک دورف می‌تواند دانشمندی کنجکاو، جادوگری منزوی، بازرگانی ثروتمند یا مسافری باشد که از سنت‌های خاندان خود فاصله گرفته است.</p>
+<p>در دنیایی که پادشاهی‌ها سقوط می‌کنند و تمدن‌ها به فراموشی سپرده می‌شوند، دورف‌ها همچنان به کوهستان‌های خود وفادار می‌مانند؛ زیرا آن‌ها باور دارند سنگ‌ها بیش از هر موجود دیگری رازهای تاریخ را در خود حفظ می‌کنند.</p>
+</article><article id="dragonPage" hidden><img loading="lazy" decoding="async" id="dragonBig" src="asset-1696f111.jpg" alt="یک درگن‌بورن سرخ زره‌پوش با تبر، نشسته کنار میز"><h2>درگن‌بورن (Dragonborn)</h2>
+<p>وارثان اژدهایان، حاملان قدرت عناصر و فرزندان غرور باستانی</p>
+<p>درگن‌بورن‌ها موجوداتی انسان‌نما با ویژگی‌های فیزیکی اژدهایان هستند. بدن آن‌ها با فلس‌هایی پوشیده شده، پوزه‌ای شبیه اژدها دارند و به‌جای مو، تاجی از شاخ‌ها و برجستگی‌های استخوانی بر سرشان دیده می‌شود.</p>
+<p>آن‌ها برخلاف بسیاری از نژادهای دیگر، میراثی دارند که مستقیماً با قدرت و شکوه اژدهایان پیوند خورده است. برخی از آن‌ها از تبار اژدهایان سرخ، آبی، طلایی یا دیگر گونه‌های اژدهایی هستند و این میراث در نوع نیروی عنصری آن‌ها تأثیر می‌گذارد.</p>
+<p>درگن‌بورن‌ها معمولاً به غرور، استقلال، شجاعت و وفاداری اهمیت می‌دهند. بسیاری از آن‌ها برای حفظ اعتبار شخصی و خانوادگی خود تلاش می‌کنند و شکستن یک پیمان یا زیر پا گذاشتن قول، می‌تواند لکه‌ای بزرگ بر افتخار یک درگن‌بورن باشد.</p>
+<p>بااین‌حال، شخصیت و باورهای آن‌ها به تبار اژدهاییشان محدود نمی‌شود. یک درگن‌بورن می‌تواند قهرمانی فداکار، جنگجویی بی‌رحم، جادوگری دانشمند یا حتی فردی باشد که هیچ علاقه‌ای به میراث اژدهایی خود ندارد.</p>
+<h3>ویژگی‌های ظاهری و زیستی</h3>
+<ul>
+<li><bdi>طول عمر: معمولاً حدود ۸۰ سال زندگی می‌کنند.</bdi></li>
+<li><bdi>بلوغ: تقریباً در ۱۵ سالگی به بلوغ می‌رسند.</bdi></li>
+<li><bdi>اندازه: جثه متوسط و بدنی قدرتمند دارند.</bdi></li>
+<li><bdi>ظاهر: دارای فلس‌های رنگارنگ، پوزه اژدهایی، دم در برخی تبارها و شاخ‌های متفاوت هستند.</bdi></li>
+<li><bdi>توانایی‌های طبیعی: برخلاف انسان‌ها، درگن‌بورن‌ها می‌توانند از نیروی عنصری موجود در بدن خود برای حمله استفاده کنند.</bdi></li>
+<li><bdi>میراث: هر درگن‌بورن به یک تبار اژدهایی مشخص تعلق دارد که نوع قدرت عنصری او را تعیین می‌کند.</bdi></li>
+</ul>
+<h3>قابلیت‌های نژادی (Dragonborn Traits)</h3>
+<p>درگن‌بورن‌ها به واسطه میراث اژدهایی خود از توانایی‌های ویژه‌ای برخوردارند.</p>
+<h4>۱. تبار اژدهایی (Draconic Ancestry)</h4>
+<p>هر درگن‌بورن به یکی از تبارهای اژدهایان تعلق دارد. این تبار نوع انرژی عنصری مرتبط با او و شکل قدرت‌های ویژه‌اش را مشخص می‌کند.</p>
+<table><tr><th>تبار اژدهایی</th><th>نوع آسیب</th></tr><tr><td>سیاه (Black)</td><td>اسید (Acid)</td></tr><tr><td>آبی (Blue)</td><td>برق (Lightning)</td></tr><tr><td>برنجی (Brass)</td><td>آتش (Fire)</td></tr><tr><td>برنزی (Bronze)</td><td>برق (Lightning)</td></tr><tr><td>مسی (Copper)</td><td>اسید (Acid)</td></tr><tr><td>طلایی (Gold)</td><td>آتش (Fire)</td></tr><tr><td>سبز (Green)</td><td>سم (Poison)</td></tr><tr><td>قرمز (Red)</td><td>آتش (Fire)</td></tr><tr><td>نقره‌ای (Silver)</td><td>سرما (Cold)</td></tr><tr><td>سفید (White)</td><td>سرما (Cold)</td></tr></table>
+<h4>۲. سلاح تنفسی (Breath Weapon)</h4>
+<p>یکی از مشهورترین قابلیت‌های درگن‌بورن‌ها، سلاح تنفسی آن‌هاست.</p>
+<p>درگن‌بورن می‌تواند انرژی عنصری موجود در بدن خود را به شکل یک حمله آزاد کند. بسته به تبار اژدهایی، این حمله می‌تواند شعله‌ای از آتش، موجی از سرما، جریان برق یا ابری از گاز سمی باشد.</p>
+<p>در نسخه ۲۰۲۴، این قابلیت ویژگی‌های زیر را دارد:</p>
+<ul>
+<li><bdi>نوع آسیب بر اساس تبار اژدهایی مشخص می‌شود.</bdi></li>
+<li><bdi>شکل حمله می‌تواند مخروطی یا خطی باشد.</bdi></li>
+<li><bdi>محدوده مخروط ۱۵ فوت و محدوده خط ۳۰ فوت است.</bdi></li>
+<li><bdi>هدف‌ها باید پرتاب نجات (Saving Throw) انجام دهند.</bdi></li>
+<li><bdi>مقدار آسیب اولیه برابر با ۱d10 است و با افزایش سطح بیشتر می‌شود.</bdi></li>
+<li><bdi>این قابلیت به تعداد دفعات برابر با ضریب مهارت (Proficiency Bonus) قابل استفاده است و پس از استراحت طولانی بازیابی می‌شود.</bdi></li>
+</ul>
+<h4>۳. مقاومت در برابر آسیب (Damage Resistance)</h4>
+<p>درگن‌بورن‌ها در برابر نوع آسیبی که با تبار اژدهاییشان مرتبط است مقاومت دارند.</p>
+<p>برای مثال، یک درگن‌بورن قرمز در برابر آسیب آتش و یک درگن‌بورن سفید در برابر آسیب سرما مقاومت دارد.</p>
+<h4>۴. پرواز اژدهایی (Draconic Flight)</h4>
+<p>درگن‌بورن‌ها در سطح بالاتری می‌توانند توانایی پرواز به دست آورند.</p>
+<p>در سطح پنجم، آن‌ها می‌توانند با استفاده از انرژی اژدهایی خود، بال‌های طیفی و موقتی ایجاد کنند و برای مدت محدودی پرواز کنند.</p>
+<p>این قابلیت در نسخه ۲۰۲۴ با نام Draconic Flight شناخته می‌شود و به آن‌ها اجازه می‌دهد از موقعیت‌های دشوار عبور کنند یا در نبرد از ارتفاع استفاده کنند.</p>
+<h3>تبارهای اژدهایی (Draconic Ancestry)</h3>
+<p>تبار اژدهایی یکی از مهم‌ترین بخش‌های هویت هر درگن‌بورن است. رنگ فلس‌ها و نوع انرژی عنصری آن‌ها معمولاً نشان‌دهنده میراث اژدهایی‌شان است.</p>
+<h4>۱. درگن‌بورن سرخ (Red Dragonborn)</h4>
+<p>درگن‌بورن‌های سرخ از تبار اژدهایان سرخ هستند که به قدرت آتش ویرانگر و غرور افراطی شهرت دارند.</p>
+<ul>
+<li><bdi>عنصر: آتش (Fire)</bdi></li>
+<li><bdi>مقاومت: آسیب آتش</bdi></li>
+<li><bdi>ویژگی شاخص: تنفس آتشین</bdi></li>
+</ul>
+<h4>۲. درگن‌بورن آبی (Blue Dragonborn)</h4>
+<p>این درگن‌بورن‌ها از میراث اژدهایان آبی برخوردارند و با قدرت برق و طوفان ارتباط دارند.</p>
+<ul>
+<li><bdi>عنصر: برق (Lightning)</bdi></li>
+<li><bdi>مقاومت: آسیب برق</bdi></li>
+<li><bdi>ویژگی شاخص: تنفس الکتریکی</bdi></li>
+</ul>
+<h4>۳. درگن‌بورن سفید (White Dragonborn)</h4>
+<p>درگن‌بورن‌های سفید از تبار اژدهایان یخی هستند. میراث آن‌ها با سرما و محیط‌های سخت و یخ‌زده ارتباط دارد.</p>
+<ul>
+<li><bdi>عنصر: سرما (Cold)</bdi></li>
+<li><bdi>مقاومت: آسیب سرما</bdi></li>
+<li><bdi>ویژگی شاخص: تنفس یخی</bdi></li>
+</ul>
+<h4>۴. درگن‌بورن سبز (Green Dragonborn)</h4>
+<p>این گروه از تبار اژدهایان سبز هستند که در بسیاری از داستان‌های D&amp;D به زیرکی و استفاده از سموم شهرت دارند.</p>
+<ul>
+<li><bdi>عنصر: سم (Poison)</bdi></li>
+<li><bdi>مقاومت: آسیب سم</bdi></li>
+<li><bdi>ویژگی شاخص: تنفس سمی</bdi></li>
+</ul>
+<h4>۵. درگن‌بورن طلایی (Gold Dragonborn)</h4>
+<p>درگن‌بورن‌های طلایی از تبار اژدهایان طلایی هستند؛ اژدهایانی که در بسیاری از جهان‌های D&amp;D با خرد، عدالت و قدرت جادویی شناخته می‌شوند.</p>
+<ul>
+<li><bdi>عنصر: آتش (Fire)</bdi></li>
+<li><bdi>مقاومت: آسیب آتش</bdi></li>
+<li><bdi>ویژگی شاخص: تنفس آتشین</bdi></li>
+</ul>
+<h3>فرهنگ و جامعه درگن‌بورن‌ها</h3>
+<p>جامعه درگن‌بورن‌ها در بسیاری از جهان‌های D&amp;D بر پایه خاندان، افتخار، وفاداری و اعتبار شخصی شکل گرفته است.</p>
+<p>در برخی تمدن‌ها، خاندان‌ها نقش مهمی در تعیین جایگاه اجتماعی افراد دارند و نام خانوادگی می‌تواند نشان‌دهنده تاریخچه‌ای طولانی از جنگ‌ها، پیروزی‌ها و دستاوردها باشد.</p>
+<p>درگن‌بورن‌ها معمولاً به حفظ اعتبار خود اهمیت زیادی می‌دهند. انجام وظایف، وفاداری به پیمان‌ها و دفاع از نام خاندان از ارزش‌های مهم در بسیاری از جوامع آن‌هاست.</p>
+<p>بااین‌حال، تمام درگن‌بورن‌ها در یک جامعه زندگی نمی‌کنند. برخی در شهرهای بزرگ میان نژادهای دیگر زندگی می‌کنند، برخی به ارتش‌ها و گروه‌های مزدور می‌پیوندند و برخی نیز به دنبال کشف ریشه‌های واقعی میراث اژدهایی خود هستند.</p>
+<h3>نقاط قوت درگن‌بورن‌ها</h3>
+<ul>
+<li><bdi>برخورداری از سلاح تنفسی با آسیب عنصری.</bdi></li>
+<li><bdi>مقاومت طبیعی در برابر یک نوع آسیب مشخص.</bdi></li>
+<li><bdi>قابلیت‌های ویژه مرتبط با میراث اژدهایی.</bdi></li>
+<li><bdi>امکان دستیابی به توانایی پرواز در سطح پنجم.</bdi></li>
+<li><bdi>تنوع زیاد در نوع آسیب و سبک مبارزه.</bdi></li>
+<li><bdi>مناسب برای شخصیت‌هایی با نقش جنگجویان قدرتمند یا ماجراجویان جادویی.</bdi></li>
+</ul>
+<h3>نقش درگن‌بورن‌ها در ماجراجویی</h3>
+<p>درگن‌بورن‌ها انتخاب مناسبی برای بازیکنانی هستند که به شخصیت‌های قدرتمند با میراثی اسطوره‌ای علاقه دارند.</p>
+<p>آن‌ها می‌توانند در نقش جنگجویانی نیرومند، پالادین‌هایی وفادار به سوگند خود، جادوگرانی با قدرت‌های اژدهایی یا حتی ماجراجویانی ظاهر شوند که به دنبال کشف گذشته و هویت واقعی خود هستند.</p>
+<p>تبار اژدهایی می‌تواند بر سبک مبارزه و توانایی‌های شخصیت تأثیر بگذارد، اما کلاس انتخابی و تصمیمات بازیکن نقش مهم‌تری در شکل‌گیری شخصیت نهایی دارند.</p>
+<p>درگن‌بورن‌ها تنها موجوداتی با ظاهر اژدها نیستند؛ آن‌ها وارثان میراثی هستند که قدرت، غرور و آتش در آن با یکدیگر آمیخته شده‌اند.</p></article><article id="humanPage" hidden><img loading="lazy" decoding="async" id="humanBig" src="asset-599a2cc9.jpg" alt="یک انسان جادوگر با صاعقه در دست">
+<h2>انسان (Human)</h2>
+<p><strong>نژاد انسان در جهان Dungeons & Dragons</strong></p>
+<ul>
+<li><bdi>نوع موجود: Humanoid (انسان‌نما)</bdi></li>
+<li><bdi>اندازه: متوسط یا کوچک (در قوانین ۲۰۲۴)</bdi></li>
+<li><bdi>سرعت حرکت: ۳۰ فوت در هر نوبت</bdi></li>
+<li><bdi>طول عمر: معمولاً کمتر از یک قرن</bdi></li>
+<li><bdi>ویژگی شاخص: سازگاری، جاه‌طلبی و تنوع</bdi></li>
+</ul>
+<h3>معرفی کلی</h3>
+<p>انسان‌ها یکی از گسترده‌ترین و متنوع‌ترین گونه‌های هوشمند در جهان‌های Dungeons & Dragons هستند. آن‌ها در نقاط مختلف چندجهانی زندگی می‌کنند و در مقایسه با بسیاری از نژادهای دیگر، تنوع فرهنگی، اجتماعی و ظاهری چشمگیری دارند.</p>
+<p>انسان‌ها برخلاف بسیاری از مردمان کهن، عمر نسبتاً کوتاهی دارند. آن‌ها معمولاً در اواخر دوران نوجوانی به بزرگسالی می‌رسند و به‌ندرت بیش از یک قرن زندگی می‌کنند. شاید همین محدودیت زمانی یکی از دلایلی باشد که انسان‌ها برای دستیابی به اهداف بزرگ، ساخت تمدن‌ها و ایجاد میراثی ماندگار تلاش می‌کنند.</p>
+<p>در بسیاری از جهان‌های D&D، انسان‌ها به‌عنوان مردمانی جاه‌طلب، سازگار، مبتکر و بلندپرواز شناخته می‌شوند. آن‌ها در طول تاریخ تمدن‌های بزرگی ایجاد کرده‌اند، سرزمین‌های تازه‌ای را کشف کرده‌اند و در تجارت، سیاست، اکتشاف و گسترش قلمرو نقش مهمی داشته‌اند.</p>
+<p>بااین‌حال، هیچ شخصیت واحدی را نمی‌توان نمایندهٔ تمام انسان‌ها دانست. میان انسان‌های مختلف می‌توان پادشاهان، کشاورزان، جادوگران، دانشمندان، ماجراجویان، قهرمانان و حتی بزرگ‌ترین تبهکاران را پیدا کرد.</p>
+<h3>خاستگاه انسان‌ها</h3>
+<p>خاستگاه دقیق انسان‌ها در چندجهانی D&D همچنان موضوع بحث و اختلاف میان پژوهشگران است.</p>
+<p>بر اساس اطلاعات جهان‌شناسی نسخهٔ ۲۰۲۴، یکی از نخستین گردهمایی‌های شناخته‌شدهٔ انسان‌ها ظاهراً در شهر Sigil اتفاق افتاده است؛ شهری حلقه‌ای‌شکل که در مرکز چندجهانی قرار دارد و به‌عنوان شهر دروازه‌ها شناخته می‌شود.</p>
+<p>گفته می‌شود زبان رایج، یعنی Common، نیز در ارتباط با همین شهر شکل گرفته است. برخی روایت‌ها احتمال می‌دهند انسان‌ها از آنجا به نقاط مختلف چندجهانی پراکنده شده باشند و فرهنگ‌های گوناگون خود را همراه برده باشند.</p>
+<p>البته این روایت قطعی نیست و منشأ واقعی انسان‌ها همچنان مشخص نشده است.</p>
+<h3>ظاهر و ویژگی‌های فیزیکی</h3>
+<p>انسان‌ها از نظر ظاهری تنوع بسیار زیادی دارند. برخلاف برخی نژادهای فانتزی که ویژگی‌های فیزیکی مشخصی دارند، نمی‌توان ظاهر واحدی را برای تمام انسان‌ها تعریف کرد.</p>
+<p>رنگ پوست آن‌ها می‌تواند از بسیار روشن تا بسیار تیره متغیر باشد. رنگ موها نیز شامل طیف گسترده‌ای از رنگ‌ها، از جمله سیاه، قهوه‌ای، بلوند و سایر رنگ‌های طبیعی است.</p>
+<p>قد و ساختار بدنی انسان‌ها نیز متفاوت است. آن‌ها ممکن است کوتاه‌قد یا بلندقد، لاغر یا درشت‌اندام باشند.</p>
+<p>این تنوع تنها به ظاهر محدود نمی‌شود؛ فرهنگ، سبک پوشش، زبان، آداب‌ورسوم و باورهای مذهبی انسان‌ها نیز با توجه به سرزمینی که در آن زندگی می‌کنند، تفاوت دارد.</p>
+<h3>فرهنگ و جامعه</h3>
+<p>یکی از مهم‌ترین ویژگی‌های انسان‌ها، توانایی آن‌ها در سازگاری با شرایط مختلف است.</p>
+<p>انسان‌ها در سرزمین‌های گوناگون زندگی می‌کنند و جوامعی با ساختارهای متفاوت به وجود آورده‌اند. برخی در پادشاهی‌های بزرگ و قدرتمند زندگی می‌کنند، برخی در شهرهای تجاری فعالیت دارند و برخی دیگر در روستاها، مناطق دورافتاده یا سرزمین‌های ناشناخته سکونت دارند.</p>
+<p>آن‌ها در زمینه‌های مختلفی مانند سیاست، اقتصاد، هنر، معماری، جنگاوری، علوم و جادو فعالیت می‌کنند.</p>
+<p>انسان‌ها همچنین به ایجاد ارتباط با دیگر مردمان تمایل دارند. آن‌ها ممکن است زبان‌ها، سنت‌ها و حتی واژگان سایر نژادها را وارد فرهنگ خود کنند.</p>
+<p>در مقایسه با موجوداتی که چندین قرن زندگی می‌کنند، انسان‌ها معمولاً زمان کمتری برای انتقال مستقیم تجربیات خود دارند. به همین دلیل، ایجاد حکومت‌ها، سازمان‌ها، کتابخانه‌ها و سنت‌های ماندگار اهمیت زیادی در جوامع انسانی دارد.</p>
+<h3>اخلاق و شخصیت</h3>
+<p>برای انسان‌ها نمی‌توان یک گرایش اخلاقی مشخص در نظر گرفت.</p>
+<p>در میان آن‌ها می‌توان افرادی با شخصیت‌های کاملاً متفاوت پیدا کرد؛ از انسان‌های فداکار و درستکار گرفته تا حاکمان مستبد، جنایتکاران و شخصیت‌های شرور.</p>
+<p>محیط زندگی، تربیت، فرهنگ، باورها و تجربیات شخصی می‌توانند تأثیر زیادی بر شخصیت هر انسان داشته باشند.</p>
+<p>بنابراین، انتخاب نژاد انسان به‌هیچ‌وجه به معنای داشتن یک شخصیت یا رفتار از پیش تعیین‌شده نیست.</p>
+<h3>توانایی‌ها و ویژگی‌های نژادی</h3>
+<p>ویژگی‌های مکانیکی انسان‌ها در نسخه‌های مختلف D&D تغییر کرده‌اند. در این قسمت، قوانین نسخهٔ جدیدتر یعنی Player's Handbook 2024 معرفی می‌شوند.</p>
+<h4>۱. Resourceful (منبع‌ساز و کارآمد)</h4>
+<p>انسان‌ها پس از پایان هر استراحت طولانی (Long Rest)، یک Heroic Inspiration دریافت می‌کنند.</p>
+<p>این ویژگی به شخصیت اجازه می‌دهد از قابلیت Heroic Inspiration برای تکرار یکی از تاس‌های D20 خود استفاده کند.</p>
+<h4>۲. Skillful (ماهر)</h4>
+<p>شخصیت انسانی در یک مهارت (Skill) به انتخاب بازیکن، مهارت تخصصی (Proficiency) دریافت می‌کند.</p>
+<p>این قابلیت به انسان اجازه می‌دهد در زمینه‌های مختلفی مانند تحقیق، فریب، متقاعدسازی، بقا یا مخفی‌کاری توانایی بیشتری داشته باشد.</p>
+<h4>۳. Versatile (چندجانبه)</h4>
+<p>انسان می‌تواند یک ویژگی از دستهٔ Origin Feat را به انتخاب خود دریافت کند.</p>
+<p>ازآنجاکه پیشینهٔ شخصیت (Background) نیز در قوانین ۲۰۲۴ یک Origin Feat به شخصیت می‌دهد، انسان‌ها در مجموع یک ویژگی اضافی از این دسته دریافت می‌کنند.</p>
+<h3>اندازه و سرعت</h3>
+<p>در قوانین ۲۰۲۴، بازیکنان هنگام انتخاب گونهٔ انسان می‌توانند اندازهٔ شخصیت خود را از میان دو گزینه انتخاب کنند:</p>
+<ul>
+<li><bdi>Medium: اندازهٔ متوسط، تقریباً ۴ تا ۷ فوت.</bdi></li>
+<li><bdi>Small: اندازهٔ کوچک، تقریباً ۲ تا ۴ فوت.</bdi></li>
+</ul>
+<p>سرعت حرکت پایهٔ انسان‌ها ۳۰ فوت است.</p>
+<h3>انسان‌ها در نسخه‌های مختلف D&D</h3>
+<p>ویژگی‌های انسان‌ها در طول انتشار نسخه‌های مختلف بازی تغییر کرده‌اند.</p>
+<h4>نسخهٔ پنجم، قوانین ۲۰۱۴</h4>
+<p>در نسخهٔ ۲۰۱۴، انسان معمولی (Standard Human) این ویژگی‌ها را داشت:</p>
+<ul>
+<li><bdi>افزایش یک واحدی تمام شش ویژگی اصلی شخصیت (Ability Scores).</bdi></li>
+<li><bdi>رسیدن به بزرگسالی در اواخر نوجوانی.</bdi></li>
+<li><bdi>طول عمر کمتر از یک قرن.</bdi></li>
+<li><bdi>اندازهٔ متوسط (Medium).</bdi></li>
+<li><bdi>سرعت حرکت ۳۰ فوت.</bdi></li>
+<li><bdi>توانایی صحبت، خواندن و نوشتن به زبان Common و یک زبان اضافی به انتخاب بازیکن.</bdi></li>
+</ul>
+<p>در همین نسخه، گزینه‌ای به نام Variant Human نیز وجود داشت. این گزینه به‌جای افزایش تمام ویژگی‌ها، دو ویژگی انتخابی را هرکدام یک واحد افزایش می‌داد و یک مهارت و یک Feat اضافی در اختیار شخصیت قرار می‌داد.</p>
+<h4>نسخهٔ پنجم، قوانین ۲۰۲۴</h4>
+<p>در نسخهٔ بازبینی‌شدهٔ ۲۰۲۴، نام Race در قوانین ساخت شخصیت با Species جایگزین شده است.</p>
+<p>انسان در این نسخه سه ویژگی اصلی دارد:</p>
+<ul>
+<li>Resourceful</li>
+<li>Skillful</li>
+<li>Versatile</li>
+</ul>
+<p>همچنین اندازهٔ Medium یا Small برای او قابل انتخاب است.</p>
+<h3>جمع‌بندی</h3>
+<p>انسان‌ها شاید مانند الف‌ها عمر طولانی نداشته باشند، مانند دورف‌ها ویژگی‌های بدنی خاصی نداشته باشند و مانند برخی تبارهای جادویی از قدرت‌های فراطبیعی برخوردار نباشند؛ اما چیزی که آن‌ها را در جهان D&D متمایز می‌کند، تنوع، سازگاری و توانایی شکل دادن به سرنوشت خودشان است.</p>
+<p>انسان می‌تواند یک سرباز عادی، یک پادشاه قدرتمند، یک جادوگر برجسته یا یک ماجراجوی ناشناخته باشد.</p>
+<p>در نهایت، انسان‌ها نه به‌خاطر داشتن یک قدرت مشخص، بلکه به‌خاطر گستردگی انتخاب‌ها و مسیرهای متفاوتی که می‌توانند در زندگی طی کنند، جایگاه ویژه‌ای در چندجهانی Dungeons & Dragons دارند.</p>
+</article><article id="tieflingPage" hidden><img loading="lazy" decoding="async" id="tieflingBig" src="asset-0b4ec33c.jpg" alt="چهره یک تفلینگ با شاخ و چشمان درخشان">
+<h2>تفلینگ (Tiefling)</h2>
+<p><strong>تفلینگ‌ها نژادی انسان‌نما با میراثی اهریمنی</strong></p>
+<p>تفلینگ‌ها نژادی انسان‌نما با میراثی اهریمنی هستند که ریشه وجودشان به موجودات قدرتمند قلمروهای جهنمی و دیگر جهان‌های فراطبیعی بازمی‌گردد. این میراث در ظاهر و توانایی‌های آن‌ها نمایان است؛ شاخ‌هایی با شکل‌های متفاوت، دمی بلند، چشمانی غیرعادی و پوستی که می‌تواند رنگ‌هایی مانند قرمز، بنفش، آبی یا خاکستری داشته باشد. با وجود ظاهر متفاوتشان، تفلینگ‌ها از نظر جثه و ساختار بدنی شباهت زیادی به انسان‌ها دارند.</p>
+<p>بسیاری از تفلینگ‌ها میراث خود را از نسل‌های گذشته به ارث برده‌اند؛ میراثی که گاهی نتیجه پیمان‌های باستانی میان اجدادشان و موجودات اهریمنی بوده است. با این حال، داشتن خون اهریمنی به معنای شرور بودن نیست. تفلینگ‌ها درست مانند دیگر نژادها از شخصیت‌ها، باورها و اهداف متفاوتی برخوردارند و انتخاب‌های خودشان هستند که مسیر زندگی آن‌ها را مشخص می‌کند.</p>
+<p>زندگی در جوامع مختلف همیشه برای تفلینگ‌ها آسان نیست. ظاهر غیرمعمول و پیشینه آن‌ها باعث می‌شود برخی افراد با ترس و بدبینی با آن‌ها برخورد کنند. به همین دلیل، بسیاری از تفلینگ‌ها از کودکی با قضاوت و پیش‌داوری دیگران روبه‌رو می‌شوند. برخی در برابر این رفتارها مقاوم و مستقل بار می‌آیند، برخی ترجیح می‌دهند به دیگران اعتماد نکنند و عده‌ای نیز تلاش می‌کنند با رفتار و اعمالشان ثابت کنند که گذشته و تبارشان تعیین‌کننده شخصیت آن‌ها نیست.</p>
+<p>تفلینگ‌ها معمولاً استعداد ذاتی در جادوهای فراطبیعی دارند و بسیاری از آن‌ها در برابر آتش مقاومت قابل‌توجهی نشان می‌دهند. میراث جهنمی‌شان می‌تواند به آن‌ها توانایی‌هایی مانند دیدن در تاریکی و استفاده از جادوهای خاص ببخشد. همین ویژگی‌ها باعث شده است که تفلینگ‌ها در میان جادوگران، جنگجویان و ماجراجویان نژادی شناخته‌شده و محبوب باشند.</p>
+<p>در نهایت، تفلینگ‌ها نژادی هستند که داستانشان بیش از هر چیز درباره هویت، انتخاب و سرنوشت است. بعضی از آن‌ها به دنبال کشف رازهای گذشته خانواده خود هستند، بعضی می‌خواهند از میراث اهریمنی‌شان فاصله بگیرند و برخی نیز با افتخار قدرت و تفاوت خود را می‌پذیرند. برای یک تفلینگ، گذشته ممکن است از پیش نوشته شده باشد، اما آینده چیزی است که خودش انتخاب می‌کند.</p>
+</article>
+<article id="halflingPage" hidden><img loading="lazy" decoding="async" id="halflingBig" src="asset-12acf56c.jpg" alt="هفلینگ زره‌پوش در کنار یک انسان در جنگل">
+<h2>هفلینگ (Halfling)</h2>
+<p><strong>هفلینگ‌ها نژادی کوچک‌اندام، خوش‌قلب و کنجکاو</strong></p>
+<p>هفلینگ‌ها نژادی کوچک‌اندام، خوش‌قلب و کنجکاو هستند که به خاطر چابکی، شجاعت و خوش‌شانسی عجیبشان در دنیای Dungeons &amp; Dragons شناخته می‌شوند. آن‌ها از نظر ظاهری شباهت زیادی به انسان‌ها دارند، اما جثه‌ای کوچک‌تر داشته و معمولاً حدود ۹۰ سانتی‌متر قد دارند. هفلینگ‌ها اغلب پاهایی پرمو، چهره‌هایی دوستانه و ظاهری ساده و صمیمی دارند که آن‌ها را به‌راحتی از دیگر نژادها متمایز می‌کند.</p>
+<p>بیشتر هفلینگ‌ها زندگی آرام و آسوده را دوست دارند. خانواده، دوستان، غذاهای خوشمزه و خانه‌ای گرم و دلپذیر برای آن‌ها ارزش زیادی دارد. بسیاری از آن‌ها در روستاها و اجتماعات کوچک زندگی می‌کنند و به کشاورزی، تجارت و فعالیت‌های روزمره مشغول‌اند. با این حال، آرامش‌طلب بودن به معنای ترسو بودن آن‌ها نیست؛ هفلینگ‌ها در زمان خطر می‌توانند شجاعتی باورنکردنی از خود نشان دهند و برای محافظت از عزیزانشان در برابر دشمنان بسیار قدرتمند بایستند.</p>
+<p>یکی از شناخته‌شده‌ترین ویژگی‌های هفلینگ‌ها خوش‌شانسی طبیعی آن‌هاست. به نظر می‌رسد اتفاقات ناگوار به‌ندرت می‌توانند آن‌ها را از پا درآورند و حتی در بدترین موقعیت‌ها نیز گاهی شانس به کمکشان می‌آید. علاوه بر این، هفلینگ‌ها به دلیل جثه کوچک خود چابکی زیادی دارند و می‌توانند به‌راحتی از میان فضاهای باریک عبور کنند یا از دید موجودات بزرگ‌تر پنهان شوند.</p>
+<p>با وجود علاقه به زندگی آرام، بسیاری از هفلینگ‌ها روحیه‌ای ماجراجو دارند و دوست دارند سرزمین‌های ناشناخته را کشف کنند. برخی برای یافتن ثروت و شهرت خانه خود را ترک می‌کنند، برخی به دنبال تجربه‌های تازه هستند و بعضی دیگر تنها می‌خواهند از دوستان و همراهانشان در سفرهای خطرناک حمایت کنند. هفلینگ‌ها معمولاً با دیگر نژادها رفتار دوستانه‌ای دارند و به‌خاطر خون‌گرمی و خوش‌برخورد بودنشان در بسیاری از جوامع پذیرفته می‌شوند.</p>
+<p>در نهایت، هفلینگ‌ها ثابت می‌کنند که برای داشتن شجاعت، قدرت یا تأثیرگذاری، نیازی به جثه‌ای بزرگ نیست. آن‌ها شاید کوچک‌ترین افراد یک گروه ماجراجو باشند، اما با هوش، چابکی، خوش‌شانسی و اراده خود می‌توانند در سخت‌ترین شرایط نیز نقش مهمی ایفا کنند. برای یک هفلینگ، اندازه بدن هرگز تعیین‌کننده بزرگی شخصیت و قهرمانی او نیست.</p>
+</article>
+<article id="orcPage" hidden>
+<img loading="lazy" decoding="async" id="orcBig" src="asset-9d50a680.jpg" alt="اورک">
+<h2>اورک (Orc)</h2>
+<p><strong>اورک‌ها نژادی قدرتمند، تنومند و جنگجو</strong></p>
+<p>اورک‌ها نژادی قدرتمند، تنومند و جنگجو هستند که به‌خاطر نیروی بدنی فوق‌العاده، استقامت بالا و ظاهر خشنشان در دنیای Dungeons &amp; Dragons شناخته می‌شوند. آن‌ها معمولاً بدنی عضلانی، دندان‌های نیش برجسته، گوش‌هایی نوک‌تیز و پوستی به رنگ سبز، خاکستری یا سبز تیره دارند. جثه بزرگ و چهره خشن آن‌ها باعث می‌شود در نگاه اول موجوداتی ترسناک به نظر برسند، اما شخصیت و رفتارشان می‌تواند از فردی به فرد دیگر تفاوت زیادی داشته باشد.</p>
+<p>اورک‌ها در بسیاری از فرهنگ‌های سنتی خود به قدرت، شجاعت و افتخار اهمیت زیادی می‌دهند. آن‌ها اغلب در قبیله‌ها و گروه‌های جنگجو زندگی می‌کنند و برای مهارت در نبرد و محافظت از اعضای قبیله ارزش زیادی قائل هستند. برخی از جوامع اورکی تحت رهبری جنگجویان قدرتمند اداره می‌شوند و روابط میان اعضای آن‌ها بر پایه وفاداری، احترام و قدرت شکل می‌گیرد. البته همه اورک‌ها چنین شیوه زندگی‌ای ندارند و برخی در شهرها و جوامع دیگر نژادها زندگی می‌کنند.</p>
+<p>در بسیاری از روایت‌های دنیای D&amp;D، اورک‌ها ارتباط مذهبی و تاریخی با گرومش (Gruumsh)، خدای جنگ و قدرت اورک‌ها، دارند. این باورها در شکل‌گیری فرهنگ، سنت‌ها و دیدگاه برخی از قبایل آن‌ها تأثیر زیادی گذاشته است. با این حال، تمام اورک‌ها پیرو گرومش نیستند و هرکدام می‌توانند باورها و اهداف شخصی خود را داشته باشند.</p>
+<p>یکی از ویژگی‌های برجسته اورک‌ها قدرت بدنی و استقامت بالای آن‌هاست. آن‌ها معمولاً می‌توانند مسافت‌های طولانی را طی کنند، در شرایط سخت دوام بیاورند و حتی زمانی که دیگران خسته شده‌اند به حرکت ادامه دهند. همین توانایی‌ها باعث می‌شود اورک‌ها در نقش‌هایی مانند جنگجو، بربر و پالادین انتخاب‌های مناسبی باشند. البته توانایی‌های یک اورک تنها به قدرت بدنی محدود نمی‌شود و برخی از آن‌ها به جادو، دانش یا مهارت‌های دیگری نیز علاقه دارند.</p>
+<p>در نهایت، اورک‌ها نژادی هستند که نباید تنها با ظاهر خشن یا گذشته جنگجویانه‌شان قضاوت شوند. یک اورک می‌تواند جنگجویی بی‌رحم، محافظی وفادار، ماجراجویی کنجکاو یا حتی فردی صلح‌طلب باشد که به دنبال زندگی آرام است. آنچه یک اورک را تعریف می‌کند، نه اندازه بدن و نه نژاد او، بلکه باورها، انتخاب‌ها و مسیری است که برای زندگی خود برمی‌گزیند.</p>
+
+</article>
+<div id="classList" hidden style="max-width:640px;margin:0 auto 16px"><div class="races"><a class="elfCard fighter" href="fighter.html"><strong>فایتر <bdi dir="ltr">(Fighter)</bdi></strong><span>فایترها جنگجویانی ماهر و آموزش‌دیده هستند</span></a><a class="elfCard bard" href="bard.html"><strong>بارد <bdi dir="ltr">(Bard)</bdi></strong><span>باردها هنرمندانی سخنور و جادوگرانی قدرتمند هستند.</span></a><a class="elfCard barbarian" href="barbarian.html"><strong>باربارین <bdi dir="ltr">(Barbarian)</bdi></strong><span>جنگجویانی نیرومند و سرسخت</span></a><a class="elfCard cleric" href="cleric.html"><strong>کلریک <bdi dir="ltr">(Cleric)</bdi></strong><span>دستِ خدایان در جهان فانیان</span></a><a class="elfCard druid" href="druid.html"><strong>دروید <bdi dir="ltr">(Druid)</bdi></strong><span>نگهبانان طبیعت</span></a><a class="elfCard rogue" href="rogue.html"><strong>روگ <bdi dir="ltr">(Rogue)</bdi></strong><span>استادان سایه</span><small>تصویر: <bdi dir="ltr">McGrath</bdi></small></a><a class="elfCard monk" href="monk.html"><strong>مانک <bdi dir="ltr">(Monk)</bdi></strong><span>استادان تن و روان</span></a><a class="elfCard paladin" href="paladin.html"><strong>پالادین <bdi dir="ltr">(Paladin)</bdi></strong><span>شوالیه‌های سوگند</span></a><a class="elfCard ranger" href="ranger.html"><strong>رنجر <bdi dir="ltr">(Ranger)</bdi></strong><span>شکارچیان مرزهای وحش</span></a><a class="elfCard sorcerer" href="sorcerer.html"><strong>سورسرر <bdi dir="ltr">(Sorcerer)</bdi></strong><span>جادو در خون</span></a><a class="elfCard warlock" href="warlock.html"><strong>وارلاک <bdi dir="ltr">(Warlock)</bdi></strong><span>پیمان‌بستگان</span></a><a class="elfCard wizard" href="wizard.html"><strong>ویزارد <bdi dir="ltr">(Wizard)</bdi></strong><span>استادان دانش</span></a></div></div><div id="raceList" hidden style="max-width:640px;margin:0 auto 16px"><div class="races"><a class="elfCard" href="elf.html"><strong>الف‌ها <bdi dir="ltr">(Elf)</bdi></strong><span>یکی از کهن‌ترین نژادهای دانجنز اند دراگونز هستند.</span><small>تصویر: <bdi dir="ltr">mathiaarkoniel.com</bdi></small></a><a class="elfCard dwarf" href="dwarf.html"><strong>دورف <bdi dir="ltr">(Dwarf)</bdi></strong><span>فرزندان کوهستان، استادان آهن و وارثان پادشاهی‌های باستانی</span></a><a class="elfCard dragon" href="dragonborn.html"><strong>درگن‌بورن <bdi dir="ltr">(Dragonborn)</bdi></strong><span>وارثان اژدهایان، حاملان قدرت عناصر و فرزندان غرور باستانی</span></a>
+<a class="elfCard human" href="human.html"><strong>انسان <bdi dir="ltr">(Human)</bdi></strong><span>در دانجنز اند دراگونز</span></a><a class="elfCard tiefling" href="tiefling.html"><strong>تفلینگ <bdi dir="ltr">(Tiefling)</bdi></strong><span>تفلینگ‌ها نژادی انسان‌نما با میراثی اهریمنی</span></a><a class="elfCard halfling" href="halfling.html"><strong>هفلینگ <bdi dir="ltr">(Halfling)</bdi></strong><span>هفلینگ‌ها نژادی کوچک‌اندام، خوش‌قلب و کنجکاو</span></a><a class="elfCard orc" href="orc.html"><strong>اورک <bdi dir="ltr">(Orc)</bdi></strong><span>اورک‌ها نژادی قدرتمند، تنومند</span></a><a class="elfCard aasimar" href="aasimar.html"><strong>آسیمار <bdi dir="ltr">(Aasimar)</bdi></strong><span>حاملان نور آسمانی</span><small>تصویر: <bdi dir="ltr">AA 2021</bdi></small></a><a class="elfCard gnome" href="gnome.html"><strong>گنوم <bdi dir="ltr">(Gnome)</bdi></strong><span>ذهن‌های بزرگ در قامت‌های کوچک</span></a><a class="elfCard goliath" href="goliath.html"><strong>گلایِث <bdi dir="ltr">(Goliath)</bdi></strong><span>فرزندان غول‌ها</span></a><a class="elfCard aarakocra" href="aarakocra.html"><strong>آراکوکرا <bdi dir="ltr">(Aarakocra)</bdi></strong><span>فرزندان باد</span></a><a class="elfCard bugbear" href="bugbear.html"><strong>باگبر <bdi dir="ltr">(Bugbear)</bdi></strong><span>سایه‌های پشمالو</span></a><a class="elfCard centaur" href="centaur.html"><strong>سنتور <bdi dir="ltr">(Centaur)</bdi></strong><span>دوندگان دشت‌ها</span></a><a class="elfCard changeling" href="changeling.html"><strong>چنجلینگ <bdi dir="ltr">(Changeling)</bdi></strong><span>هزار چهره، یک دل</span></a><a class="elfCard duergar" href="duergar.html"><strong>دوئرگار <bdi dir="ltr">(Duergar)</bdi></strong><span>دورف‌های خاکستری</span></a><a class="elfCard eladrin" href="eladrin.html"><strong>الادرین <bdi dir="ltr">(Eladrin)</bdi></strong><span>الف‌های چهارفصل</span><small>تصویر: <bdi dir="ltr">iRomonik</bdi></small></a><a class="elfCard fairy" href="fairy.html"><strong>فِیری <bdi dir="ltr">(Fairy)</bdi></strong><span>زادگان سرزمین پریان</span></a><a class="elfCard firbolg" href="firbolg.html"><strong>فِربولگ <bdi dir="ltr">(Firbolg)</bdi></strong><span>نگهبانان جنگل</span></a><a class="elfCard genasi" href="genasi.html"><strong>گنسی <bdi dir="ltr">(Genasi)</bdi></strong><span>فرزندان عناصر</span><small>تصویر: <bdi dir="ltr">Stribog Games</bdi></small></a><a class="elfCard githyanki" href="githyanki.html"><strong>گیت‌یانکی <bdi dir="ltr">(Githyanki)</bdi></strong><span>یورشگران ستاره‌ای</span><small>تصویر: <bdi dir="ltr">© Wizards of the Coast / Larian</bdi></small></a><a class="elfCard githzerai" href="githzerai.html"><strong>گیت‌زرای <bdi dir="ltr">(Githzerai)</bdi></strong><span>راهبان آشوب</span></a><a class="elfCard goblin" href="goblin.html"><strong>گوبلین <bdi dir="ltr">(Goblin)</bdi></strong><span>استادان زنده ماندن</span></a><a class="elfCard harengon" href="harengon.html"><strong>هارنگون <bdi dir="ltr">(Harengon)</bdi></strong><span>خرگوش‌مردمان چابک</span></a><a class="elfCard hobgoblin" href="hobgoblin.html"><strong>هابگوبلین <bdi dir="ltr">(Hobgoblin)</bdi></strong><span>منضبط و وفادار</span></a><a class="elfCard kenku" href="kenku.html"><strong>کنکو <bdi dir="ltr">(Kenku)</bdi></strong><span>کلاغ‌مردمان بی‌بال</span></a><a class="elfCard kobold" href="kobold.html"><strong>کوبولد <bdi dir="ltr">(Kobold)</bdi></strong><span>خویشاوندان اژدها</span></a><a class="elfCard lizardfolk" href="lizardfolk.html"><strong>لیزاردفوک <bdi dir="ltr">(Lizardfolk)</bdi></strong><span>خزنده‌مردمان مرداب</span></a><a class="elfCard minotaur" href="minotaur.html"><strong>مینوتور <bdi dir="ltr">(Minotaur)</bdi></strong><span>شاخ‌داران هزارتو</span></a><a class="elfCard satyr" href="satyr.html"><strong>ساتیر <bdi dir="ltr">(Satyr)</bdi></strong><span>عاشقان جشن و آواز</span></a><a class="elfCard seaelf" href="seaelf.html"><strong>سی اِلف <bdi dir="ltr">(Sea Elf)</bdi></strong><span>نگهبانان اعماق</span><small>تصویر: <bdi dir="ltr">Catilus</bdi></small></a><a class="elfCard shadarkai" href="shadarkai.html"><strong>شادار-کای <bdi dir="ltr">(Shadar-Kai)</bdi></strong><span>الف‌های سایه</span></a><a class="elfCard shifter" href="shifter.html"><strong>شیفتر <bdi dir="ltr">(Shifter)</bdi></strong><span>مردمانی با جان وحشی</span></a><a class="elfCard tabaxi" href="tabaxi.html"><strong>تَبَکسی <bdi dir="ltr">(Tabaxi)</bdi></strong><span>گربه‌سانان کنجکاو</span></a><a class="elfCard tortle" href="tortle.html"><strong>تورتِل <bdi dir="ltr">(Tortle)</bdi></strong><span>لاک‌پشت‌مردمان صبور</span></a><a class="elfCard triton" href="triton.html"><strong>تریتون <bdi dir="ltr">(Triton)</bdi></strong><span>پاسداران ژرفا</span></a><a class="elfCard yuanti" href="yuanti.html"><strong>یوان‌تی <bdi dir="ltr">(Yuan-ti)</bdi></strong><span>وارثان مار</span></a></div></div><article id="elfPage" hidden><img loading="lazy" decoding="async" id="elfBig" src="asset-41750949.jpg" alt="یک الف کمان‌دار">
+<h2>الف (Elf)</h2>
+<p><strong>فرزندان جادو، وارثان جاودانگی و نگهبانان اسرار جهان</strong></p>
+<p>الف‌ها یکی از کهن‌ترین نژادهای جهان دانجنز اند دراگونز هستند؛ موجوداتی با ظاهری ظریف، گوش‌های نوک‌تیز، عمر بسیار طولانی و پیوندی عمیق با جادو و طبیعت. آن‌ها در مقایسه با انسان‌ها با سرعت کمتری زندگی می‌کنند و قرن‌ها فرصت دارند تا هنر، دانش و مهارت‌های خود را پرورش دهند.</p>
+<p>الف‌ها معمولاً در جنگل‌های باستانی، شهرهای باشکوه و سرزمین‌هایی زندگی می‌کنند که جادو در تار و پود آن‌ها جریان دارد. بسیاری از آن‌ها به موسیقی، شعر، هنر، فلسفه و مطالعه علاقه‌مندند؛ هرچند فرهنگ و شیوه زندگی آن‌ها بسته به سرزمین و تبارشان تفاوت زیادی دارد.</p>
+<p>در نگاه الف‌ها، زندگی تنها مجموعه‌ای از روزها نیست؛ بلکه سفری طولانی برای شناخت جهان، تجربه کردن و حفظ خاطرات است.</p>
+<h3>ویژگی‌های ظاهری و زیستی</h3>
+<ul>
+<li><bdi>طول عمر: الف‌ها می‌توانند تا حدود ۷۵۰ سال زندگی کنند.</bdi></li>
+<li><bdi>بلوغ: از نظر جسمی تقریباً در سن انسان‌ها بالغ می‌شوند، اما معمولاً حدود ۱۰۰ سالگی خود را بزرگسال می‌دانند.</bdi></li>
+<li><bdi>اندازه: جثه متوسط و اندامی معمولاً ظریف دارند.</bdi></li>
+<li><bdi>سرعت حرکت: سرعت پایه حرکت آن‌ها ۳۰ فوت در هر نوبت حرکت است.</bdi></li>
+<li><bdi>ظاهر: گوش‌های نوک‌تیز و چهره‌ای متمایز دارند و معمولاً فاقد موهای صورت و بدن هستند.</bdi></li>
+</ul>
+<h3>قابلیت‌های نژادی (Elf Traits)</h3>
+<p>الف‌ها به دلیل میراث جادویی و سازگاری ویژه با محیط اطرافشان، از قابلیت‌های منحصربه‌فردی برخوردارند.</p>
+<h4>۱. دید در تاریکی (Darkvision)</h4>
+<p>الف‌ها به تاریکی و محیط‌های کم‌نور عادت دارند. آن‌ها می‌توانند در محدوده ۶۰ فوت، محیط‌های کم‌نور را مانند نور عادی و تاریکی را مانند نور کم‌نور مشاهده کنند. البته در تاریکی مطلق تنها سایه‌های خاکستری را تشخیص می‌دهند.</p>
+<h4>۲. میراث پریان (Fey Ancestry)</h4>
+<p>ریشه‌های جادویی الف‌ها به جهان پریان (Feywild) پیوند خورده است. به همین دلیل، آن‌ها در برابر جادویی که تلاش می‌کند ذهنشان را مسحور کند مقاومت بیشتری دارند.</p>
+<p>الف‌ها در پرتاب‌های نجات (Saving Throws) برای جلوگیری از وضعیت Charmed یا پایان دادن به آن، برتری (Advantage) دارند.</p>
+<h4>۳. حواس تیز (Keen Senses)</h4>
+<p>الف‌ها به دلیل دقت حسی و تجربه طولانی خود، در درک محیط اطراف توانایی قابل‌توجهی دارند. شخصیت الف می‌تواند در یکی از مهارت‌های زیر تخصص (Proficiency) کسب کند:</p>
+<ul>
+<li>Insight</li>
+<li>Perception</li>
+<li>Survival</li>
+</ul>
+<h4>۴. خلسه (Trance)</h4>
+<p>الف‌ها برخلاف بسیاری از نژادها به خواب معمولی نیاز ندارند. آن‌ها می‌توانند با ورود به حالتی از مراقبه و خلسه، استراحت طولانی خود را در مدت تنها ۴ ساعت تکمیل کنند.</p>
+<p>در طول این حالت، آن‌ها همچنان نسبت به محیط اطراف خود هوشیاری دارند و جادو نیز نمی‌تواند آن‌ها را به خواب فرو ببرد.</p>
+<h3>تبارهای الف‌ها (Elven Lineages)</h3>
+<p>الف‌ها دارای تبارهای گوناگونی هستند که هرکدام میراث جادویی و ویژگی‌های متفاوتی دارند. سه تبار اصلی آن‌ها عبارت‌اند از:</p>
+<h4>۱. الف بلندمرتبه (High Elf)</h4>
+<p>الف‌های بلندمرتبه معمولاً به دانش، جادو و هنرهای پیشرفته علاقه‌مندند. آن‌ها در بسیاری از تمدن‌های الفی جایگاه مهمی دارند و به دلیل استعداد جادویی خود شناخته می‌شوند.</p>
+<p>قابلیت‌ها:</p>
+<ul>
+<li><bdi>یادگیری ورد جادویی Prestidigitation در سطح اول.</bdi></li>
+<li><bdi>امکان جایگزین کردن این ورد با ورد دیگری از فهرست جادوهای Wizard پس از هر استراحت طولانی.</bdi></li>
+<li><bdi>یادگیری Detect Magic در سطح سوم.</bdi></li>
+<li><bdi>یادگیری Misty Step در سطح پنجم.</bdi></li>
+</ul>
+<h4>۲. الف جنگلی (Wood Elf)</h4>
+<p>الف‌های جنگلی پیوند عمیقی با طبیعت، جنگل‌ها و حیات وحش دارند. آن‌ها سریع، چابک و سازگار با محیط‌های طبیعی هستند و معمولاً زندگی خود را دور از تمدن‌های بزرگ سپری می‌کنند.</p>
+<p>قابلیت‌ها:</p>
+<ul>
+<li><bdi>افزایش سرعت حرکت به ۳۵ فوت.</bdi></li>
+<li><bdi>یادگیری ورد جادویی Druidcraft در سطح اول.</bdi></li>
+<li><bdi>یادگیری Longstrider در سطح سوم.</bdi></li>
+<li><bdi>یادگیری Pass Without Trace در سطح پنجم.</bdi></li>
+</ul>
+<h4>۳. الف تاریک (Drow)</h4>
+<p>دراوها یا الف‌های تاریک، تباری از الف‌ها هستند که بیشتر با سرزمین‌های زیرزمینی و تاریک شناخته می‌شوند. تاریخ آن‌ها با خدایان، جنگ‌های باستانی و درگیری‌های داخلی گره خورده است.</p>
+<p>دراوها به دلیل سازگاری با تاریکی، توانایی دید بهتری در محیط‌های بدون نور دارند و از جادوی ویژه‌ای برخوردارند.</p>
+<p>قابلیت‌ها:</p>
+<ul>
+<li><bdi>افزایش محدوده Darkvision به ۱۲۰ فوت.</bdi></li>
+<li><bdi>یادگیری ورد جادویی Dancing Lights در سطح اول.</bdi></li>
+<li><bdi>یادگیری Faerie Fire در سطح سوم.</bdi></li>
+<li><bdi>یادگیری Darkness در سطح پنجم.</bdi></li>
+</ul>
+<h3>نقاط قوت الف‌ها</h3>
+<ul>
+<li><bdi>عمر بسیار طولانی و فرصت فراوان برای کسب تجربه.</bdi></li>
+<li><bdi>توانایی دید در تاریکی.</bdi></li>
+<li><bdi>مقاومت در برابر جادوی افسون و مسحورکننده.</bdi></li>
+<li><bdi>حواس دقیق و قابلیت‌های اکتشافی مناسب.</bdi></li>
+<li><bdi>قابلیت‌های جادویی متنوع با توجه به تبار.</bdi></li>
+</ul>
+<h3>نقش الف‌ها در ماجراجویی</h3>
+<p>الف‌ها انتخاب مناسبی برای شخصیت‌هایی هستند که به چابکی، جادو، اکتشاف و مهارت‌های حسی اهمیت می‌دهند. بسته به تبار انتخابی، یک الف می‌تواند جادوگری ماهر، دیده‌بانی هوشیار، ماجراجویی سریع یا شخصیتی با توانایی‌های جادویی ویژه باشد.</p>
+<p>بااین‌حال، هیچ‌کدام از این ویژگی‌ها شخصیت یک الف را از پیش تعیین نمی‌کنند. یک الف می‌تواند جنگجویی خشن، جادوگری منزوی، دزدی زیرک یا حتی فردی کاملاً متفاوت از انتظارات جامعه خود باشد.</p>
+<p>الف‌ها تنها به دلیل عمر طولانی‌شان متفاوت نیستند؛ آن‌ها جهان را با دیدگاهی شکل‌گرفته از قرن‌ها تجربه مشاهده می‌کنند.</p>
+</article><button id="pback">برگشت به سایت</button></div>
+<div id="login" hidden><section class="auth-box" aria-labelledby="authTitle">
+<div class="auth-sheet-handle" aria-hidden="true"><span></span></div>
+<h2 id="authTitle">ورود به INQUISITORS</h2><p class="vpnNote">برای ورود، عکس پروفایل و جستجوی بازیکن، فیلترشکن رو روشن کن.</p>
+<p id="authIntro">برای ساخت حساب یا ورود، از حساب گوگل خود استفاده کن.</p>
+<button type="button" id="googleSignIn">
+<svg aria-hidden="true" viewBox="0 0 48 48" style="width:22px;height:22px;max-width:none;margin:0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.95 46.98 31.9 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 43.62 14.62 48 24 48z"/></svg>
+ادامه با گوگل</button>
+<p id="authMsg" aria-live="polite" role="status"></p>
+<button type="button" id="backSignedOut" class="back-button">برگشت به سایت</button>
+<div id="accountPanel" hidden>
+  <div class="account-scroll" role="region" aria-label="پروفایل و فضای شخصی">
+    <section class="profile-identity" aria-label="اطلاعات حساب">
+      <div class="profile-avatar-wrap"><img id="userPhoto" alt="تصویر پروفایل" hidden></div>
+      <div class="profile-identity-copy">
+        <span class="profile-eyebrow">حساب کاربری</span>
+        <strong id="userName"></strong>
+        <span id="userEmail"></span>
+      </div>
+    </section>
+    <label class="photoBtn">عکس پروفایل بذار<input id="photoInput" type="file" accept="image/*" hidden></label>
+    <p id="photoMsg" role="status"></p>
+    <section class="meBox">
+      <label>نام و نام خانوادگی<input id="nick" type="text" maxlength="60" autocomplete="name"></label>
+      <label>نقش من توی بازی<select id="playRole"><option value="">انتخاب کن</option><option>بازیکن</option><option>استاد بازی (DM)</option><option>هر دو</option></select></label>
+      <label>کلاس محبوبم<input id="favClass" type="text" maxlength="40" placeholder="مثلاً بارد"></label>
+      <label>درباره‌ی من<textarea id="about" rows="3" maxlength="300" placeholder="سبک بازی و علاقه‌هات…"></textarea></label>
+    </section>
+    <h3 class="charTitle">شخصیت من</h3>
+    <div class="char-row">
+      <label>نام شخصیت<input id="charName" type="text" maxlength="60" placeholder="اسمش چیه؟"></label>
+      <label>مولتی‌ورس<input id="charVerse" type="text" maxlength="80" placeholder="از کجا اومده؟"></label>
+    </div>
+    <label class="share"><input id="share" type="checkbox"> پروفایلم در جستجو دیده بشه</label>
+    <p id="shareMsg" role="status"></p>
+    
+    <section class="profile-workspace" aria-labelledby="storyTitle">
+      <div class="workspace-heading">
+        <h3 id="storyTitle">پیشینه</h3>
+        <p>داستان و گذشته‌ی خودت (یا شخصیتت) رو اینجا بنویس.</p>
+      </div>
+      <textarea id="story" rows="8" maxlength="5000" aria-labelledby="storyTitle" placeholder="اینجا بنویس…"></textarea>
+      <p id="storyMsg" role="status"></p>
+      
+    </section>
+    <section class="friendsBox"><h3>💖 دوستان من</h3><div id="myFriends"></div>
+      <details><summary>مسدودشده‌ها</summary><div id="myBlocked"></div></details></section>
+  </div>
+  <div class="account-footer">
+    <button type="button" id="back" class="back-button">برگشت به سایت</button>
+    <button type="button" id="logout">خروج از حساب</button>
+  </div>
+</div>
+</section></div>
+<script>(()=>{const g=i=>document.getElementById(i),menu=g('menu'),burger=g('burger');
+const toggle=o=>{menu.hidden=!o;burger.setAttribute('aria-expanded',o)};
+burger.onclick=()=>toggle(menu.hidden);
+const route=()=>{const h=location.hash;g('login').hidden=h!=='#login';const t={'#race':'نژاد','#class':'کلاس','#elf':'نژاد','#dwarf':'نژاد','#dragonborn':'نژاد','#human':'نژاد','#tiefling':'نژاد','#halfling':'نژاد','#orc':'نژاد'}[h];g('page').hidden=!t;g('page').dataset.h=h;g('ptitle').textContent=t||'';const elf=h==='#elf',dw=h==='#dwarf';g('elfPage').hidden=!elf;g('dwarfPage').hidden=!dw;const dr=h==='#dragonborn';g('dragonPage').hidden=!dr;const hu=h==='#human';g('humanPage').hidden=!hu;const tf=h==='#tiefling';g('tieflingPage').hidden=!tf;const hl=h==='#halfling';g('halflingPage').hidden=!hl;const oc=h==='#orc';g('orcPage').hidden=!oc;g('raceList').hidden=h!=='#race';g('classList').hidden=h!=='#class';g('pempty').hidden=elf||dw||dr||hu||tf||hl||oc||h==='#race'||h==='#class';if(elf||dw||dr||hu||tf||hl||oc){g('page').scrollTop=0}};
+const dnd=g('dnd'),sub=g('dndSub');
+dnd.onclick=()=>{sub.hidden=!sub.hidden;dnd.setAttribute('aria-expanded',!sub.hidden)};
+menu.querySelectorAll('button[data-h]').forEach(b=>b.onclick=()=>{toggle(false);location.hash=b.dataset.h;route()});
+g('pback').onclick=()=>{location.hash='home';route()};
+g('back').onclick=()=>{location.hash='home';route()};g('backSignedOut').onclick=()=>{location.hash='home';route()};
+window.addEventListener('hashchange',route);document.addEventListener('DOMContentLoaded',route);if(!['#elf','#dwarf','#dragonborn','#human','#tiefling','#halfling','#orc'].includes(location.hash))route()})()</script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, writeBatch, onSnapshot, collection, query, orderBy, startAt, endAt, limit, getDocs } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: 'AIzaSyD9P8wTN9bv6fEG0ob2mgvuNF_FvJ-x3BI',
+  authDomain: 'inquisitors.firebaseapp.com',
+  projectId: 'inquisitors',
+  storageBucket: 'inquisitors.firebasestorage.app',
+  messagingSenderId: '538967926219',
+  appId: '1:538967926219:web:020ab9808936f92ec6024e',
+  measurementId: 'G-Q291Q997JB'
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: 'select_account' });
+
+const el = (id) => document.getElementById(id);
+const googleButton = el('googleSignIn');
+const authMsg = el('authMsg');
+const accountPanel = el('accountPanel');
+const backSignedOut = el('backSignedOut');
+const showError = (error) => {
+  const messages = {
+    'auth/unauthorized-domain': 'دامنه سایت هنوز در Firebase مجاز نشده است. آن را در Authentication → Settings → Authorized domains اضافه کن.',
+    'auth/operation-not-allowed': 'ورود با Google هنوز در Firebase فعال نشده است. از بخش Authentication → Sign-in method آن را فعال کن.',
+    'auth/popup-closed-by-user': 'پنجره ورود گوگل بسته شد و ورود کامل نشد.',
+    'auth/popup-blocked': 'مرورگر پنجره ورود را مسدود کرد. اجازه بازشدن پنجره‌ها را بده و دوباره امتحان کن.',
+    'auth/network-request-failed': 'اتصال شبکه برقرار نشد. اینترنت یا VPN را بررسی کن و دوباره تلاش کن.',
+    'auth/invalid-api-key': 'کلید اتصال Firebase معتبر نیست. تنظیمات پروژه باید بررسی شود.',
+    'auth/app-not-authorized': 'این دامنه یا برنامه برای استفاده از Firebase مجاز نیست.',
+    'auth/web-storage-unsupported': 'مرورگر ذخیره‌سازی لازم برای ورود را پشتیبانی نمی‌کند.'
+  };
+  authMsg.textContent = messages[error?.code] || 'ورود انجام نشد. اتصال اینترنت و تنظیمات Firebase را بررسی کن.';
+};
+
+const fields = ['charName', 'charVerse', 'story', 'about', 'nick', 'playRole', 'favClass'];
+let userKey = null;
+fields.forEach((id) => el(id).addEventListener('input', () => {
+  if (!userKey) return;
+  try {
+    localStorage.setItem(userKey + id, el(id).value);
+    el('storyMsg').textContent = 'روی همین دستگاه ذخیره شد ✓';
+  } catch {
+    el('storyMsg').textContent = 'ذخیره نشد؛ از متنت یه کپی نگه دار.';
+  }
+}));
+
+const db = getFirestore(app);
+let timer = null;
+const say = (id, text) => { el(id).textContent = text; };
+const mineText = (d) => [['نقش', d.playRole], ['کلاس محبوب', d.favClass]].filter((x) => x[1]).map((x) => x[0] + ': ' + x[1]).join('\n') || '—';
+const publish = async () => {
+  const user = auth.currentUser;
+  if (!user) return;
+  const data = { name: el('charName').value.trim(), verse: el('charVerse').value.trim(), story: el('story').value, about: el('about').value, playRole: el('playRole').value, favClass: el('favClass').value.trim() };
+  try {
+    if (!el('share').checked) {
+      await deleteDoc(doc(db, 'players', user.uid));
+      say('shareMsg', 'پروفایلت مخفیه.');
+    } else if (!data.name) {
+      say('shareMsg', 'برای دیده‌شدن، اول نام شخصیت رو بنویس.');
+    } else {
+      await setDoc(doc(db, 'players', user.uid), data);
+      say('shareMsg', 'پروفایلت قابل جستجوئه ✓');
+    }
+  } catch (error) {
+    console.error(error);
+    say('shareMsg', 'ارتباط با دیتابیس برقرار نشد. دوباره تیک رو بزن.');
+  }
+};
+el('share').addEventListener('change', publish);
+el('photoInput').addEventListener('change', async () => {
+  const user = auth.currentUser;
+  const file = el('photoInput').files[0];
+  el('photoInput').value = '';
+  if (!user || !file) return;
+  say('photoMsg', 'دارم عکس رو آماده می‌کنم…');
+  try {
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 256;
+    const side = Math.min(image.naturalWidth, image.naturalHeight);
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, 256, 256);
+    context.drawImage(image, (image.naturalWidth - side) / 2, (image.naturalHeight - side) / 2, side, side, 0, 0, 256, 256);
+    URL.revokeObjectURL(url);
+    const photo = canvas.toDataURL('image/jpeg', 0.8);
+    await setDoc(doc(db, 'avatars', user.uid), { photo });
+    el('userPhoto').src = photo;
+    el('userPhoto').hidden = false;
+    say('photoMsg', 'عکس ذخیره شد ✓');
+  } catch (error) {
+    console.error(error);
+    say('photoMsg', 'عکس ذخیره نشد. یه عکس دیگه یا VPN رو امتحان کن.');
+  }
+});
+const loadPhoto = async (uid, img) => {
+  try {
+    const snap = await getDoc(doc(db, 'avatars', uid));
+    if (snap.exists()) { img.src = snap.data().photo; img.hidden = false; }
+  } catch (error) {
+    console.error(error);
+  }
+};
+fields.forEach((id) => el(id).addEventListener('input', () => {
+  if (!el('share').checked) return;
+  clearTimeout(timer);
+  timer = setTimeout(publish, 1500);
+}));
+const loadShared = async (user) => {
+  clearTimeout(timer);
+  el('share').checked = false;
+  el('share').disabled = !!user;
+  say('shareMsg', '');
+  el('findList').replaceChildren();
+  say('findMsg', '');
+  if (!user) return;
+  try {
+    const snap = await getDoc(doc(db, 'players', user.uid));
+    if (snap.exists()) {
+      el('share').checked = true;
+      const d = snap.data();
+      [['charName', d.name], ['charVerse', d.verse], ['story', d.story], ['about', d.about], ['playRole', d.playRole], ['favClass', d.favClass]].forEach(([id, v]) => { if (!el(id).value) el(id).value = v || ''; });
+    }
+    el('share').disabled = false;
+  } catch (error) {
+    console.error(error);
+    say('shareMsg', 'وضعیت جستجو خونده نشد. صفحه رو تازه کن.');
+  }
+};
+el('findForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const q = el('findName').value.trim();
+  el('findList').replaceChildren();
+  if (!auth.currentUser) return say('findMsg', 'برای جستجو اول از منوی ☰ وارد شو.');
+  if (!q) return say('findMsg', 'یه اسم بنویس.');
+  say('findMsg', 'دارم می‌گردم…');
+  try {
+    const result = await getDocs(query(collection(db, 'players'), orderBy('name'), startAt(q), endAt(q + '\uf8ff'), limit(10)));
+    say('findMsg', result.empty ? 'کسی با این اسم پیدا نشد.' : '');
+    result.forEach((item) => {
+      if (blocked.has(item.id)) return;
+      const d = item.data();
+      const card = document.createElement('details');
+      card.dataset.uid = item.id;
+      const title = document.createElement('summary');
+      title.textContent = d.name;
+      const verse = document.createElement('p');
+      verse.textContent = 'مولتی‌ورس: ' + (d.verse || '—');
+      const story = document.createElement('p');
+      story.textContent = d.story || 'هنوز پیشینه‌ای ننوشته.';
+      const avatar = document.createElement('img');
+      avatar.alt = '';
+      avatar.hidden = true;
+      avatar.className = 'findAvatar';
+      loadPhoto(item.id, avatar);
+      title.prepend(avatar);
+      const about = document.createElement('p');
+      about.textContent = d.about || 'هنوز چیزی ننوشته.';
+      const mine = document.createElement('p');
+      mine.textContent = mineText(d);
+      card.append(title, verse, story, about, mine);
+      el('findList').append(card);
+    });
+  } catch (error) {
+    console.error(error);
+    say('findMsg', 'جستجو انجام نشد. اینترنت یا VPN رو چک کن.');
+  }
+});
+
+let blocked = new Set();
+let stops = [];
+const myName = async () => (await getDoc(doc(db, 'players', auth.currentUser.uid))).data()?.name || 'بازیکن';
+const friend = (a, b) => doc(db, 'players', a, 'friends', b);
+const accept = async (other, otherName) => {
+  const me = auth.currentUser.uid;
+  const name = await myName();
+  const batch = writeBatch(db);
+  batch.update(req(me, other), { status: 'accepted' });
+  batch.set(friend(me, other), { name: otherName });
+  batch.set(friend(other, me), { name });
+  await batch.commit();
+};
+const unfriend = async (other) => {
+  const me = auth.currentUser.uid;
+  const batch = writeBatch(db);
+  [friend(me, other), friend(other, me), req(me, other), req(other, me)].forEach((ref) => batch.delete(ref));
+  await batch.commit();
+};
+const button = (text, action, cls) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = text;
+  if (cls) b.className = cls;
+  b.onclick = async () => {
+    b.disabled = true;
+    try { await action(b); } catch (error) { console.error(error); b.textContent = 'انجام نشد'; }
+    b.disabled = false;
+  };
+  return b;
+};
+const row = (name, ...buttons) => {
+  const div = document.createElement('div');
+  div.className = 'invite';
+  const label = document.createElement('b');
+  label.textContent = name;
+  div.append(label, ...buttons);
+  return div;
+};
+const openPlayer = async (uid) => {
+  const d = (await getDoc(doc(db, 'players', uid))).data();
+  if (!d) throw new Error('hidden profile');
+  const card = document.createElement('details');
+  card.dataset.uid = uid;
+  const title = document.createElement('summary');
+  title.textContent = d.name;
+  const photo = document.createElement('img');
+  photo.hidden = true;
+  await loadPhoto(uid, photo);
+  title.prepend(photo);
+  card.append(title);
+  ['مولتی‌ورس: ' + (d.verse || '—'), d.story || 'هنوز پیشینه‌ای ننوشته.', d.about || 'هنوز چیزی ننوشته.', mineText(d)].forEach((text) => {
+    const p = document.createElement('p');
+    p.textContent = text;
+    card.append(p);
+  });
+  window.showPlayer(card);
+};
+const loadInbox = () => {};
+const dot = (on) => [el('burger'), document.querySelector('nav [data-t=lobby]')].forEach((n) => n?.classList.toggle('hasNew', on));
+const watch = (user) => {
+  stops.forEach((stop) => stop());
+  stops = [];
+  blocked = new Set();
+  dot(false);
+  const inbox = el('inbox');
+  const friends = el('myFriends');
+  const blockList = el('myBlocked');
+  inbox.replaceChildren(user ? '' : 'بعد از ورود، دعوت‌ها اینجا میان.');
+  friends.replaceChildren();
+  blockList.replaceChildren();
+  if (!user) return;
+  const me = user.uid;
+  const listen = (name, box, draw) => stops.push(onSnapshot(collection(db, 'players', me, name), draw,
+    (error) => { console.error(error); box.replaceChildren('خونده نشد. اینترنت یا VPN رو چک کن.'); }));
+  listen('requests', inbox, (result) => {
+    const pending = result.docs.filter((item) => item.data().status === 'pending' && !blocked.has(item.id));
+    dot(pending.length > 0);
+    inbox.replaceChildren(pending.length ? '' : 'دعوت تازه‌ای نداری.');
+    pending.forEach((item) => inbox.append(row(item.data().name,
+      button('دیدن', () => openPlayer(item.id)),
+      button('قبول 💖', () => accept(item.id, item.data().name)),
+      button('رد', () => deleteDoc(req(me, item.id))))));
+  });
+  listen('friends', friends, (result) => {
+    friends.replaceChildren(result.empty ? 'هنوز دوستی اضافه نکردی.' : '');
+    result.forEach((item) => friends.append(row(item.data().name,
+      button('پروفایل', () => openPlayer(item.id)),
+      button('دعوت به Party', () => { location.href = 'party.html#invite=' + item.id; }),
+      button('حذف', (b) => (b.dataset.sure ? unfriend(item.id) : (b.dataset.sure = 1, b.textContent = 'مطمئنی؟'))))));
+  });
+  listen('invites', el('partyInvites'), (result) => {
+    el('partyInvites').replaceChildren(...result.docs.map((item) => row(item.data().name + ' — دعوت از ' + item.data().from,
+      button('دیدن', () => { location.href = 'party.html'; }))));
+  });
+  listen('blocked', blockList, (result) => {
+    blocked = new Set(result.docs.map((item) => item.id));
+    blockList.replaceChildren(result.empty ? 'کسی مسدود نیست.' : '');
+    result.forEach((item) => blockList.append(row(item.data().name,
+      button('رفع مسدودی', () => deleteDoc(doc(db, 'players', me, 'blocked', item.id))))));
+  });
+};
+const safety = (uid, box) => {
+  const me = auth.currentUser?.uid;
+  if (!me || me === uid) return;
+  const name = box.querySelector('h2').textContent;
+  const wrap = document.createElement('div');
+  wrap.className = 'safety';
+  const form = document.createElement('div');
+  form.hidden = true;
+  const why = document.createElement('textarea');
+  why.maxLength = 300;
+  why.rows = 3;
+  why.placeholder = 'چی شده؟';
+  form.append(why, button('ارسال گزارش', async (b) => {
+    if (!why.value.trim()) return why.focus();
+    await setDoc(doc(db, 'reports', me + '_' + uid), { from: me, about: uid, name, reason: why.value.trim() });
+    b.textContent = 'گزارش رسید ✓';
+  }));
+  wrap.append(
+    button('🚫 مسدود کردن', async (b) => {
+      if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'مطمئنی؟ دوباره بزن'; return; }
+      await setDoc(doc(db, 'players', me, 'blocked', uid), { name });
+      await unfriend(uid);
+      blocked.add(uid);
+      document.querySelector('#findList details[data-uid="' + CSS.escape(uid) + '"]')?.remove();
+      box.close();
+    }),
+    button('⚠️ گزارش', () => { form.hidden = !form.hidden; }),
+    form);
+  box.append(wrap);
+};
+const req = (to, from) => doc(db, 'players', to, 'requests', from);
+const seal = (text, action) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'seal';
+  const icon = document.createElement('span');
+  icon.innerHTML = '<img alt="" src="data:image/webp;base64,UklGRmoHAABXRUJQVlA4IF4HAACQMACdASqQAJAAPjEWiEMiISEWWwWMIAMEsYQ4AMJHu97O+/6n8Q9GGjHkl03fEZ3AHnM+kL0AP8V/gOsz9AD9K/TY9k/+9/8r0nD/rZH35swk7sHxhJ+YUR57/3uTr6/+KaUTpaueqwKiE9yoCqE/pGuj9pjQf+qX+9Rtp7oPa5yAX64x5ZRJYlst5wxhTCfmBtZqSM0+X8FxLPg4qp+9mV81Zwa80+jKzIBpHgO+jBxRan89qL4FjxROMmNUB622d8oN0UU0EJl1gSUnOG0Eqa7EdkbefzxV19kaQIDbuDA81qdWXdhIIfzK2L4nRcrEz0vsQKuUW5B12AXX7Fn4I7JcgpjgoBTPCkrcBtnctWMd8GNvx7/MYoJOtNr+dLqH+25WCbkOFBtdovZtnsspZSNifnTwd2WyYYJnnOlV+pM1LduYN9U34ojk0R33FFWWzBTDN0cOED7CnJPYMB9oJC6v1TrkzcKQ9keGpWPPwJ5YTaRujF14NqUR1eUC+H1ZF/EWEglWHUm/L6+AAP7kIDgXfEkfpYxFKDK9CQBgZQ1ELw6Gx81GFOaHwUIcg6HEeOxdrSm+SqhOd074cQG9X02Kq644OIzgB3f2SXCBrHTR+Yl95XDpBp7FFiKsjDL9JHcAXXruvyMBnn9FtuPXX2sjs2oHGfe3Vu39912ec52LJjcVqgaH4uNIxqedKtusc67FydP2ZWn+G6DL1N4GeUFNhyA/cUFINF/LUrNqhPzGjKYUUUEiWrYPY2PfIsYg8mXh+gZwBROuAyAB9FWYZQvB5eIA6wIMvn1td7ka7saiHCoNWEJw3uliIYOZzoPOFaTIn5SzS7AmZjoQfJh+zb/Y+umInXv3+YpZrlCwU4ApBUQLGV/2u5di6mMaM0+jIkQZD/qVu+3pXvtVRL95UfgsOl4q+kqr4GfFMh5J1/Dis8sCEq8+DhdyrENAcJWh3rldVwaI9fpaIohwvJXztsBNvHzIogvMcIDDUpsEKsP9pPojGzOPpb+E41dY8GgKE68A9wBPW94amQYv8NWg07i0OC/InpPFb893u/DWBhNjwBZ0mzWIqezs6or3rG5G6MnWRszna+z8vo+pf1q0Kdzi5gqqKjJI1VaODMfnZGzhBPPzkOymm3rdJIc0kpgP84UclyK22MAd64bZStdVf5c3ySgrUuZWwDQNbJa7bLNV76Qcn+EReEB47Z2P7umCeTuLXHZ7YwyrxdAMpb/3pGHn/oM8VakUf4YLAyTOrDJaHJPxQPiumBoz+uu3aJRRF732jUDLOw7KgDb3KoQmm0XxSIo0bymm72DYbysBrxNCqA0Xy0YZhuXHITEC5+QAAzXAeNOH88658QFjdheKcxkyI94jfx14kEWEXQVdZSC703My0Cn3QUm5PGWm0GEuAmXTwyOaVwSIDFMSzlOfpP6j/LZ7X9BwY/vNV5nPcmFX9n5DS3bXFEFUAfRtJ5KJE9umcubUY08tiQginWw2jFyAKVuehs1CwTbrvGBt/AbQibb6eyjlNJ7rBbjESufm6aLLaOKP0+BZFMn0ktetdFst4PNrYv52jPx0G0CFIFniEXO/CZ2gvOSLWMNLz08YkYptj6M4kP8ofeuUl48ra4LVvXPKkDzQtG5NUfDPTwP66y62Jp5LL//hRPEJeWsn3pm+BXv9oTRFq+TrnvZydWN3v3yZJg0Zl900Rjo57bC1N5ww/TxFLeu8QW2icW9P3+1/hyhF4SHV63CTugVg5DjHtVjGMlzrZIV/Va4LymPTmM1pBBD5ScdiVFq3cpr69fKAg7AsdpYZe+OZe0lCWw/x6Ej1yYhcVtUd/coXYzdz23HzVibgYFG0ozpvtK6vZk4zbthDaKAWcyROtJA8g2Gi+hKpY7ycLbuGnK/2lKAhtPYPBTivKkhLh4i+FgE8aI83OQ3FyYHctZC40jew9bBPfYOVWBlEBZHM4DHlPZfmiajjZ5CnTH6wyN4T+gGmPnyhmeqS4VKcXGmc1gZxv0tUL9ZQrn7f87I4DDH/f/a4p/HB3imyP+OgEDyhUWSPsjPXs9leyOE/lNiuuEb1utaSdz9cQnUwFnicDTWV7bNKJEmV046Luqe9q2j067jQADYAOXlhbp+SJR5V1eZ8m/r2vygUi1XeoLV+/5gBWbkdbYoWGdCFi+NgF8CCTvpGiAnsZF9pKGX0Mugny9PiDPqbbHf1qLe3/+hGkw8vbSXxGM3YndtOWmNkEH4jmtxae9z34DkIdm+3SH96lx4bmOHsC6tJhIcnVgyCHIVLoZqi14E0wbLtgBjH0AwFRsgC3iBWAoWCBBEXD1ny1cnIHAIoMq9/zcpBB+8expobgTF/nPV23PrKUcv9yt8HKLZAsNJGi74qHMLpzFcmL+mXvBC6Arv3REVFe+5jK7yjS3TPE3qfGFEBDRhKUPo/TT89tj8ANOkxJMeejB/E2fx2vklB3bIeR1dAv8fE709hiQlXJi7kN5NydjheOJNnan1+6TU6CHHYhIL+JFQAAA==">';
+  const label = document.createElement('b');
+  label.textContent = text;
+  button.append(icon, label);
+  button.disabled = !action;
+  if (action) button.onclick = async () => {
+    button.disabled = true;
+    try { await action(); } catch (error) { console.error(error); label.textContent = 'انجام نشد'; button.disabled = false; }
+  };
+  return button;
+};
+const drawFriend = async (uid, host) => {
+  const me = auth.currentUser?.uid;
+  if (!me || !uid) return host.replaceChildren(seal('اول وارد شو'));
+  if (me === uid) return host.replaceChildren(seal('این خودتی'));
+  try {
+    const [sent, got] = await Promise.all([getDoc(req(uid, me)), getDoc(req(me, uid))]);
+    const again = async () => { await drawFriend(uid, host); loadInbox(); };
+    if (sent.data()?.status === 'accepted' || got.data()?.status === 'accepted') return host.replaceChildren(seal('دوستید ✓'));
+    if (blocked.has(uid)) return host.replaceChildren(seal('مسدودش کردی'));
+    if (got.exists()) return host.replaceChildren(seal('قبول دوستی', async () => { await accept(uid, got.data().name); await again(); }));
+    if (sent.exists()) return host.replaceChildren(seal('درخواست رفت (لغو)', async () => { await deleteDoc(req(uid, me)); await again(); }));
+    const mine = await getDoc(doc(db, 'players', me));
+    if (!mine.exists()) return host.replaceChildren(seal('اول پروفایلت رو قابل جستجو کن'));
+    host.replaceChildren(seal('درخواست دوستی', async () => { await setDoc(req(uid, me), { name: mine.data().name, status: 'pending' }); await again(); }));
+  } catch (error) {
+    console.error(error);
+    host.replaceChildren(seal('ارتباط برقرار نشد'));
+  }
+};
+window.addEventListener('player-open', (event) => { drawFriend(event.detail.uid, event.detail.host); safety(event.detail.uid, event.detail.box); });
+
+onAuthStateChanged(auth, (user) => {
+  userKey = user ? 'inquisitors-' + user.uid + '-' : null;
+  fields.forEach((id) => {
+    let saved = '';
+    try {
+      if (userKey) saved = localStorage.getItem(userKey + id) || (id === 'story' ? localStorage.getItem('inquisitors-story-' + user.uid) : '') || '';
+    } catch {}
+    el(id).value = saved;
+  });
+  loadShared(user);
+  watch(user);
+  say('photoMsg', '');
+  if (user) loadPhoto(user.uid, el('userPhoto'));
+  el('storyMsg').textContent = '';
+  googleButton.hidden = !!user;
+  backSignedOut.hidden = !!user;
+  accountPanel.hidden = !user;
+  authMsg.textContent = user ? 'ورود با موفقیت انجام شد.' : '';
+  const menuAuthBtn = el('menuAuthBtn');
+  if (menuAuthBtn) menuAuthBtn.textContent = user ? 'حساب شما' : 'ورود';
+  if (user) {
+    el('userName').textContent = user.displayName || 'کاربر INQUISITORS';
+    el('userEmail').textContent = user.email || '';
+    if (user.photoURL) {
+      el('userPhoto').src = user.photoURL;
+      el('userPhoto').hidden = false;
+    } else {
+      el('userPhoto').hidden = true;
+      el('userPhoto').removeAttribute('src');
+    }
+  } else {
+    el('userName').textContent = '';
+    el('userEmail').textContent = '';
+    el('userPhoto').hidden = true;
+  }
+});
+
+
+googleButton.addEventListener('click', async () => {
+  googleButton.disabled = true;
+  authMsg.textContent = 'در حال اتصال به گوگل…';
+  try {
+    // Popup sign-in avoids the cross-site redirect-storage setup required by some static hosts.
+    await signInWithPopup(auth, provider);
+  } catch (error) {
+    console.error('Firebase Google sign-in error:', error);
+    showError(error);
+    googleButton.disabled = false;
+  }
+});
+
+el('logout').addEventListener('click', async () => {
+  const logoutButton = el('logout');
+  logoutButton.disabled = true;
+  try {
+    await signOut(auth);
+    authMsg.textContent = 'از حساب خارج شدی.';
+    location.hash = 'home';
+  } catch (error) {
+    console.error('Firebase sign-out error:', error);
+    authMsg.textContent = 'خروج از حساب انجام نشد. دوباره تلاش کن.';
+  } finally {
+    logoutButton.disabled = false;
+  }
+});
+</script>
+<header><img src="asset-24b8cdde.jpg" alt="Inquisitors"></header>
+<main>
+<nav><button data-t="lobby" aria-pressed="false">لابی</button><button data-t="dicebox" aria-pressed="false">تاس</button><button data-t="home" aria-pressed="true">خانه</button><button data-t="comics" aria-pressed="false"><bdi dir="ltr">Rulebooks</bdi></button><button data-t="lib" aria-pressed="false">کتابخانه</button></nav>
+<section id="comics" hidden></section>
+<section id="lobby" hidden>
+<div class="finder">
+  <h3>جستجوی بازیکن</h3><p class="vpnNote">برای ورود، عکس پروفایل و جستجوی بازیکن، فیلترشکن رو روشن کن.</p>
+  <form id="findForm"><input id="findName" type="search" maxlength="60" placeholder="اول نام شخصیت…" aria-label="نام شخصیت"><button type="submit">بگرد</button></form>
+  <p id="findMsg" role="status"></p>
+  <div id="findList"></div>
+  <h3>دوستی‌ها</h3>
+  <div id="inbox"><p>بعد از ورود، دعوت‌ها اینجا میان.</p></div>
+</div>
+<div class="party">
+  <button type="button" id="partyJoin" onclick="location.href='party.html#join'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H4"/></svg>ورود به <bdi dir="ltr">Party</bdi></button>
+  <button type="button" id="partyCreate" onclick="location.href='party.html#create'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ساخت <bdi dir="ltr">Party</bdi></button>
+</div>
+<p style="text-align:center"><a href="party.html" style="color:#ffdf8a">Partyهای من</a></p>
+<div id="partyInvites"></div>
+</section>
+<section id="home"><div id="car" dir="ltr" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:20px;border-radius:16px"></div><div id="dots" dir="ltr" style="display:flex;justify-content:center;gap:6px;margin-top:10px"></div>
+<div class="races"><a class="elfCard" href="elf.html"><strong>الف‌ها <bdi dir="ltr">(Elf)</bdi></strong><span>یکی از کهن‌ترین نژادهای دانجنز اند دراگونز هستند.</span><small>تصویر: <bdi dir="ltr">mathiaarkoniel.com</bdi></small></a><a class="elfCard dwarf" href="dwarf.html"><strong>دورف <bdi dir="ltr">(Dwarf)</bdi></strong><span>فرزندان کوهستان، استادان آهن و وارثان پادشاهی‌های باستانی</span></a><a class="elfCard dragon" href="dragonborn.html"><strong>درگن‌بورن <bdi dir="ltr">(Dragonborn)</bdi></strong><span>وارثان اژدهایان، حاملان قدرت عناصر و فرزندان غرور باستانی</span></a>
+<a class="elfCard human" href="human.html"><strong>انسان <bdi dir="ltr">(Human)</bdi></strong><span>در دانجنز اند دراگونز</span></a></div>
+<script>(()=>{
+/* ویترین: [عنوان, توضیح, نماد, رنگ, بخش, آدرس عکس (اختیاری)] */
+const S=[['برگزاری ایونت‌های مختلف','','','#2a1f3d','lib','asset-573b01ec.jpg'],['تاس بریز','تاس‌های سه‌بعدی آماده‌ان','','#3a1512','dicebox','asset-5a59d2fc.jpg']];
+const car=document.getElementById('car'),dots=document.getElementById('dots');let cur=0;
+const go=i=>car.scrollTo({left:i*car.clientWidth,behavior:'smooth'});
+const mark=()=>[...dots.children].forEach((d,i)=>{d.style.width=i===cur?'28px':'8px';d.style.opacity=i===cur?1:.45});
+S.forEach(([t,sub,ic,col,to,img],i)=>{const a=document.createElement('a');a.dir='rtl';a.style.cssText=`flex:0 0 100%;scroll-snap-align:start;height:min(30vh,220px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:12px;color:#fff;text-align:center;cursor:pointer;background:linear-gradient(transparent 45%,rgba(0,0,0,.85)),${img?`url(${img}) center 40%/contain no-repeat,${col}`:col}`;
+a.innerHTML=`${img?'':`<div style="font-size:110px;margin:auto">${ic}</div>`}<h2 style="margin:0;font-size:1.1rem">${t}</h2><div>${sub}</div>`;a.onclick=()=>document.querySelector(`nav [data-t=${to}]`).click();car.append(a);
+const d=document.createElement('button');d.setAttribute('aria-label','اسلاید '+(i+1));d.style.cssText='height:8px;padding:0;border:0;border-radius:4px;background:var(--gold);transition:width .3s';d.onclick=()=>go(i);dots.append(d)});
+car.onscroll=()=>{if(car.clientWidth){cur=Math.round(car.scrollLeft/car.clientWidth);mark()}};mark();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(car.clientWidth)go((cur+1)%S.length)},4500)})()</script></section>
+<section id="lib" hidden>
+<div class="lib-head">
+<h2>کتابخانه</h2>
+<p>کتاب‌ها و منابع قابل دانلود</p>
+</div>
+<div class="cabinet-shell" aria-label="قفسه‌ی کتابخانه‌ی شخصی">
+<img class="cabinet-skin" src="library-cabinet-skin.jpg" alt="قفسه‌ی چوبی تیره با سه طبقه و سه کشو">
+<button class="cabinet-add" type="button" aria-label="افزودن کتاب" title="افزودن کتاب" onclick="document.getElementById('bookGrid').scrollIntoView({behavior:'smooth',block:'start'})">+</button>
+</div>
+<div class="bookGrid" id="bookGrid"></div>
+</section>
+<section id="dicebox" hidden><img loading="lazy" decoding="async" alt="تاس بیست‌وجهی روی برگه‌ی کاراکتر" src="asset-609401fe.jpg" style="display:block;width:100%;height:auto;border-radius:12px;margin-bottom:8px">
+<p>روی شکل تاس بزن تا اضافه بشه، یا تعدادش رو بنویس.</p>
+<div id="dicePresets" aria-label="پرسیت‌های سریع">
+<button type="button" data-preset="20">1d20</button>
+<button type="button" data-preset="20,20">2d20</button>
+<button type="button" data-preset="6,6">2d6</button>
+<button type="button" data-preset="6,6,6,6">4d6</button>
+<button type="button" data-preset="8,8">2d8</button>
+<button type="button" data-preset="100">1d100</button>
+</div>
+<div class="row dice" id="dice"></div>
+<button id="clear" type="button">پاک کردن انتخاب‌ها</button>
+<div class="row"><label>عدد اضافه (+/−)<input id="mod" type="number" value="0" inputmode="numeric"></label></div>
+<div class="row" id="adv"><button type="button" data-a="0" aria-pressed="true">عادی</button><button type="button" data-a="1" aria-pressed="false">Advantage</button><button type="button" data-a="-1" aria-pressed="false">Disadvantage</button></div>
+<div class="row" style="align-items:center;gap:8px">
+<button id="roll" type="button" style="flex:1">بریز 🎲</button>
+<button id="sfxMute" type="button" aria-pressed="false" title="صدا" style="flex:0 0 auto;min-width:48px;padding:10px 12px">🔊</button>
+</div>
+<p id="formula" aria-live="polite"></p>
+<p id="total" aria-live="polite">–</p>
+<div id="detail" dir="ltr"></div>
+<ul id="hist" dir="ltr" aria-label="تاریخچه پرتاب"></ul>
+</section></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const press=(all,el)=>all.forEach(b=>b.setAttribute('aria-pressed',b===el));
+const SECTIONS=['home','lib','dicebox','comics','lobby'];
+let switching=false;
+function switchSection(targetId){
+  if(switching)return;
+  const current=SECTIONS.find(id=>!$('#'+id).hidden);
+  if(current===targetId)return;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const out=$('#'+current),inn=$('#'+targetId);
+  if(reduce||!out||!inn){
+    SECTIONS.forEach(id=>$('#'+id).hidden=id!==targetId);
+    return;
+  }
+  switching=true;
+  out.classList.add('is-leaving');
+  const done=()=>{
+    out.hidden=true;
+    out.classList.remove('is-leaving');
+    inn.hidden=false;
+    inn.classList.add('is-entering');
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        inn.classList.add('is-visible');
+        const finish=()=>{
+          inn.classList.remove('is-entering','is-visible');
+          switching=false;
+          inn.removeEventListener('transitionend',finish);
+        };
+        inn.addEventListener('transitionend',finish);
+        setTimeout(finish,400);
+      });
+    });
+  };
+  out.addEventListener('transitionend',function once(){out.removeEventListener('transitionend',once);done()},{once:true});
+  setTimeout(done,360);
+}
+$$('nav button').forEach(b=>b.onclick=()=>{press($$('nav button'),b);switchSection(b.dataset.t)});
+let adv=0;
+const TYPES=[4,6,8,10,12,20,100];
+const SHAPES={4:['50,6 95,88 5,88',64],6:['12,12 88,12 88,88 12,88',50],8:['50,4 92,50 50,96 8,50',50],10:['50,4 94,42 82,66 50,96 18,66 6,42',48],12:['50,4 95,37 78,92 22,92 5,37',54],20:['50,3 92,27 92,73 50,97 8,73 8,27',52],100:['35,5 65,5 89,22 97,50 89,78 65,95 35,95 11,78 3,50 11,22',50]};
+let has3d=false,reveal;const strips={},faces3d={};
+function easeOutCubic(t){return 1-Math.pow(1-t,3)}
+function easeOutBack(t){const c=1.2;return 1+c*Math.pow(t-1,3)+c*Math.pow(t-1,2)}
+// a real throw: every roll gets its own start, speed, spin and bounces from the device's random generator
+const rnd=(a,b)=>a+crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*(b-a);
+function simulate(n,W,H,R){const dt=1/60,side=Math.floor(rnd(0,3)),frames=[];
+const dice=Array.from({length:n},()=>{const sp=rnd(520,900);
+const x=side===0?R:side===1?W-R:rnd(R,W-R),y=side===2?H-R:rnd(R,H-R);
+const dir=side===0?rnd(-.8,.8):side===1?Math.PI+rnd(-.8,.8):-Math.PI/2+rnd(-.8,.8);
+return{x,y,z:rnd(50,150),vx:Math.cos(dir)*sp,vy:Math.sin(dir)*sp,vz:rnd(40,380),ax:rnd(-1,1),ay:rnd(-1,1),az:rnd(-1,1),spin:rnd(9,17)}});
+for(let f=0;f<230;f++){let moving=false;const snap=[];
+for(const d of dice){d.x+=d.vx*dt;d.y+=d.vy*dt;d.vz-=1700*dt;d.z+=d.vz*dt;let hit=0;
+if(d.z<=0){d.z=0;if(d.vz<-90){d.vz=-d.vz*rnd(.35,.55);d.vx*=rnd(.72,.9);d.vy*=rnd(.72,.9);hit=1}else d.vz=0}
+if(d.x<R){d.x=R;d.vx=Math.abs(d.vx)*rnd(.55,.8);d.vy+=rnd(-90,90);hit=1}if(d.x>W-R){d.x=W-R;d.vx=-Math.abs(d.vx)*rnd(.55,.8);d.vy+=rnd(-90,90);hit=1}
+if(d.y<R){d.y=R;d.vy=Math.abs(d.vy)*rnd(.55,.8);d.vx+=rnd(-90,90);hit=1}if(d.y>H-R){d.y=H-R;d.vy=-Math.abs(d.vy)*rnd(.55,.8);d.vx+=rnd(-90,90);hit=1}
+if(hit){d.ax=rnd(-1,1);d.ay=rnd(-1,1);d.az=rnd(-1,1)}
+if(d.z===0&&d.vz===0){const k=f>150?.9:.955;d.vx*=k;d.vy*=k;d.spin*=.86}}
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=dice[i],b=dice[j],dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy)||.01,gap=2*R-dist;
+if(gap<=0)continue;const nx=dx/dist,ny=dy/dist,push=gap/2;a.x-=nx*push;a.y-=ny*push;b.x+=nx*push;b.y+=ny*push;
+const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rel<0){const p=rel*.85;a.vx+=p*nx;a.vy+=p*ny;b.vx-=p*nx;b.vy-=p*ny}}
+for(const d of dice){d.x=Math.min(W-R,Math.max(R,d.x));d.y=Math.min(H-R,Math.max(R,d.y));
+const sp=Math.hypot(d.vx,d.vy),air=d.z>1?d.spin*dt:0;if(sp>9||d.z>0||d.vz!==0)moving=true;
+snap.push({x:d.x,y:d.y,z:d.z,roll:sp>9?sp*dt/R:0,rx:d.vy,ry:d.vx,air,ax:d.ax,ay:d.ay,az:d.az})}
+frames.push(snap);if(!moving&&f>30)break}
+return frames}
+function tumble(done){clearTimeout(reveal);const total=$('#total'),tray=$('#detail'),dice=[...$$('#detail .die')];
+const physics=has3d&&dice.length>0&&dice.length<=12&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+tray.classList.toggle('tray',physics);tray.style.height='';
+let over=false;
+const finish=()=>{if(over)return;over=true;clearTimeout(reveal);total.style.opacity=1;total.style.transform='';total.classList.add('pop');setTimeout(()=>total.classList.remove('pop'),500);done&&done()};
+total.classList.remove('pop');
+if(!physics){finish();return}
+total.style.opacity=0;total.style.transform='scale(.92)';
+const n=dice.length,size=n<=2?104:n<=6?82:64;tray.style.height=(n<=4?270:n<=8?320:370)+'px';
+const W=tray.clientWidth,H=tray.clientHeight,frames=simulate(n,W,H,size*.45);
+const running=dice.map(el=>{const m=[...el.classList].map(c=>c.match(/^v(\d+)_(\d+)$/)).find(Boolean);
+const cv=document.createElement('canvas'),shadow=document.createElement('i');cv.width=cv.height=256;cv.style.cssText='display:block;width:100%;height:100%';shadow.className='floor';
+el.classList.remove(m[0]);el.style.width=el.style.height=size+'px';el.style.filter='none';el.append(cv);tray.prepend(shadow);
+return{el,cv,shadow,ctx:cv.getContext('2d'),s:m[1],v:+m[2],turns:[]}});
+// work backwards from the result, so each die rolls smoothly into the face it shows
+const axis=new THREE.Vector3(),step=new THREE.Quaternion();
+running.forEach((d,i)=>{let turn=new THREE.Quaternion();for(let f=frames.length-1;f>=0;f--){d.turns[f]=turn.clone();const p=frames[f][i];
+if(p.roll){axis.set(p.rx,p.ry,0).normalize();turn.premultiply(step.setFromAxisAngle(axis,-p.roll))}
+if(p.air){axis.set(p.ax,p.ay,p.az).normalize();turn.premultiply(step.setFromAxisAngle(axis,-p.air))}}});
+const show=f=>running.forEach((d,i)=>{const p=frames[f][i],lift=p.z*.45;faces3d[d.s].pose(d.v,d.ctx,d.turns[f]);
+d.el.style.transform=`translate(${p.x-size/2}px,${p.y-size/2-lift}px) scale(${1+p.z/420})`;d.el.style.zIndex=2+Math.round(p.z);
+d.shadow.style.cssText=`width:${size*.78}px;height:${size*.34}px;transform:translate(${p.x-size*.39}px,${p.y+size*.22}px) scale(${1+p.z/260});opacity:${Math.max(.12,.5-p.z/420)}`});
+let ended=false;const end=()=>{if(ended||!running[0].cv.isConnected)return;ended=true;show(frames.length-1);
+running.forEach(d=>{d.el.classList.add('v'+d.s+'_'+d.v);d.cv.remove();d.el.style.filter=''});finish()};
+const start=performance.now();show(0);
+const play=now=>{if(ended||!running[0].cv.isConnected)return;const f=Math.floor((now-start)/1000*60);
+if(f>=frames.length-1)return end();show(Math.max(0,f));requestAnimationFrame(play)};
+requestAnimationFrame(play);
+reveal=setTimeout(end,frames.length/60*1000+1200)}
+const DIE_COLORS={4:'#1f8f55',6:'#c93434',8:'#7b3fc7',10:'#d4741f',12:'#b5367e',20:'#2b5ec4',100:'#178a92'};
+const shape=(s,v)=>has3d?`<span class="die d${s} ${faces3d[s](v)}"></span>`:`<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="dg${s}${v}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff3c4" stop-opacity=".35"/><stop offset="45%" stop-color="${DIE_COLORS[s]||'#3565c9'}"/><stop offset="100%" stop-color="#1a1040"/></linearGradient></defs><polygon points="${SHAPES[s][0]}" fill="url(#dg${s}${v})" stroke="#e4b84a" stroke-width="3"/><text x="50" y="${SHAPES[s][1]}" fill="#ffe7a3" stroke="#241500" stroke-width="1.5">${v}</text></svg>`;
+function trapezohedron(){const T=THREE,h=1.2*(1-Math.cos(Math.PI/5))/(1+Math.cos(Math.PI/5)),v=i=>{i%=10;const a=i*Math.PI/5;return new T.Vector3(Math.cos(a),i%2?-h:h,Math.sin(a))},pts=[];
+for(let k=0;k<10;k++){const apex=new T.Vector3(0,k%2?-1.2:1.2,0);for(const [a,b] of [[v(k),v(k+1)],[v(k+1),v(k+2)]]){const out=new T.Vector3().subVectors(a,apex).cross(new T.Vector3().subVectors(b,apex)).dot(a)>0;pts.push(apex,out?a:b,out?b:a)}}
+const g=new T.BufferGeometry().setFromPoints(pts);g.computeVertexNormals();return g}
+try{const T=THREE,r=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));r.setSize(256,256);let css='';
+const cfg={4:[new T.TetrahedronGeometry(1.42),'#178a4c'],6:[new T.BoxGeometry(1.42,1.42,1.42),'#c42828'],8:[new T.OctahedronGeometry(1.26),'#6f35c4'],10:[trapezohedron(),'#d06a12'],12:[new T.DodecahedronGeometry(1.22),'#a82d72'],20:[new T.IcosahedronGeometry(1.22),'#2456c0'],100:[trapezohedron(),'#0f7d86']};
+for(const s in cfg){let [g,color]=cfg[s];if(g.index)g=g.toNonIndexed();g.computeVertexNormals();
+const p=g.attributes.position,nm=g.attributes.normal,n0=new T.Vector3().fromBufferAttribute(nm,0),face=[];
+for(let i=0;i<p.count;i++)if(new T.Vector3().fromBufferAttribute(nm,i).dot(n0)>.999){const q=new T.Vector3().fromBufferAttribute(p,i);if(!face.some(f=>f.distanceTo(q)<.01))face.push(q)}
+const c=face.reduce((a,b)=>a.add(b),new T.Vector3()).divideScalar(face.length),q=new T.Quaternion().setFromUnitVectors(n0,new T.Vector3(0,0,1));
+const far=face.reduce((a,b)=>b.distanceTo(c)>a.distanceTo(c)+.01?b:a),d=far.clone().sub(c).applyQuaternion(q);
+const roll=(s==6?Math.PI/4:Math.PI/2)-Math.atan2(d.y,d.x);q.premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),roll));
+q.premultiply(new T.Quaternion().setFromEuler(new T.Euler(s==6?-.3:-.2,0,0)));
+const mesh=new T.Mesh(g,new T.MeshPhongMaterial({color,flatShading:true,shininess:160,specular:'#fff1c2',emissive:color,emissiveIntensity:0.12}));mesh.quaternion.copy(q);
+const gold=new T.MeshPhongMaterial({color:'#f0c14d',specular:'#fff8e0',shininess:160,emissive:'#6a4508',emissiveIntensity:0.45});
+const goldDark=new T.MeshPhongMaterial({color:'#b8892a',specular:'#ffe6a0',shininess:100,emissive:'#3a2500',emissiveIntensity:0.2});
+const ep=new T.EdgesGeometry(g,18).attributes.position;
+for(let i=0;i<ep.count;i+=2){const a=new T.Vector3().fromBufferAttribute(ep,i),b=new T.Vector3().fromBufferAttribute(ep,i+1),len=a.distanceTo(b);
+const bar=new T.Mesh(new T.CylinderGeometry(.032,.032,len,14),gold);bar.position.copy(a).add(b).multiplyScalar(.5);bar.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize());mesh.add(bar);
+const core=new T.Mesh(new T.CylinderGeometry(.014,.014,len*0.98,10),goldDark);core.position.copy(bar.position);core.quaternion.copy(bar.quaternion);mesh.add(core);
+for(const end of [a,b]){const ball=new T.Mesh(new T.SphereGeometry(.052,14,12),gold);ball.position.copy(end);mesh.add(ball)}}
+const scene=new T.Scene();
+const key=new T.DirectionalLight('#fff8e8',1.05);key.position.set(-2.4,3.6,4.4);scene.add(mesh,key,new T.AmbientLight('#b8c8f0',.38));
+const fill=new T.DirectionalLight('#ffc878',.42);fill.position.set(2.8,1.4,2.2);scene.add(fill);
+const rim=new T.DirectionalLight('#9ad0ff',.65);rim.position.set(3.4,-2.4,1.4);scene.add(rim);
+const hemi=new T.HemisphereLight('#ffe9b8','#140c30',.4);scene.add(hemi);
+const spark=new T.PointLight('#ffe6a0',0.55,8,2);spark.position.set(-1.2,1.8,2.5);scene.add(spark);
+const groups=[];for(let i=0;i<p.count;i++){const n=new T.Vector3().fromBufferAttribute(nm,i),pt=new T.Vector3().fromBufferAttribute(p,i);let f=groups.find(f=>f.n.dot(n)>.999);if(!f)groups.push(f={n,v:[]});if(!f.v.some(a=>a.distanceTo(pt)<.01))f.v.push(pt)}
+const size={4:.9,6:.95,8:.84,10:.56,12:.74,20:.68,100:.56}[s];
+const planes=groups.map(f=>{const mid=f.v.reduce((a,b)=>a.clone().add(b)).divideScalar(f.v.length),up=f.v.reduce((a,b)=>b.distanceTo(mid)>a.distanceTo(mid)+.01?b:a).clone().sub(mid).normalize();if(s==6)up.applyAxisAngle(f.n,Math.PI/4);const m=new T.Mesh(new T.PlaneGeometry(size,size),new T.MeshBasicMaterial({transparent:true}));m.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(up.clone().cross(f.n),up,f.n));m.position.copy(mid).addScaledVector(f.n,.012);mesh.add(m);return m});
+// turn the resting die so the number on the front face stands upright
+const u=new T.Vector3(0,1,0).applyQuaternion(planes[0].quaternion).applyQuaternion(q);
+q.premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),Math.atan2(u.x,u.y)));mesh.quaternion.copy(q);
+const texes={},tex=t=>{if(!texes[t]){const k=document.createElement('canvas'),g2=k.getContext('2d');k.width=k.height=256;
+g2.clearRect(0,0,256,256);
+// engraved plate
+const plate=g2.createRadialGradient(128,128,8,128,128,110);
+plate.addColorStop(0,'rgba(8,4,0,.55)');plate.addColorStop(.55,'rgba(20,10,0,.22)');plate.addColorStop(1,'rgba(0,0,0,0)');
+g2.fillStyle=plate;g2.beginPath();g2.arc(128,128,108,0,7);g2.fill();
+// thin gold ring
+g2.beginPath();g2.arc(128,128,96,0,7);g2.strokeStyle='rgba(240,193,77,.35)';g2.lineWidth=3;g2.stroke();
+g2.font=`700 ${t>99?88:118}px Georgia,"Times New Roman",serif`;g2.textAlign='center';g2.textBaseline='middle';
+const txt=t==6||t==9?t+'.':String(t);
+// deep shadow stamp
+g2.lineJoin='round';
+g2.lineWidth=18;g2.strokeStyle='rgba(0,0,0,.65)';g2.strokeText(txt,128,136);
+g2.lineWidth=11;g2.strokeStyle='#140800';g2.strokeText(txt,128,134);
+g2.lineWidth=6;g2.strokeStyle='#7a4e10';g2.strokeText(txt,128,134);
+// gold fill with sheen
+const tg=g2.createLinearGradient(128,60,128,190);
+tg.addColorStop(0,'#fffbe8');tg.addColorStop(.28,'#ffe79a');tg.addColorStop(.55,'#f0c14d');tg.addColorStop(1,'#c48a22');
+g2.fillStyle=tg;g2.fillText(txt,128,134);
+// specular highlight on number
+g2.fillStyle='rgba(255,255,255,.4)';g2.fillText(txt,126,130);
+texes[t]=new T.CanvasTexture(k)}return texes[t]};
+const setLabels=v=>planes.forEach((m,i)=>{m.material.map=tex((v-1+i*(s==100?10:1))%s+1);m.material.needsUpdate=true});
+const cam=new T.OrthographicCamera(-1.42,1.42,1.42,-1.42,.1,10);cam.position.z=5;const made={},S=256;
+// sparkle and lighting are drawn once per die type, so animation frames and the final face look the same
+const overlay=document.createElement('canvas'),x=overlay.getContext('2d');overlay.width=overlay.height=S;
+for(let i=0;i<700;i++){const gold=i%5===0;x.fillStyle=gold?`rgba(255,214,110,${.15+Math.random()*.4})`:`rgba(255,255,255,${.08+Math.random()*.28})`;x.beginPath();x.arc(Math.random()*S,Math.random()*S,Math.random()*(gold?1.8:1.1)+.2,0,7);x.fill()}
+const gl=x.createRadialGradient(S*.3,S*.26,2,S*.3,S*.26,S*.5);gl.addColorStop(0,'rgba(255,255,255,.55)');gl.addColorStop(.25,'rgba(255,232,170,.18)');gl.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gl;x.fillRect(0,0,S,S);
+const sh=x.createRadialGradient(S*.62,S*.7,S*.05,S*.55,S*.55,S*.72);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(6,4,24,.42)');x.fillStyle=sh;x.fillRect(0,0,S,S);
+const turn=new T.Quaternion();
+const paint=(ctx,axis,angle,turned)=>{planes[0].visible=true;mesh.quaternion.copy(turned||turn.setFromAxisAngle(axis,angle)).multiply(q);r.render(scene,cam);
+ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,S,S);ctx.drawImage(r.domElement,0,0,S,S);ctx.globalCompositeOperation='source-atop';ctx.drawImage(overlay,0,0);ctx.globalCompositeOperation='source-over'};
+const still=new T.Vector3(0,1,0);
+const make=v=>{if(!made[v]){setLabels(v);const cv=document.createElement('canvas');cv.width=cv.height=S;paint(cv.getContext('2d'),still,0);
+const st=document.createElement('style');st.textContent=`.die.v${s}_${v}{background-image:url(${cv.toDataURL('image/png')})}`;document.head.append(st);made[v]=1}return `v${s}_${v}`;
+};
+// one spinning frame of the die that shows v: the numbers on the faces never change
+make.frame=(v,ctx,axis,angle)=>{setLabels(v);paint(ctx,axis,angle)};
+// the die in any orientation, measured from its resting pose
+make.pose=(v,ctx,turned)=>{setLabels(v);paint(ctx,still,0,turned)};
+faces3d[s]=make;setLabels(+s);planes[0].visible=false;
+let cache;Object.defineProperty(strips,s,{get:()=>{if(cache)return cache;setLabels(+s);planes[0].visible=false;
+const strip=document.createElement('canvas'),sx=strip.getContext('2d'),axis=new T.Vector3(1,.6,.35).normalize();strip.width=24*192;strip.height=192;
+for(let i=0;i<24;i++){mesh.quaternion.setFromAxisAngle(axis,i/24*Math.PI*2).multiply(q);r.render(scene,cam);sx.drawImage(r.domElement,i*192,0,192,192)}
+return cache=strip.toDataURL('image/webp',0.85);}});
+}
+has3d=true}catch(e){}
+const count=s=>Math.min(1000,Math.max(0,parseInt($('#c'+s).value)||0));
+for(const s of TYPES){const d=document.createElement('div');d.className='pick';d.innerHTML=`<button aria-label="اضافه کردن d${s}">${shape(s,s)}</button><input id="c${s}" type="number" min="0" max="1000" value="${s===20?1:0}" aria-label="تعداد d${s}">`;d.querySelector('button').onclick=()=>{$('#c'+s).value=Math.min(1000,count(s)+1)};$('#dice').append(d)}
+$('#clear').onclick=()=>TYPES.forEach(s=>$('#c'+s).value=0);
+$$('#adv button').forEach(b=>b.onclick=()=>{adv=+b.dataset.a;press($$('#adv button'),b)});
+function die(s){const a=new Uint32Array(1),max=Math.floor(4294967296/s)*s;do crypto.getRandomValues(a);while(a[0]>=max);return a[0]%s+1}
+
+/* Dice SFX via Web Audio API */
+let actx=null,sfxMuted=false,sfxNodes=[];
+try{sfxMuted=localStorage.getItem('inquisitors-sfx-muted')==='1'}catch{}
+function ensureAudio(){
+  if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;actx=new AC()}
+  if(actx.state==='suspended')actx.resume();
+  return actx;
+}
+function stopSfx(){sfxNodes.splice(0).forEach(n=>{try{n.stop()}catch{}})}
+function playTone(freq,t0,dur,type,gain,freqEnd){
+  const ctx=ensureAudio();if(!ctx||sfxMuted)return;
+  const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+  o.type=type||'triangle';o.frequency.setValueAtTime(freq,t0);
+  if(freqEnd)o.frequency.exponentialRampToValueAtTime(Math.max(20,freqEnd),t0+dur);
+  f.type='lowpass';f.frequency.setValueAtTime(freq*4,t0);f.frequency.exponentialRampToValueAtTime(800,t0+dur);
+  g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(0.0001,gain),t0+0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  o.connect(f);f.connect(g);g.connect(ctx.destination);
+  o.start(t0);o.stop(t0+dur+0.02);sfxNodes.push(o);
+}
+function playNoise(t0,dur,gain,bpFreq){
+  const ctx=ensureAudio();if(!ctx||sfxMuted)return;
+  const n=Math.max(1,Math.floor(ctx.sampleRate*dur)),buf=ctx.createBuffer(1,n,ctx.sampleRate),data=buf.getChannelData(0);
+  for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/n,1.4);
+  const src=ctx.createBufferSource();src.buffer=buf;
+  const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=bpFreq||1200;bp.Q.value=0.7;
+  const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(0.0001,gain),t0+0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  src.connect(bp);bp.connect(g);g.connect(ctx.destination);
+  src.start(t0);src.stop(t0+dur+0.02);sfxNodes.push(src);
+}
+function playDiceRoll(count){
+  const ctx=ensureAudio();if(!ctx||sfxMuted)return;
+  stopSfx();
+  const t0=ctx.currentTime+0.02,n=Math.max(1,Math.min(12,count|0));
+  // table whoosh + rattle
+  playNoise(t0,0.12,0.12,600);
+  for(let i=0;i<8+n*2;i++){
+    const t=t0+0.04+i*(0.045+Math.random()*0.03);
+    playNoise(t,0.035+Math.random()*0.03,0.04+Math.random()*0.05,900+Math.random()*1800);
+    playTone(180+Math.random()*420,t,0.04+Math.random()*0.03,'square',0.015+Math.random()*0.02,90);
+  }
+  // individual die hits staggered
+  for(let i=0;i<n;i++){
+    const t=t0+0.28+i*0.07+Math.random()*0.04;
+    playNoise(t,0.05,0.08,1400);
+    playTone(220+Math.random()*160,t,0.08,'triangle',0.04,70);
+  }
+  // final settle thud
+  const end=t0+0.55+n*0.07;
+  playTone(90,end,0.18,'sine',0.08,40);
+  playNoise(end,0.1,0.07,400);
+}
+function playDiceLand(){
+  const ctx=ensureAudio();if(!ctx||sfxMuted)return;
+  const t0=ctx.currentTime;
+  playTone(140,t0,0.12,'triangle',0.05,60);
+  playNoise(t0,0.08,0.06,800);
+}
+const sfxBtn=$('#sfxMute');
+if(sfxBtn){sfxBtn.setAttribute('aria-pressed',sfxMuted?'true':'false');sfxBtn.textContent=sfxMuted?'🔇':'🔊';
+sfxBtn.onclick=()=>{sfxMuted=!sfxMuted;sfxBtn.setAttribute('aria-pressed',sfxMuted?'true':'false');sfxBtn.textContent=sfxMuted?'🔇':'🔊';
+try{localStorage.setItem('inquisitors-sfx-muted',sfxMuted?'1':'0')}catch{};if(!sfxMuted)ensureAudio()}}
+
+let rolling=false;
+$$('#dicePresets button').forEach(b=>b.onclick=()=>{
+  TYPES.forEach(s=>$('#c'+s).value=0);
+  String(b.dataset.preset).split(',').forEach(s=>{const n=+$('#c'+s).value||0;$('#c'+s).value=n+1});
+});
+$('#roll').onclick=()=>{
+  if(rolling)return;
+  const m=parseInt($('#mod').value)||0,parts=[],faces=[],rolls=[];let t=m,nat=false;
+  for(const s of TYPES){const n=count(s);$('#c'+s).value=n;if(!n)continue;const a=s===20?adv:0;parts.push(`${n}d${s}${a?(a>0?' adv':' dis'):''}`);
+  for(let i=0;i<n;i++){let x=die(s),pair='';if(a){const y=die(s);pair=` (${x},${y})`;x=a>0?Math.max(x,y):Math.min(x,y)}if(s===20&&x===20)nat=true;t+=x;rolls.push(x+pair);faces.push(shape(s,x))}}
+  if(!parts.length){$('#total').textContent='–';$('#formula').textContent='';$('#detail').textContent='اول یه تاس انتخاب کن';return}
+  const label=parts.join(' + ')+(m?(m>0?' + ':' ')+m:'');
+  rolling=true;const btn=$('#roll');btn.disabled=true;btn.classList.add('rolling');btn.textContent='در حال ریختن…';
+  $('#formula').textContent=label;$('#total').textContent='…';$('#detail').innerHTML=faces.join('');
+  playDiceRoll(faces.length);
+  const finalize=()=>{playDiceLand();btn.disabled=false;btn.classList.remove('rolling');btn.textContent='بریز 🎲';$('#total').textContent=t;rolling=false;if(nat)setTimeout(()=>{try{window.nat20($('#detail .die.v20_20'))}catch(e){console.error(e);alert('Natural 20! 🎉')}},250);
+    const li=document.createElement('li');li.textContent=`${label} = ${t}`;$('#hist').prepend(li);while($('#hist').children.length>12)$('#hist').lastChild.remove()};
+  tumble(finalize);
+};
+
+/* —— Library books —— */
+const BOOKS = [
+  // برای هر کتاب: title, subtitle, file (مسیر یا لینک مستقیم), size, tags, cover (اختیاری)
+  // مثال:
+  // {title:'راهنمای بازیکن', subtitle:'قوانین اصلی برای بازیکنان', file:'books/phb.pdf', size:'25 MB', tags:['DnD','قوانین'], cover:''},
+];
+
+const bookGrid = document.getElementById('bookGrid');
+function renderBooks(){
+  if(!bookGrid) return;
+  if(!BOOKS.length){
+    bookGrid.innerHTML = '<div class="libEmpty"><p>هنوز کتابی اضافه نشده.</p><p style="font-size:.85rem;opacity:.75">فایل PDF را در پوشه books بگذار و در آرایه BOOKS اضافه کن.</p></div>';
+    return;
+  }
+  bookGrid.innerHTML = BOOKS.map((b,i)=>{
+    const cover = b.cover
+      ? `<img src="${b.cover}" alt="">`
+      : `<span class="bookGlyph" aria-hidden="true">📖</span>`;
+    const tags = (b.tags||[]).map(t=>`<span>${t}</span>`).join('') + (b.size?`<span>${b.size}</span>`:'');
+    return `<article class="bookCard">
+      <div class="bookCover">${cover}</div>
+      <div class="bookBody">
+        <h3>${b.title||'بدون عنوان'}</h3>
+        ${b.subtitle?`<p class="bookSub">${b.subtitle}</p>`:''}
+        <div class="bookMeta">${tags}</div>
+        <button type="button" class="bookDl" data-book="${i}" ${b.file?'':'disabled'}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
+          دانلود
+        </button>
+      </div>
+    </article>`;
+  }).join('');
+}
+async function downloadBook(b, btn){
+  if(!b || !b.file) return;
+  const prev = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = 'در حال آماده‌سازی…';
+  try{
+    // تلاش برای دانلود اجباری با fetch (هم‌مبدا) ؛ در غیر این صورت لینک مستقیم
+    const name = (b.filename || b.file.split('/').pop() || 'book.pdf').split('?')[0];
+    const res = await fetch(b.file, {mode:'cors'});
+    if(!res.ok) throw new Error('fetch failed');
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 4000);
+  }catch{
+    const a = document.createElement('a');
+    a.href = b.file; a.download = (b.filename || ''); a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  }finally{
+    btn.disabled = false;
+    btn.innerHTML = prev;
+  }
+}
+if(bookGrid){
+  renderBooks();
+  bookGrid.addEventListener('click', e=>{
+    const btn = e.target.closest('.bookDl');
+    if(!btn || btn.disabled) return;
+    const b = BOOKS[+btn.dataset.book];
+    downloadBook(b, btn);
+  });
+}
+</script><style id="warm-bg">#page:has(#raceList:not([hidden])){background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(190,230,120,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(90,170,70,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#2f6b34,#173f22 52%,#08190d)!important;background-attachment:fixed!important}#page[data-h="#class"]{background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(255,196,100,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(240,110,40,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#9a4f28,#5c2a18 52%,#2a110a)!important;background-attachment:fixed!important}#page:has(#elfPage:not([hidden])){background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(214,220,110,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(214,140,50,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#3f6030,#24361c 52%,#141a0c)!important;background-attachment:fixed!important}#page:has(#dwarfPage:not([hidden])){background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(255,160,60,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(240,95,25,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#7a3d17,#43210f 52%,#1f0f07)!important;background-attachment:fixed!important}#page:has(#dragonPage:not([hidden])){background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(255,130,50,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(245,70,20,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#80230f,#461007 52%,#1e0603)!important;background-attachment:fixed!important}#page:has(#humanPage:not([hidden])){background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(255,170,140,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(224,105,80,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#7c3b48,#47202a 52%,#1f0d12)!important;background-attachment:fixed!important}#page:has(#tieflingPage:not([hidden])){background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(255,100,80,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(235,60,40,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#70142a,#3c0a18 52%,#1a0409)!important;background-attachment:fixed!important}#page:has(#halflingPage:not([hidden])){background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(240,215,90,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(220,135,40,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#6a5a1e,#3c3210 52%,#1c1707)!important;background-attachment:fixed!important}#page:has(#orcPage:not([hidden])){background:radial-gradient(circle at 12% 18%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 88% 32%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(circle at 7% 64%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 93% 76%,rgba(255,214,140,.55) 0 2px,transparent 10px),radial-gradient(circle at 30% 92%,rgba(255,214,140,.55) 0 3px,transparent 15px),radial-gradient(ellipse 110% 45% at 50% 0,rgba(180,200,90,.62),transparent 70%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(190,110,40,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,5,0,.6)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23ffd58a' stroke-opacity='.13'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z M32 18L46 32L32 46L18 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/svg%3E"),linear-gradient(170deg,#4a5220,#2a2e12 52%,#141408)!important;background-attachment:fixed!important}</style>
+<style id="aasimar-card">.elfCard.aasimar{background:#4d3514}#raceList .elfCard.aasimar::before{background-image:url(aasimar-card.jpg);background-size:cover;background-position:center}</style>
+<style id="gnome-card">.elfCard.gnome{background:#163a32}#raceList .elfCard.gnome::before{background:#fff url(gnome-card.jpg) center/contain no-repeat}</style>
+<style id="goliath-card">.elfCard.goliath{background:#2f373d}#raceList .elfCard.goliath::before{background:#fff url(goliath-card.jpg) 42% center/cover no-repeat}</style>
+<style id="cleric-card">.elfCard.cleric{background:#262c4a}#classList .elfCard.cleric::before{background:#10121f url(cleric-card.jpg) 65% center/cover no-repeat}</style>
+<style id="druid-card">.elfCard.druid{background:#223418}#classList .elfCard.druid::before{background:#0d150a url(druid-card.webp) 68% center/cover no-repeat}</style>
+<style id="rogue-card">.elfCard.rogue{background:#211c30}#classList .elfCard.rogue::before{background:#211c30 url(rogue-card.jpg) center 22%/cover no-repeat}</style>
+<style id="monk-card">.elfCard.monk{background:#4a2414}#classList .elfCard.monk::before{background:#fff url(monk-card.jpg) center/contain no-repeat}</style>
+<style id="paladin-card">.elfCard.paladin{background:#3f3a4a}#classList .elfCard.paladin::before{background:#141522 url(paladin-card.jpg) center 15%/cover no-repeat}</style>
+<style id="ranger-card">.elfCard.ranger{background:#263322}#classList .elfCard.ranger::before{background:#10150d url(ranger-card.jpg) 45% center/cover no-repeat}</style>
+<style id="sorcerer-card">.elfCard.sorcerer{background:#3f1030}#classList .elfCard.sorcerer::before{background:#19061a url(sorcerer-card.jpg) center 15%/cover no-repeat}</style>
+<style id="warlock-card">.elfCard.warlock{background:#280f36}#classList .elfCard.warlock::before{background:#10051a url(warlock-card.jpg) center 10%/cover no-repeat}</style>
+<style id="wizard-card">.elfCard.wizard{background:#122643}#classList .elfCard.wizard::before{background:#07101f url(wizard-card.jpg) center 20%/cover no-repeat}</style>
+<dialog id="playerBox" aria-labelledby="pbName"></dialog>
+<script>
+(()=>{const box=document.getElementById('playerBox');
+document.getElementById('findList').addEventListener('click',(e)=>{const card=e.target.closest('details');if(!card||!card.open)return;e.preventDefault();show(card)});
+window.showPlayer=show;
+function show(card){
+const make=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
+const sum=card.querySelector('summary'),[verse,story,about,mine]=card.querySelectorAll('p');
+const close=make('button','→ برگشت','pbClose');close.type='button';close.onclick=()=>box.close();
+const pic=make('div','🎲','pbPic'),img=sum.querySelector('img');if(img&&!img.hidden&&img.src){const big=new Image();big.src=img.src;big.alt='';pic.replaceChildren(big)}
+const name=make('h2',sum.textContent);name.id='pbName';
+const host=make('div','','pbFriend');
+const row=make('div','','pbRow');row.append(make('p',verse.textContent,'pbVerse'));
+const nameRow=make('div','','pbNameRow');nameRow.append(name,host);
+box.replaceChildren(close,pic,nameRow,row,make('h3','پیشینه'),make('p',story.textContent,'pbStory'),make('h3','درباره‌ی بازیکن'),make('p',mine.textContent,'pbStory pbMine'),make('p',about.textContent,'pbStory'));
+box.showModal();box.scrollTop=0;
+window.dispatchEvent(new CustomEvent('player-open',{detail:{uid:card.dataset.uid,host,box}}))}
+addEventListener('hashchange',()=>box.close());
+})();
+</script>
+<style id="aarakocra-card">.elfCard.aarakocra{background:#1f3a52}#raceList .elfCard.aarakocra::before{background:#fff url(aarakocra-card.webp) center/contain no-repeat}</style>
+<style id="bugbear-card">.elfCard.bugbear{background:#3d2310}#raceList .elfCard.bugbear::before{background:#fff url(bugbear-card.webp) center/contain no-repeat}</style>
+<style id="centaur-card">.elfCard.centaur{background:#333d14}#raceList .elfCard.centaur::before{background:#fff url(centaur-card.jpg) center/contain no-repeat}</style>
+<style id="changeling-card">.elfCard.changeling{background:#2d263d}#raceList .elfCard.changeling::before{background:#fff url(changeling-card.webp) center/contain no-repeat}</style>
+<style id="duergar-card">.elfCard.duergar{background:#29262e}#raceList .elfCard.duergar::before{background:#a3a3a3 url(duergar-card.jpg) center/contain no-repeat}</style>
+<style id="eladrin-card">.elfCard.eladrin{background:#4a2a0c}#raceList .elfCard.eladrin::before{background:#fff url(eladrin-card.jpg) center/contain no-repeat}</style>
+<style id="fairy-card">.elfCard.fairy{background:#1d3550}#raceList .elfCard.fairy::before{background:#f7ecd2 url(fairy-card.jpg) center/contain no-repeat}</style>
+<style id="firbolg-card">.elfCard.firbolg{background:#27362a}#raceList .elfCard.firbolg::before{background:#8d9294 url(firbolg-card.jpg) center 12%/cover no-repeat}</style>
+<style id="genasi-card">.elfCard.genasi{background:#26243f}#raceList .elfCard.genasi::before{background:#2a2522 url(genasi-card.jpg) center/contain no-repeat}</style>
+<style id="githyanki-card">.elfCard.githyanki{background:#26262e}#raceList .elfCard.githyanki::before{background:#2a2724 url(githyanki-card.jpg) center/contain no-repeat}</style>
+<style id="githzerai-card">.elfCard.githzerai{background:#17352f}#raceList .elfCard.githzerai::before{background:#2b2b2d url(githzerai-card.jpg) center/contain no-repeat}</style>
+<style id="goblin-card">.elfCard.goblin{background:#322915}#raceList .elfCard.goblin::before{background:#fff url(goblin-card.webp) center/contain no-repeat}</style>
+<style id="harengon-card">.elfCard.harengon{background:#3a2c1d}#raceList .elfCard.harengon::before{background:#fff url(harengon-card.webp) center/contain no-repeat}</style>
+<style id="hobgoblin-card">.elfCard.hobgoblin{background:#411d0e}#raceList .elfCard.hobgoblin::before{background:#8a7a68 url(hobgoblin-card.webp) center 20%/cover no-repeat}</style>
+<style id="kenku-card">.elfCard.kenku{background:#1d1b2e}#raceList .elfCard.kenku::before{background:#929292 url(kenku-card.jpg) center/contain no-repeat}</style>
+<style id="kobold-card">.elfCard.kobold{background:#42130c}#raceList .elfCard.kobold::before{background:#fff url(kobold-card.webp) center/contain no-repeat}</style>
+<style id="lizardfolk-card">.elfCard.lizardfolk{background:#193317}#raceList .elfCard.lizardfolk::before{background:#193317 url(lizardfolk-card.jpg) center 20%/cover no-repeat}</style>
+<style id="minotaur-card">.elfCard.minotaur{background:#321e16}#raceList .elfCard.minotaur::before{background:#321e16 url(minotaur-card.jpg) center 30%/cover no-repeat}</style>
+<style id="satyr-card">.elfCard.satyr{background:#381c2c}#raceList .elfCard.satyr::before{background:#381c2c url(satyr-card.webp) center 25%/cover no-repeat}</style>
+<style id="seaelf-card">.elfCard.seaelf{background:#0f333f}#raceList .elfCard.seaelf::before{background:#0f333f url(seaelf-card.jpg) center 35%/cover no-repeat}</style>
+<style id="shadarkai-card">.elfCard.shadarkai{background:#202329}#raceList .elfCard.shadarkai::before{background:#202329 url(shadarkai-card.jpg) center 12%/cover no-repeat}</style>
+<style id="shifter-card">.elfCard.shifter{background:#382412}#raceList .elfCard.shifter::before{background:#382412 url(shifter-card.jpg) center 20%/cover no-repeat}</style>
+<style id="tabaxi-card">.elfCard.tabaxi{background:#28283f}#raceList .elfCard.tabaxi::before{background:#c9c7da url(tabaxi-card.jpg) center/contain no-repeat}</style>
+<style id="tortle-card">.elfCard.tortle{background:#19332a}#raceList .elfCard.tortle::before{background:#19332a url(tortle-card.jpg) center 15%/cover no-repeat}</style>
+<style id="triton-card">.elfCard.triton{background:#14273f}#raceList .elfCard.triton::before{background:#14273f url(triton-card.jpg) center 15%/cover no-repeat}</style>
+<style id="yuanti-card">.elfCard.yuanti{background:#272d12}#raceList .elfCard.yuanti::before{background:#fff url(yuanti-card.jpg) center/contain no-repeat}</style>
+<style id="race-pager-style">#racePager{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 0 24px}#racePager button{min-width:44px;height:44px;border-radius:10px;border:1px solid #f2c14e;background:rgba(10,25,12,.75);color:#ffe7a3;font:700 16px Tahoma,sans-serif;cursor:pointer}#racePager button[aria-current="page"]{background:#f2c14e;color:#2a1800}</style>
+<script id="race-pager">(function(){
+var PER=14,list=document.getElementById('raceList');if(!list)return;
+var cards=list.querySelectorAll('.races .elfCard'),total=Math.ceil(cards.length/PER);if(total<2)return;
+var nav=document.createElement('div');nav.id='racePager';nav.setAttribute('aria-label','صفحه‌های نژادها');list.appendChild(nav);
+function show(n){cards.forEach(function(c,i){c.style.display=Math.floor(i/PER)+1===n?'':'none'});
+nav.querySelectorAll('button').forEach(function(b,i){if(i+1===n)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+try{sessionStorage.setItem('racePage',n)}catch(e){}}
+for(var p=1;p<=total;p++){(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=function(){show(n);var pg=document.getElementById('page');if(pg)pg.scrollTop=0;window.scrollTo(0,0)};nav.appendChild(b)})(p)}
+var saved=1;try{saved=+sessionStorage.getItem('racePage')||1}catch(e){}
+show(saved>=1&&saved<=total?saved:1)})();</script>
+<script id="header-avatar">
+(()=>{const photo=document.getElementById('userPhoto'),panel=document.getElementById('accountPanel'),btn=document.querySelector('.profile-btn');if(!photo||!panel||!btn)return;
+const mine=new Image();mine.alt='';
+const sync=()=>{const src=photo.getAttribute('src'),on=!panel.hidden&&!photo.hidden&&!!src;
+if(on){mine.src=src;if(mine.parentNode!==btn)btn.append(mine)}else mine.remove();btn.classList.toggle('hasAvatar',on)};
+const watch=new MutationObserver(sync);watch.observe(photo,{attributes:true,attributeFilter:['src','hidden']});watch.observe(panel,{attributes:true,attributeFilter:['hidden']});sync()})();
+</script>
+<style>
+#nat20{position:fixed;inset:0;top:0;left:0;width:100%;height:100%;z-index:200;overflow:hidden;cursor:pointer;direction:ltr;background:rgba(255,250,240,.35);font:700 30px/1 Caveat,cursive}
+#nat20 .big{position:absolute;margin:0}
+#nat20 .big.die{max-width:none;filter:drop-shadow(0 0 24px rgba(255,196,64,.95))}
+#nat20 span.w{position:absolute;z-index:2;white-space:nowrap;translate:-50% -50%;text-shadow:0 0 6px #fff,0 0 10px #fff;animation:natPop .45s cubic-bezier(.2,1.8,.4,1) both}
+#nat20 svg{position:absolute;left:0;top:0;z-index:1;max-width:none!important;max-height:none!important;margin:0!important;filter:none!important;transform:none!important;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#nat20 path{stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1;animation:natDraw .45s ease-out forwards}
+@keyframes natPop{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
+@keyframes natDraw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#nat20 *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+<script id="nat20-fx">
+// hand-drawn celebration on top of the dice screen
+window.nat20=(die)=>{document.getElementById('nat20')?.remove();
+const W=innerWidth,H=innerHeight,k=Math.min(1,W/384,H/640),box=document.createElement('div');box.id='nat20';box.setAttribute('role','status');box.setAttribute('aria-label','Natural 20');
+if(die?.isConnected){const r=die.getBoundingClientRect();if(r.width)window.scrollBy({top:r.top+r.height/2-Math.min(H*.65,H-230*k),behavior:'instant'})}
+const from=die?.getBoundingClientRect(),size=200*k,cx=W/2,cy=Math.max(225*k,Math.min(H-230*k,from&&from.width?from.top+from.height/2:H/2));
+const paths=[],words=[];
+const line=(d,c,t)=>paths.push(`<path pathLength="1" d="${d}" stroke="${c}" style="animation-delay:${t}s"/>`);
+const word=(text,x,y,c,px,r,t)=>words.push([text,x,y,c,px*k,r,t]);
+const P=(x,y)=>`${cx+x*k} ${cy+y*k}`;
+// around the die
+line(`M${P(-145,-70)}L${P(-108,-52)}`,'#2fbf3a',.6);line(`M${P(-108,-112)}L${P(-82,-84)}`,'#2fbf3a',.65);
+line(`M${P(145,-70)}L${P(108,-52)}`,'#2fbf3a',.7);line(`M${P(108,-112)}L${P(82,-84)}`,'#2fbf3a',.75);
+line(`M${P(-70,-108)}C${P(-175,-60)} ${P(-150,120)} ${P(-20,122)}`,'#25a53a',1);line(`M${P(70,-108)}C${P(175,-60)} ${P(150,120)} ${P(20,122)}`,'#25a53a',1.05);
+line(`M${P(-160,185)}Q${P(-90,190)} ${P(-70,120)}l${-18*k} ${8*k}M${P(-70,120)}l${2*k} ${22*k}`,'#146b2a',1.3);
+line(`M${P(-155,-144)}Q${P(-90,-167)} ${P(-5,-160)}`,'#1f49e0',.85);line(`M${P(45,-150)}Q${P(95,-170)} ${P(150,-172)}`,'#d4136b',1);
+line(`M${P(155,-104)}l${9*k} ${28*k}l${-25*k} ${-18*k}h${32*k}l${-25*k} ${18*k}z`,'#f26a12',1.15);
+line(`M${P(-168,62)}l${-4*k} ${-30*k}l${14*k} ${13*k}l${10*k} ${-20*k}l${8*k} ${20*k}l${15*k} ${-11*k}l${-7*k} ${28*k}z`,'#e83aa8',1.25);
+line(`M${P(-22,196)}q${22*k} ${22*k} ${44*k} 0M${P(-10,178)}v${6*k}M${P(10,178)}v${6*k}`,'#1f49e0',1.55);
+word('Natural',-72,-176,'#1f49e0',56,-12,.5);word('20!',98,-194,'#d4136b',72,-10,.7);word('yesss!!!',-128,-128,'#1f49e0',34,-14,1.05);word('OP!',150,-55,'#1d7d2c',40,-8,.95);
+word('BOOM',-118,148,'#f0a500',48,-15,1.2);word('WIN!',125,135,'#e83aa8',46,-18,1.35);word("Let's GOOO",85,208,'#5b21c9',34,-9,1.5);word('✦ ✦ ✦',-138,-136,'#e83aa8',22,8,1.6);
+const cluster=[...words];
+// scribbles on the real controls, when they are on screen and clear of the die
+const seen=el=>{const r=el?.getBoundingClientRect();return r&&r.width&&r.top>0&&r.bottom<cy-180*k?r:null};
+const find=text=>[...document.querySelectorAll('#dicebox button')].find(b=>b.textContent.trim().startsWith(text));
+const dis=seen(find('Disadvantage')),adv=seen(find('Advantage')),mod=seen(document.querySelector('#mod')),go=seen(find('بریز'));
+const extra=(text,x,y,c,px,r,t)=>words.push([text,x,y,c,px*k,r,t,true]);
+if(dis){line(`M${dis.left+12} ${dis.top+6}L${dis.right-16} ${dis.bottom-6}`,'#e11d2e',.35);line(`M${dis.right-20} ${dis.top+4}L${dis.left+18} ${dis.bottom-4}`,'#e11d2e',.45)}
+if(adv){line(`M${adv.left+14} ${adv.bottom-9}Q${adv.left+adv.width/2} ${adv.bottom-16} ${adv.right-14} ${adv.bottom-10}`,'#1f49e0',.55)}
+if(mod){extra('NOPE!',mod.left+55*k,mod.top+4,'#c8105f',40,-14,.3);extra('!?',mod.left+mod.width*.68,mod.top+mod.height/2,'#1d7d2c',46,8,.45)}
+if(go){extra("Let's roll!",go.right-50*k,go.top+go.height/2,'#146b2a',30,-16,.9)}
+const svg=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${paths.join('')}</svg>`;box.innerHTML=svg;
+const big=die?die.cloneNode(false):document.createElement('div');big.classList.add('big');big.removeAttribute('style');
+big.style.cssText=`left:${cx-size/2}px;top:${cy-size/2}px;width:${size}px;height:${size}px`;box.append(big);
+for(const [text,x,y,c,px,r,t,abs] of words){const w=document.createElement('span');w.className='w';w.textContent=text;
+w.style.cssText=`left:${abs?x:cx+x*k}px;top:${abs?y:cy+y*k}px;color:${c};font-size:${px}px;rotate:${r}deg;animation-delay:${t}s`;box.append(w)}
+document.body.append(box);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){box.animate([{backgroundColor:'transparent'},{}],{duration:400});
+if(from&&from.width)big.animate([{transform:`translate(${from.left+from.width/2-cx}px,${from.top+from.height/2-cy}px) scale(${from.width/size}) rotate(-360deg)`},{transform:'none'}],{duration:750,easing:'cubic-bezier(.2,1.3,.4,1)'})}
+const close=()=>{clearTimeout(timer);box.animate([{opacity:1},{opacity:0}],{duration:300}).onfinish=()=>box.remove()};
+const timer=setTimeout(close,5000);box.onclick=close};
+</script>
+</body></html>
