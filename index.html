@@ -7,80 +7,11 @@
 <script>
 (function () {
   var BASE = 'https://cdn.jsdelivr.net/gh/sadratalae23rpg-engSadra1390/saino@b65bbddc6a639c0b5734a58fdc2d4ba4cc43e9aa/index.html';
-  var SKIN = 'library-cabinet-skin.jpg?v=4';
-
-  /* فقط وقتی کتابخانه باز است — پس‌زمینه بقیه صفحات دست نمی‌خورد */
-  var CSS = '\n<style id="cabinet-css">'
-    + 'body:has(#lib:not([hidden]))::after{'
-    + 'content:""!important;'
-    + 'position:fixed!important;'
-    + 'inset:0!important;'
-    + 'z-index:0!important;'
-    + 'pointer-events:none!important;'
-    + 'border-radius:0!important;'
-    + 'opacity:1!important;'
-    + 'background:'
-    + 'linear-gradient(to bottom,rgba(8,6,4,.35),rgba(8,6,4,.2) 40%,rgba(8,6,4,.55)),'
-    + 'url("'+SKIN+'") center center / cover no-repeat fixed !important;'
-    + '}'
-    + 'body:has(#lib:not([hidden])){background:#0c0805!important}'
-    + 'body:has(#lib:not([hidden])) main{'
-    + 'max-width:920px!important;'
-    + 'background:transparent!important;'
-    + 'position:relative;z-index:1;'
-    + 'padding-top:calc(56px + env(safe-area-inset-top,0px));'
-    + '}'
-    + 'body:has(#lib:not([hidden])) #lib,'
-    + 'body:has(#lib:not([hidden])) #topBar,'
-    + 'body:has(#lib:not([hidden])) nav{position:relative;z-index:1}'
-    + '#lib{'
-    + 'min-height:calc(100dvh - 100px);'
-    + 'padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));'
-    + 'background:transparent!important;'
-    + '}'
-    + '#lib .lib-head{display:none!important;height:0!important;margin:0!important;overflow:hidden!important}'
-    + '#lib .cabinet-shell{'
-    + 'width:56px;margin:10px auto 16px;border:0!important;border-radius:0!important;'
-    + 'background:transparent!important;box-shadow:none!important;overflow:visible!important;'
-    + '}'
-    + '#lib .cabinet-skin,#lib .cabinet-shell:before{display:none!important}'
-    + '#lib .cabinet-add{'
-    + 'position:relative;left:auto;top:auto;transform:none;'
-    + 'display:grid;place-items:center;width:52px;height:52px;margin:0 auto;padding:0;'
-    + 'border-radius:50%;border:1px solid #e8c98f;color:#fff0c9;'
-    + 'background:linear-gradient(145deg,#8a6136,#432615);'
-    + 'box-shadow:0 3px 12px rgba(0,0,0,.7);font:400 30px/1 Georgia,serif;cursor:pointer;'
-    + '}'
-    + '#lib .bookCard{'
-    + 'background:linear-gradient(160deg,rgba(20,16,30,.85),rgba(12,10,22,.9))!important;'
-    + 'backdrop-filter:blur(8px);'
-    + 'border-color:rgba(176,141,69,.3)!important;'
-    + '}'
-    + '@media(max-width:680px){body:has(#lib:not([hidden]))::after{background-attachment:scroll!important}}'
-    + '</style>\n';
-
-  var CABINET = '<div class="cabinet-shell"><button class="cabinet-add" type="button" aria-label="افزودن کتاب" '
-    + 'onclick="document.getElementById(\'bookGrid\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">+</button></div>';
-
-  function patch(html) {
-    // هیچ استایل اصلی body::after حذف نمی‌شود
-    if (html.indexOf('cabinet-css') === -1) {
-      html = html.replace('</head>', CSS + '</head>');
-    }
-    if (html.indexOf('cabinet-shell') === -1) {
-      html = html.replace(
-        '<div class="bookGrid" id="bookGrid"></div>',
-        CABINET + '<div class="bookGrid" id="bookGrid"></div>'
-      );
-    }
-    return html;
-  }
-
-  fetch(BASE + '?v=4')
+  fetch(BASE + '?v=restore1')
     .then(function (r) { return r.text(); })
     .then(function (html) {
       document.open();
-      document.write(patch(html));
+      document.write(html);
       document.close();
     })
     .catch(function () {
