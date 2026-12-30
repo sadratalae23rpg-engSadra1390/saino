@@ -7,76 +7,68 @@
 <script>
 (function () {
   var BASE = 'https://cdn.jsdelivr.net/gh/sadratalae23rpg-engSadra1390/saino@b65bbddc6a639c0b5734a58fdc2d4ba4cc43e9aa/index.html';
+  var SKIN = 'library-cabinet-skin.jpg?v=3';
 
   var CSS = '\n<style id="cabinet-css">'
-    /* پس‌زمینه تمام‌صفحه — بدون گوشه گرد */
-    + 'body:has(#lib:not([hidden])){background:#0c0805}'
+    + 'html:has(#lib:not([hidden])),body:has(#lib:not([hidden])){'
+    + 'background:#0c0805!important;'
+    + '}'
     + 'body:has(#lib:not([hidden]))::after{'
-    + 'content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;'
-    + 'background:'
-    + 'linear-gradient(to bottom,rgba(8,6,4,.4) 0%,rgba(8,6,4,.25) 45%,rgba(8,6,4,.65) 100%),'
-    + 'url("library-cabinet-skin.jpg") center center / cover no-repeat fixed;'
+    + 'content:""!important;'
+    + 'position:fixed!important;'
+    + 'inset:0!important;'
+    + 'z-index:0!important;'
+    + 'pointer-events:none!important;'
     + 'border-radius:0!important;'
+    + 'opacity:1!important;'
+    + 'background:'
+    + 'linear-gradient(to bottom,rgba(8,6,4,.35),rgba(8,6,4,.2) 40%,rgba(8,6,4,.55)),'
+    + 'url("'+SKIN+'") center center / cover no-repeat fixed !important;'
+    + '}'
+    + 'body:has(#lib:not([hidden])) main,'
+    + 'body:has(#lib:not([hidden])) #lib,'
+    + 'body:has(#lib:not([hidden])) #topBar,'
+    + 'body:has(#lib:not([hidden])) nav{'
+    + 'position:relative;z-index:1;'
     + '}'
     + 'body:has(#lib:not([hidden])) main{'
-    + 'max-width:920px;'
-    + 'padding-left:clamp(8px,2vw,16px);'
-    + 'padding-right:clamp(8px,2vw,16px);'
+    + 'max-width:920px!important;'
+    + 'background:transparent!important;'
     + 'padding-top:calc(56px + env(safe-area-inset-top,0px));'
-    + 'background:transparent;'
     + '}'
     + '#lib{'
-    + 'position:relative;'
     + 'min-height:calc(100dvh - 100px);'
     + 'padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));'
-    + 'background:transparent;'
+    + 'background:transparent!important;'
     + '}'
-    /* عنوان و توضیح اضافه مخفی */
-    + '#lib .lib-head{display:none!important}'
-    /* قاب کوچک قفسه حذف — فقط دکمه + */
+    + '#lib .lib-head{display:none!important;height:0!important;margin:0!important;overflow:hidden!important}'
     + '#lib .cabinet-shell{'
-    + 'position:relative;'
-    + 'width:100%;'
-    + 'max-width:72px;'
-    + 'margin:8px auto 18px;'
-    + 'border:0;'
-    + 'border-radius:0;'
-    + 'background:transparent;'
-    + 'box-shadow:none;'
-    + 'overflow:visible;'
+    + 'width:56px;margin:10px auto 16px;border:0!important;border-radius:0!important;'
+    + 'background:transparent!important;box-shadow:none!important;overflow:visible!important;'
     + '}'
-    + '#lib .cabinet-skin{display:none!important}'
-    + '#lib .cabinet-shell:before{display:none!important}'
+    + '#lib .cabinet-skin,#lib .cabinet-shell:before{display:none!important}'
     + '#lib .cabinet-add{'
     + 'position:relative;left:auto;top:auto;transform:none;'
-    + 'display:grid;place-items:center;margin:0 auto;'
-    + 'width:52px;height:52px;padding:0;'
+    + 'display:grid;place-items:center;width:52px;height:52px;margin:0 auto;padding:0;'
     + 'border-radius:50%;border:1px solid #e8c98f;color:#fff0c9;'
     + 'background:linear-gradient(145deg,#8a6136,#432615);'
-    + 'box-shadow:0 3px 12px rgba(0,0,0,.72),inset 0 1px 3px rgba(255,235,194,.42);'
-    + 'font:400 30px/1 Georgia,serif;'
-    + 'text-shadow:0 1px 2px #241309;cursor:pointer;'
+    + 'box-shadow:0 3px 12px rgba(0,0,0,.7);font:400 30px/1 Georgia,serif;cursor:pointer;'
     + '}'
-    + '#lib .cabinet-add:active{transform:scale(.94)}'
-    + '#lib .bookGrid{scroll-margin-top:76px}'
     + '#lib .bookCard{'
-    + 'background:linear-gradient(160deg,rgba(20,16,30,.82) 0%,rgba(12,10,22,.88) 100%);'
+    + 'background:linear-gradient(160deg,rgba(20,16,30,.85),rgba(12,10,22,.9))!important;'
     + 'backdrop-filter:blur(8px);'
-    + 'border-color:rgba(176,141,69,.3);'
-    + 'border-radius:14px;'
+    + 'border-color:rgba(176,141,69,.3)!important;'
     + '}'
-    + '@media(max-width:680px){'
-    + 'body:has(#lib:not([hidden]))::after{background-attachment:scroll}'
-    + '}'
+    + '@media(max-width:680px){body:has(#lib:not([hidden]))::after{background-attachment:scroll!important}}'
     + '</style>\n';
 
-  var CABINET = ''
-    + '<div class="cabinet-shell" aria-label="افزودن به کتابخانه">'
-    + '<button class="cabinet-add" type="button" aria-label="افزودن کتاب" title="افزودن کتاب" '
-    + 'onclick="document.getElementById(\'bookGrid\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">+</button>'
-    + '</div>';
+  var CABINET = '<div class="cabinet-shell"><button class="cabinet-add" type="button" aria-label="افزودن کتاب" '
+    + 'onclick="document.getElementById(\'bookGrid\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">+</button></div>';
 
   function patch(html) {
+    // neutralize original body::after so it cannot fight our library bg
+    html = html.replace(/body::after\{[^}]*\}/g, 'body::after{content:none}');
+    html = html.replace(/body:has\(#comics:not\(\[hidden\]\)\)::after\{[^}]*\}/g, 'body:has(#comics:not([hidden]))::after{content:none}');
     if (html.indexOf('cabinet-css') === -1) {
       html = html.replace('</head>', CSS + '</head>');
     }
@@ -89,7 +81,7 @@
     return html;
   }
 
-  fetch(BASE)
+  fetch(BASE + (BASE.indexOf('?') >= 0 ? '&' : '?') + 'v=3')
     .then(function (r) { return r.text(); })
     .then(function (html) {
       document.open();
