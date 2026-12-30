@@ -1,26 +1,23 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
-<head>
+<html lang="fa" dir="rtl"><head>
 <meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Inquisitors</title>
-<style>html,body{margin:0;background:#15142b;min-height:100%}</style>
+<style>html,body{margin:0;background:#15142b}</style>
 <script>
-(function () {
-  var BASE = 'https://cdn.jsdelivr.net/gh/sadratalae23rpg-engSadra1390/saino@b65bbddc6a639c0b5734a58fdc2d4ba4cc43e9aa/index.html';
-  fetch(BASE + '?v=6&t=' + Date.now(), { cache: 'no-store' })
-    .then(function (r) { return r.text(); })
-    .then(function (html) {
-      document.open();
-      document.write(html);
-      document.close();
-    })
-    .catch(function () {
-      location.replace(BASE);
-    });
+(function(){
+  var chunks=['chunk0.htmlpart','chunk1.htmlpart','chunk2.htmlpart','chunk3.htmlpart'];
+  var html='';
+  for (var i=0;i<chunks.length;i++){
+    var x=new XMLHttpRequest();
+    x.open('GET', chunks[i]+'?v=7', false);
+    x.send(null);
+    if (x.status>=200 && x.status<300) html+=x.responseText;
+    else { location.href='https://cdn.jsdelivr.net/gh/sadratalae23rpg-engSadra1390/saino@b65bbddc6a639c0b5734a58fdc2d4ba4cc43e9aa/index.html'; return; }
+  }
+  document.open();
+  document.write(html);
+  document.close();
 })();
 </script>
-</head>
-<body></body>
-</html>
+</head><body></body></html>
