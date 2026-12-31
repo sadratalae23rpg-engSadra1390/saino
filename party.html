@@ -8,7 +8,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-:root{--bg:#1a0a0c;--card:#2a0f14;--gold:#f2c14e;--ink:#fff3d6;--line:#5a2a30;--dm:#ffdf8a}
+:root{--bg:#1a0a0c;--card:#2a0f14;--gold:#f2c14e;--ink:#fff3d6;--line:#5a2a30}
 body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:15px/1.7 Vazirmatn,Tahoma,sans-serif;background:var(--bg)}
 a{color:var(--gold)}
 input,textarea,select,button{font:inherit;color:inherit}
@@ -32,7 +32,6 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
 #tokensLayer{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .token{position:absolute;width:48px;height:48px;border-radius:50%;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.7);pointer-events:auto;cursor:grab;transform:translate(-50%,-50%);overflow:visible;z-index:2}
 .token.mine{border-color:var(--gold)}
-.token.locked{opacity:.85}
 .token img,.token .av{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none}
 .token .label{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 11px/1.5 Vazirmatn,sans-serif;background:rgba(0,0,0,.75);color:#fff;padding:0 6px;border-radius:8px;pointer-events:none}
 #gridOverlay{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,0,0,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.45) 1px,transparent 1px);background-size:50px 50px}
@@ -40,13 +39,9 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
 #toolsBar button{flex:none;white-space:nowrap;padding:6px 12px;font-size:.82rem}
 #sidePanel{position:absolute;top:0;right:0;bottom:0;width:min(320px,90vw);background:rgba(20,8,10,.97);border-left:1px solid var(--line);z-index:30;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .2s}
 #sidePanel.open{transform:none}
-#sidePanel .sideHead{padding:12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
-#sidePanel .sideBody{flex:1;overflow:auto;padding:10px}
 #chatBox{display:flex;flex-direction:column;height:100%}
 #chatLog{flex:1;overflow:auto;padding:8px;font-size:.9rem}
-#chatLog .msg{margin:4px 0;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.06)}
 #chatForm{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}
-#chatForm input{flex:1;padding:8px;border-radius:10px;border:1px solid #a8762a;background:#2a0408}
 #tokenMenu{position:fixed;z-index:100;min-width:160px;background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 #tokenMenu button{display:block;width:100%;text-align:right;margin:2px 0;border-radius:8px}
 .emptyMap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:rgba(255,255,255,.45);pointer-events:none;padding:20px}
@@ -75,7 +70,8 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
       <label>داستان<textarea name="story" rows="4" maxlength="5000"></textarea></label>
       <label>ژانر<select name="genre"><option>فانتزی</option><option>تاریک</option><option>ترسناک</option><option>ماجراجویی</option><option>معمایی</option><option>طنز</option></select></label>
       <label>قوانین<textarea name="rules" rows="3" maxlength="3000"></textarea></label>
-      <label>سیستم<input name="system" maxlength="40" value="D&amp;D 5e"></label>
+      <label>سیستم<input name="system" maxlength="40" value="D&D 5e"></label>
+      <label style="display:none">کاور<input name="cover" type="file" accept="image/*" id="coverFile"></label>
       <p style="text-align:center"><button class="gold" type="submit">ساخت Party</button></p>
     </form>
   </section>
@@ -92,18 +88,19 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
 
 <div id="vtt" hidden>
   <div id="vttTop">
-    <button type="button" id="btnLeaveTable">✕</button>
+    <button type="button" id="btnBack">✕</button>
     <span class="title" id="vttTitle">میز بازی</span>
-    <button type="button" id="btnMembers">اعضا</button>
-    <button type="button" id="btnChat">چت</button>
+    <span id="memberCount"></span>
+    <button type="button" id="btnCopyInvite">دعوت</button>
+    <button type="button" id="burgerSide">☰</button>
   </div>
   <div id="mapViewport">
     <div id="mapStage">
-      <img id="mapImg" alt="">
+      <img id="mapImg" alt="" hidden>
       <div id="gridOverlay" hidden></div>
       <div id="tokensLayer"></div>
     </div>
-    <div class="emptyMap" id="emptyMap">نقشه هنوز گذاشته نشده.<br>DM از نوار پایین نقشه اضافه کند.</div>
+    <div class="emptyMap" id="emptyMap">نقشه هنوز گذاشته نشده.</div>
   </div>
   <div id="toolsBar">
     <button type="button" id="btnZoomIn">＋</button>
@@ -111,10 +108,24 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
     <button type="button" id="btnGrid">گرید</button>
     <button type="button" id="btnAddToken">مهره</button>
     <button type="button" id="btnMapUpload" hidden>نقشه</button>
+    <button type="button" id="btnChat">چت</button>
+    <button type="button" id="btnLeave">خروج</button>
+    <input type="file" id="mapFile" accept="image/*" hidden>
+    <input type="file" id="npcFile" accept="image/*" hidden>
   </div>
   <div id="sidePanel">
-    <div class="sideHead"><strong id="sideTitle">اعضا</strong><button type="button" id="btnCloseSide">بستن</button></div>
-    <div class="sideBody" id="sideBody"></div>
+    <div style="padding:12px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center">
+      <strong style="flex:1">اعضا</strong>
+      <button type="button" id="btnCloseSide">بستن</button>
+    </div>
+    <div id="memberList" style="padding:10px;overflow:auto;flex:1"></div>
+    <div id="chatBox" hidden style="display:none;flex-direction:column;flex:1;min-height:0">
+      <div id="chatLog" style="flex:1;overflow:auto;padding:8px"></div>
+      <form id="chatForm" style="display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)">
+        <input id="chatInput" maxlength="500" placeholder="پیام…" autocomplete="off" style="flex:1;padding:8px;border-radius:10px;border:1px solid #a8762a;background:#2a0408">
+        <button class="gold" type="submit">ارسال</button>
+      </form>
+    </div>
   </div>
 </div>
 
@@ -123,7 +134,7 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
   <button type="button" data-act="photo">تغییر عکس</button>
   <button type="button" data-act="del" class="danger">حذف</button>
 </div>
-<script src="./party-core.js?v=8"></script>
-<script type="module" src="./party-module.js?v=8"></script>
+<script src="./party-core.js?v=9"></script>
+<script type="module" src="./party-module.js?v=9"></script>
 </body>
 </html>
