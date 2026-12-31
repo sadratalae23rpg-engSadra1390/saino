@@ -30,18 +30,15 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
 #mapStage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 #mapImg{display:block;user-select:none;pointer-events:none;max-width:none}
 #tokensLayer{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-.token{position:absolute;width:48px;height:48px;border-radius:50%;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.7);pointer-events:auto;cursor:grab;transform:translate(-50%,-50%);overflow:visible;z-index:2}
+.token{position:absolute;width:48px;height:48px;border-radius:50%;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.7);pointer-events:auto;cursor:grab;transform:translate(-50%,-50%);overflow:hidden;z-index:2;background:#8a141b}
 .token.mine{border-color:var(--gold)}
-.token img,.token .av{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none}
+.token img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none}
 .token .label{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 11px/1.5 Vazirmatn,sans-serif;background:rgba(0,0,0,.75);color:#fff;padding:0 6px;border-radius:8px;pointer-events:none}
 #gridOverlay{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,0,0,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.45) 1px,transparent 1px);background-size:50px 50px}
 #toolsBar{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));background:rgba(20,8,10,.95);border-top:1px solid var(--line)}
 #toolsBar button{flex:none;white-space:nowrap;padding:6px 12px;font-size:.82rem}
 #sidePanel{position:absolute;top:0;right:0;bottom:0;width:min(320px,90vw);background:rgba(20,8,10,.97);border-left:1px solid var(--line);z-index:30;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .2s}
 #sidePanel.open{transform:none}
-#chatBox{display:flex;flex-direction:column;height:100%}
-#chatLog{flex:1;overflow:auto;padding:8px;font-size:.9rem}
-#chatForm{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}
 #tokenMenu{position:fixed;z-index:100;min-width:160px;background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 #tokenMenu button{display:block;width:100%;text-align:right;margin:2px 0;border-radius:8px}
 .emptyMap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:rgba(255,255,255,.45);pointer-events:none;padding:20px}
@@ -71,7 +68,6 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
       <label>ژانر<select name="genre"><option>فانتزی</option><option>تاریک</option><option>ترسناک</option><option>ماجراجویی</option><option>معمایی</option><option>طنز</option></select></label>
       <label>قوانین<textarea name="rules" rows="3" maxlength="3000"></textarea></label>
       <label>سیستم<input name="system" maxlength="40" value="D&D 5e"></label>
-      <label style="display:none">کاور<input name="cover" type="file" accept="image/*" id="coverFile"></label>
       <p style="text-align:center"><button class="gold" type="submit">ساخت Party</button></p>
     </form>
   </section>
@@ -134,7 +130,7 @@ form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:1
   <button type="button" data-act="photo">تغییر عکس</button>
   <button type="button" data-act="del" class="danger">حذف</button>
 </div>
-<script src="./party-core.js?v=9"></script>
-<script type="module" src="./party-module.js?v=9"></script>
+<script src="./party-core.js?v=11"></script>
+<script type="module" src="./party-module.js?v=11"></script>
 </body>
 </html>
