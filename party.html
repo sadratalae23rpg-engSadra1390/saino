@@ -2,144 +2,151 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Party | Inquisitors</title>
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-:root{--bg:#1a0a0c;--card:#2a0f14;--gold:#f2c14e;--ink:#fff3d6;--line:#5a2a30;--dm:#ffdf8a}
-body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:15px/1.7 Vazirmatn,Tahoma,sans-serif;background:var(--bg)}
-a{color:var(--gold)}
-input,textarea,select,button{font:inherit;color:inherit}
-button,.pill{cursor:pointer;border:1px solid var(--gold);background:rgba(30,3,6,.7);color:var(--gold);border-radius:99px;padding:7px 16px;font-weight:700}
-.gold{background:linear-gradient(180deg,#ffe7a3,#e5ab38);color:#3b0509;border-color:var(--gold)}
-.danger{border-color:#ff7b7b;color:#ffb0b0}
-#lobbyWrap{max-width:560px;margin:auto;padding:16px}
-#lobbyWrap h1,#lobbyWrap h2,#lobbyWrap h3{font-family:Lalezar,sans-serif;font-weight:400;color:var(--gold);text-align:center;margin:14px 0 6px}
-#msg{text-align:center;min-height:1.6em;opacity:.9}
-.row{display:flex;align-items:center;gap:8px;margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(30,3,6,.55)}
-.row b{flex:1;min-width:0;overflow-wrap:anywhere}
-form label{display:block;margin:6px 0}
-form input,form textarea,form select{width:100%;padding:9px 12px;border-radius:12px;border:1px solid #a8762a;background:#2a0408;color:var(--ink)}
-#vtt{position:fixed;inset:0;display:flex;flex-direction:column;background:#0d0608;z-index:5}
-#vttTop{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:rgba(20,8,10,.95);border-bottom:1px solid var(--line);z-index:20}
-#vttTop .title{flex:1;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--gold)}
-#vttBody{flex:1;display:flex;min-height:0;position:relative}
-#mapViewport{flex:1;position:relative;overflow:hidden;touch-action:none;background:#111;cursor:grab}
-#mapViewport.panning{cursor:grabbing}
-#mapStage{position:absolute;transform-origin:0 0;will-change:transform}
-#mapImg{display:block;max-width:none;user-select:none;pointer-events:none}
-#gridOverlay{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(242,193,78,.25) 1px,transparent 1px),linear-gradient(to bottom,rgba(242,193,78,.25) 1px,transparent 1px);background-size:50px 50px}
-.token{position:absolute;width:56px;height:56px;border-radius:50%;border:3px solid var(--gold);background:#222 center/cover no-repeat;box-shadow:0 4px 12px rgba(0,0,0,.5);transform:translate(-50%,-50%);cursor:grab;z-index:10;user-select:none;touch-action:none}
-.token.locked{border-color:#888;opacity:.85;cursor:default}
-.token.mine{border-color:#7dffb3;box-shadow:0 0 0 2px rgba(125,255,179,.35),0 4px 12px rgba(0,0,0,.5)}
-.token .label{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.72rem;font-weight:700;background:rgba(0,0,0,.75);padding:1px 7px;border-radius:6px;pointer-events:none}
-#sidePanel{width:280px;max-width:85vw;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:15;transition:transform .25s}
-#sidePanel .sideHead{padding:12px;border-bottom:1px solid var(--line);font-weight:700;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
-#sidePanel .sideBody{flex:1;overflow:auto;padding:10px}
-.member{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;margin-bottom:6px;background:rgba(0,0,0,.2)}
-.member img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#333}
-.member .info{flex:1;min-width:0}
-.member .info b{display:block;font-size:.92rem}
-.member .role{font-size:.75rem;opacity:.75}
-#toolsBar{flex:0 0 auto;display:flex;gap:6px;padding:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));background:rgba(20,8,10,.95);border-top:1px solid var(--line);overflow-x:auto;z-index:20}
-#toolsBar button,#toolsBar label.pill{flex:0 0 auto;white-space:nowrap;font-size:.82rem;padding:8px 12px}
-#chatBox{position:absolute;bottom:70px;left:10px;right:10px;max-width:420px;margin:auto;max-height:40vh;display:flex;flex-direction:column;background:rgba(20,8,10,.92);border:1px solid var(--line);border-radius:14px;z-index:25;overflow:hidden}
-#chatLog{flex:1;overflow:auto;padding:10px;font-size:.88rem}
-#chatLog div{margin-bottom:6px}
-#chatLog b{color:var(--gold)}
-#chatForm{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}
-#chatForm input{flex:1;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#1a0a0c}
-@media(max-width:720px){#sidePanel{position:absolute;top:0;bottom:0;right:0;transform:translateX(105%);box-shadow:-8px 0 24px rgba(0,0,0,.4)}#sidePanel.open{transform:translateX(0)}}
-#tokenMenu{position:fixed;z-index:40;display:flex;flex-direction:column;gap:6px;padding:8px;background:rgba(20,8,10,.96);border:1px solid var(--gold);border-radius:14px;min-width:140px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-#tokenMenu[hidden]{display:none!important}
-#tokenMenu button{width:100%;text-align:center}
-#burgerSide{display:none}@media(max-width:720px){#burgerSide{display:inline-flex}}
-.emptyMap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:rgba(255,255,255,.5);pointer-events:none;padding:20px}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;700&display=swap">
+<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;color:#fff3d6;font:15px/1.9 Vazirmatn,Tahoma,sans-serif;background:#3b0509}body::before{content:'';position:fixed;inset:0 0 -30vh;z-index:-1;background:radial-gradient(ellipse 90% 40% at 50% 0,rgba(255,196,64,.5),transparent 70%),linear-gradient(165deg,#7a0f16,#3b0509 55%,#8a1a10)}main{max-width:560px;margin:auto;padding:16px}a{color:#ffdf8a}h1,h2,h3{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;color:#ffdf8a;margin:16px 0 6px;text-align:center}
+input,textarea,select{width:100%;margin:4px 0 10px;padding:9px 12px;border-radius:12px;border:1px solid #a8762a;background:#2a0408;color:#fff3d6;font:inherit}button,.pill{display:inline-block;padding:6px 18px;border-radius:99px;border:1px solid #f2c14e;background:rgba(30,3,6,.6);color:#ffe7a3;font:700 .85rem/1.8 Vazirmatn,Tahoma,sans-serif;text-decoration:none}.gold{background:linear-gradient(180deg,#ffe7a3,#e5ab38);color:#3b0509}.row{display:flex;align-items:center;gap:8px;margin:8px 0;padding:10px 12px;border:1px solid #a8762a;border-radius:14px;background:rgba(30,3,6,.6)}.row b{flex:1;min-width:0;overflow-wrap:anywhere}.cover{display:block;width:100%;border-radius:16px;border:2px solid #f2c14e}.long{white-space:pre-wrap;overflow-wrap:anywhere}.meta{text-align:center;opacity:.8}.danger{display:block;margin:28px auto 0;border-color:#ff7b7b}#msg{text-align:center;min-height:1.9em}.wide{display:block;margin:12px auto;padding:10px 26px;font-size:1rem}.table{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#170205}
+.bar{display:flex;gap:6px;overflow-x:auto;padding:8px;flex:none}.bar>*{flex:none;margin:0;padding:4px 12px;white-space:nowrap}.note{flex:none;padding:0 10px;text-align:center;font-size:.8rem;max-height:3.8em;overflow:auto}
+.view{flex:1;position:relative;overflow:hidden;touch-action:none;direction:ltr;cursor:grab}.stage{position:absolute;left:0;top:0;transform-origin:0 0}.stage>img{display:block;user-select:none;pointer-events:none}.grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,0,0,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.55) 2px,transparent 2px)}
+.token{position:absolute;border-radius:50%;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.7)}.token.mine{border-color:#f2c14e}.token img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none}.token span{position:absolute;top:100%;left:50%;translate:-50% 0;white-space:nowrap;font:700 12px/1.6 Vazirmatn,sans-serif;background:rgba(0,0,0,.75);color:#fff;padding:0 6px;border-radius:8px}.veil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.token{z-index:2}.bar>.on{background:linear-gradient(180deg,#ffe7a3,#e5ab38);color:#3b0509}</style>
 </head>
-<body>
-<div id="lobbyWrap">
+<body><main>
 <a href="./#lobby">→ برگشت به لابی</a>
 <h1>Party</h1>
-<p id="msg" role="status">در حال اتصال…</p>
-<section id="home" hidden>
-<p style="text-align:center"><a class="pill gold" href="#create">+ ساخت Party</a> <a class="pill" href="#join">ورود با کد</a></p>
-<h3 id="homeTitle"></h3><div id="mine"></div>
-<h3>دعوت‌نامه‌ها</h3><div id="invites"></div>
-</section>
-<section id="create" hidden>
-<a href="#">→ Partyهای من</a>
-<form id="createForm">
-<label>نام Party<input name="name" required maxlength="50"></label>
-<label>توضیح کوتاه<input name="desc" maxlength="200"></label>
-<label>رمز Party (حداقل ۶ حرف)<input name="pass" type="password" required minlength="6" autocomplete="new-password"></label>
-<label>نام کمپین<input name="campaign" maxlength="80"></label>
-<label>تصویر کاور<input name="cover" type="file" accept="image/*"></label>
-<label>عنوان داستان<input name="title" maxlength="80"></label>
-<label>داستان و Lore<textarea name="story" rows="4" maxlength="5000"></textarea></label>
-<label>ژانر<select name="genre"><option>فانتزی</option><option>تاریک</option><option>ترسناک</option><option>ماجراجویی</option><option>معمایی</option><option>طنز</option></select></label>
-<label>قوانین و توضیحات DM<textarea name="rules" rows="3" maxlength="3000"></textarea></label>
-<label>سیستم بازی<input name="system" maxlength="40" value="D&D 5e"></label>
-<p style="text-align:center"><button class="gold">ساخت Party</button></p>
-</form>
-</section>
-<section id="join" hidden>
-<a href="#">→ Partyهای من</a>
-<form id="joinForm">
-<label>کد Party<input name="code" required maxlength="6" dir="ltr"></label>
-<label>رمز Party<input name="pass" type="password" required></label>
-<p style="text-align:center"><button class="gold">ورود</button></p>
-</form>
-</section>
-</div>
-<div id="vtt" hidden>
-  <div id="vttTop">
-    <button type="button" id="btnBack">←</button>
-    <span class="title" id="vttTitle">Party</span>
-    <button type="button" id="burgerSide">اعضا</button>
-    <button type="button" id="btnLeave" class="danger" style="font-size:.8rem;padding:6px 10px">خروج</button>
-  </div>
-  <div id="vttBody">
-    <div id="sidePanel">
-      <div class="sideHead">اعضا <span id="memberCount"></span></div>
-      <div class="sideBody" id="memberList"></div>
-      <div style="padding:10px;border-top:1px solid var(--line)">
-        <button type="button" id="btnCopyInvite" style="width:100%">کپی لینک دعوت</button>
-      </div>
-    </div>
-    <div id="mapViewport">
-      <div id="mapStage">
-        <img id="mapImg" alt="نقشه" hidden>
-        <div id="gridOverlay" hidden></div>
-        <div id="tokensLayer"></div>
-      </div>
-      <div class="emptyMap" id="emptyMap">هنوز نقشه‌ای بارگذاری نشده.<br>DM می‌تواند از نوار پایین نقشه اضافه کند.</div>
-      <div id="chatBox" hidden>
-        <div id="chatLog"></div>
-        <form id="chatForm"><input id="chatInput" maxlength="500" placeholder="پیام…" autocomplete="off"><button class="gold" type="submit">ارسال</button></form>
-      </div>
-    </div>
-  </div>
-  <div id="toolsBar">
-    <button type="button" id="btnZoomIn">＋</button>
-    <button type="button" id="btnZoomOut">－</button>
-    <button type="button" id="btnGrid">گرید</button>
-    <button type="button" id="btnChat">چت</button>
-    <button type="button" id="btnAddToken" hidden>+ مهره</button>
-    <label id="btnMapUpload" class="pill gold" style="display:none;align-items:center;cursor:pointer">نقشه
-      <input type="file" id="mapFile" accept="image/*" hidden>
-    </label>
-    <input type="file" id="npcFile" accept="image/*" hidden>
-    <div id="tokenMenu" hidden>
-      <button type="button" data-act="rename">تغییر نام</button>
-      <button type="button" data-act="photo">تغییر عکس</button>
-      <button type="button" data-act="del" class="danger">حذف</button>
-    </div>
-  </div>
-</div>
-<script src="./party-core.js?v=4"></script>
-<script type="module" src="./party-module.js?v=4"></script>
-</body>
-</html>
+<p id="msg" role="status">در حال اتصال… (فیلترشکن رو روشن کن)</p>
+<section id="home" hidden><p style="text-align:center"><a class="pill gold" href="#create">+ ساخت Party</a> <a class="pill" href="#join">ورود با کد</a></p><h3 id="homeTitle"></h3><div id="mine"></div><h3>دعوت‌نامه‌ها</h3><div id="invites"></div></section>
+<section id="create" hidden><a href="#">→ Partyهای من</a><form id="createForm"><label>نام Party<input name="name" required maxlength="50"></label><label>توضیح کوتاه<input name="desc" maxlength="200"></label><label>رمز Party (حداقل ۶ حرف)<input name="pass" type="password" required minlength="6" autocomplete="new-password"></label><label>نام کمپین<input name="campaign" maxlength="80"></label><label>تصویر کاور<input name="cover" type="file" accept="image/*"></label><label>عنوان داستان<input name="title" maxlength="80"></label><label>داستان و Lore<textarea name="story" rows="5" maxlength="5000"></textarea></label><label>ژانر<select name="genre"><option>فانتزی</option><option>تاریک</option><option>ترسناک</option><option>ماجراجویی</option><option>معمایی</option><option>طنز</option></select></label><label>قوانین و توضیحات DM<textarea name="rules" rows="3" maxlength="3000"></textarea></label><label>سیستم بازی<input name="system" maxlength="40" value="D&amp;D 5e"></label><p style="text-align:center"><button class="gold">ساخت Party</button></p></form></section>
+<section id="join" hidden><a href="#">→ Partyهای من</a><form id="joinForm"><label>کد Party<input name="code" required maxlength="6" dir="ltr"></label><label>رمز Party<input name="pass" type="password" required></label><p style="text-align:center"><button class="gold">ورود</button></p></form></section>
+<section id="room" hidden></section>
+</main>
+<script>
+const $=(id)=>document.getElementById(id),el=(t,x,c)=>{const n=document.createElement(t);if(x)n.textContent=x;if(c)n.className=c;return n};
+let user=null,stops=[];
+const say=(t)=>{$('msg').textContent=t};
+const btn=(text,act,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=async()=>{b.disabled=true;try{await act(b)}catch(e){console.error(e);say('انجام نشد. اینترنت، VPN یا دسترسی رو چک کن.')}b.disabled=false};return b};
+const show=(id)=>['home','create','join','room'].forEach(v=>$(v).hidden=v!==id);
+const rows=(box,list,empty,draw)=>{box.replaceChildren(...(list.length?list.map(draw):[el('p',empty)]))};
+function route(){stops.forEach(s=>s());stops=[];say('');const h=location.hash.slice(1);
+if(!user){show('');return say('اول از سایت وارد حساب شو.')}
+if(h==='create')return show('create');if(h==='join')return show('join');
+if(h.startsWith('p='))return room(h.slice(2));
+show('home');const friend=h.startsWith('invite=')?h.slice(7):'';$('homeTitle').textContent=friend?'دوستت رو به کدوم Party دعوت کنم؟':'Partyهای من';
+stops.push(api.watchParties(l=>rows($('mine'),l,'هنوز عضو Partyای نیستی.',p=>{const d=el('div','', 'row');d.append(el('b',p.name),friend?btn('دعوت',async b=>{await api.invite(p.id,friend,p.name);b.textContent='فرستاده شد ✓'}):btn('ورود',()=>{location.hash='p='+p.id}));return d})));
+stops.push(api.watchInvites(l=>rows($('invites'),friend?[]:l,friend?'':'دعوتی نداری.',i=>{const d=el('div','','row');d.append(el('b',i.name+' — از '+i.from),btn('قبول',async()=>{await api.accept(i.id);location.hash='p='+i.id}),btn('رد',()=>api.decline(i.id)));return d})))}
+function room(id){show('room');const box=$('room');box.replaceChildren(el('p','در حال ورود…'));let friends=[];
+let party=null;const draw=()=>{const p=party;if(!p)return box.replaceChildren(el('p','به این Party دسترسی نداری یا حذف شده.'));
+const dm=p.dm===user.uid,out=[];if(table)table.party=p;if(p.cover){const i=el('img','','cover');i.src=p.cover;i.alt='';out.push(i)}
+out.push(el('h2',p.name),el('p',[p.campaign,p.genre,p.system].filter(Boolean).join(' • '),'meta'),el('p',p.desc));
+const go=btn('🗺️ ورود به میز بازی',()=>openTable(id,p),'gold wide');out.push(go);
+const code=el('div','','row');code.append(el('b','کد: '+id),btn('کپی دعوت',async b=>{await navigator.clipboard.writeText(location.href.split('#')[0]+'#join\nکد Party: '+id);b.textContent='کپی شد ✓'}));out.push(code);
+out.push(el('h3','اعضا ('+p.members.length+' از ۵)'));p.members.forEach(u=>{const d=el('div','','row');d.append(el('b',p.names[u]||'بازیکن'),el('span',u===p.dm?'👑 DM':'بازیکن'));out.push(d)});
+if(p.members.length<5){out.push(el('h3','دعوت دوستان'));const free=friends.filter(f=>!p.members.includes(f.id));if(!free.length)out.push(el('p','دوستِ دیگه‌ای برای دعوت نیست.'));free.forEach(f=>{const d=el('div','','row');d.append(el('b',f.name),btn('دعوت',async b=>{await api.invite(id,f.id,p.name);b.textContent='فرستاده شد ✓'}));out.push(d)})}
+[['داستان: '+(p.title||''),p.story],['قوانین و توضیحات DM',p.rules]].forEach(([t,x])=>{if(x)out.push(el('h3',t),el('p',x,'long'))});
+out.push(btn(dm?'حذف Party':'خروج از Party',async b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='مطمئنی؟ دوباره بزن';return}await(dm?api.remove(id):api.leave(id));location.hash=''},'danger'));
+box.replaceChildren(...out)};
+stops.push(api.watchParty(id,p=>{party=p;draw()}),api.watchFriends(l=>{friends=l;if(party)draw()}))}
+
+let table=null;
+const closeTable=()=>{if(!table)return;table.stops.forEach(f=>f());table.box.remove();table=null};
+addEventListener('hashchange',closeTable);
+const pic=async(file,max,limit,square)=>{const img=new Image();img.src=URL.createObjectURL(file);await img.decode();let w=Math.min(max,img.width),q=.8,out='';
+do{const c=document.createElement('canvas');if(square){c.width=c.height=128;const s=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,128,128)}else{c.width=w;c.height=w*img.height/img.width;c.getContext('2d').drawImage(img,0,0,c.width,c.height)}
+out=c.toDataURL('image/jpeg',q);q-=.1;if(q<.45){q=.7;w*=.8}}while(out.length>limit);return out};
+function openTable(pid,party){closeTable();const dm=party.dm===user.uid;
+const box=el('div','','table'),bar=el('div','','bar'),view=el('div','','view'),stage=el('div','','stage'),img=el('img'),grid=el('div','','grid'),note=el('div','','note');
+img.alt='';img.draggable=false;const veil=el('canvas','','veil');stage.append(img,grid,veil);if(!dm)stage.style.visibility='hidden';view.append(stage);box.append(bar,note,view);document.body.append(box);
+let z=1,px=0,py=0,map={},tokens=[],drag=null;const pts=new Map(),nodes=new Map();table={box,stops:[]};
+// fog of war: the DM paints what the party has discovered, on a grid that is 32 squares wide
+let fog=null,brush='',stroke=null,last=0;const N=32;
+const side=()=>img.naturalWidth/N;
+const drawFog=()=>{if(!fog||!img.naturalWidth)return;const W=img.naturalWidth,H=img.naturalHeight,c=side();
+if(veil.width!==W||veil.height!==H){veil.width=W;veil.height=H}const g=veil.getContext('2d');g.clearRect(0,0,W,H);if(!dm)stage.style.visibility='';if(!fog.on)return;
+g.fillStyle=dm?'rgba(8,1,3,.6)':'#0b0103';const seen=new Set(fog.seen);for(let r=0;r*c<H;r++)for(let x=0;x<N;x++)if(!seen.has(r*N+x))g.fillRect(x*c-.5,r*c-.5,c+1,c+1)};
+const keep=()=>api.saveFog(pid,{on:fog.on,seen:fog.seen}).catch(x=>{console.error(x);note.textContent='مه ذخیره نشد. قانون‌های Firebase رو چک کن.'});
+const dab=(e)=>{const r=stage.getBoundingClientRect(),c=side(),x=(e.clientX-r.left)/r.width*img.naturalWidth/c,y=(e.clientY-r.top)/r.height*img.naturalHeight/c,seen=new Set(fog.seen);
+for(let i=Math.floor(x-1.5);i<=x+1.5;i++)for(let j=Math.floor(y-1.5);j<=y+1.5;j++){if(i<0||i>=N||j<0||j*c>=img.naturalHeight||Math.hypot(i+.5-x,j+.5-y)>1.6)continue;brush==='show'?seen.add(j*N+i):seen.delete(j*N+i)}
+fog.seen=[...seen];drawFog();if(Date.now()-last>700){last=Date.now();keep()}};
+const paint=()=>{stage.style.transform=`translate(${px}px,${py}px) scale(${z})`};
+const fit=()=>{if(!img.naturalWidth)return;z=Math.min(view.clientWidth/img.naturalWidth,view.clientHeight/img.naturalHeight);px=(view.clientWidth-img.naturalWidth*z)/2;py=(view.clientHeight-img.naturalHeight*z)/2;paint()};
+const zoom=(k,cx=view.clientWidth/2,cy=view.clientHeight/2)=>{const n=Math.min(6,Math.max(.15,z*k));px=cx-(cx-px)*n/z;py=cy-(cy-py)*n/z;z=n;paint()};
+const place=()=>{const W=img.naturalWidth,H=img.naturalHeight,c=map.cell||50;stage.style.width=W+'px';stage.style.height=H+'px';grid.style.backgroundSize=`${c}px ${c}px`;grid.hidden=!map.grid;
+const live=tokens.filter(t=>party.members.includes(t.id));for(const[id,n]of nodes)if(!live.some(t=>t.id===id)){n.remove();nodes.delete(id)}
+for(const t of live){let n=nodes.get(t.id);if(!n){n=el('div','','token');n.append(el('img'),el('span'));n.dataset.id=t.id;stage.append(n);nodes.set(t.id,n)}
+n.firstChild.src=t.img||'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#8a141b"/><text x="32" y="44" font-size="32" text-anchor="middle">🎲</text></svg>');
+n.lastChild.textContent=t.name;n.classList.toggle('mine',t.id===user.uid||dm);if(drag?.id!==t.id){n.style.width=n.style.height=c+'px';n.style.left=t.x*W-c/2+'px';n.style.top=t.y*H-c/2+'px'}}};
+img.onload=()=>{place();fit();drawFog()};
+// one finger moves a token or the map, two fingers zoom
+view.onpointerdown=(e)=>{view.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const n=e.target.closest('.token');
+if(pts.size>1){stroke=null}else if(brush&&fog?.on&&img.naturalWidth){stroke=e.pointerId;dab(e)}else if(pts.size===1&&n?.classList.contains('mine'))drag={id:n.dataset.id,n,sent:0,p:e.pointerId}};
+view.onpointermove=(e)=>{const last=pts.get(e.pointerId);if(!last)return;const now={x:e.clientX,y:e.clientY};
+if(pts.size===2){const other=[...pts].find(([k])=>k!==e.pointerId)[1],r=view.getBoundingClientRect();zoom(Math.hypot(now.x-other.x,now.y-other.y)/(Math.hypot(last.x-other.x,last.y-other.y)||1),(now.x+other.x)/2-r.left,(now.y+other.y)/2-r.top)}
+else if(stroke===e.pointerId){dab(e)}
+else if(drag){const r=stage.getBoundingClientRect(),c=map.cell||50;drag.x=Math.min(1,Math.max(0,(now.x-r.left)/r.width));drag.y=Math.min(1,Math.max(0,(now.y-r.top)/r.height));drag.n.style.left=drag.x*img.naturalWidth-c/2+'px';drag.n.style.top=drag.y*img.naturalHeight-c/2+'px';
+if(Date.now()-drag.sent>500){drag.sent=Date.now();api.moveToken(pid,drag.id,drag.x,drag.y).catch(console.error)}}
+else{px+=now.x-last.x;py+=now.y-last.y;paint()}pts.set(e.pointerId,now)};
+view.onpointerup=view.onpointercancel=(e)=>{pts.delete(e.pointerId);if(stroke===e.pointerId){stroke=null;keep()}if(drag?.p===e.pointerId){const d=drag;drag=null;if(d.x!==undefined)api.moveToken(pid,d.id,d.x,d.y).catch(x=>{console.error(x);note.textContent='جابه‌جایی ذخیره نشد.'})}};
+view.onwheel=(e)=>{e.preventDefault();const r=view.getBoundingClientRect();zoom(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top)};
+const tool=(t,a,title)=>{const b=btn(t,a);b.title=title||t;return b};
+const file=(label,use)=>{const l=el('label',label,'pill'),i=el('input');i.type='file';i.accept='image/*';i.hidden=true;i.onchange=async()=>{if(!i.files[0])return;note.textContent='دارم آماده می‌کنم…';try{await use(i.files[0]);note.textContent=''}catch(x){console.error(x);note.textContent='ذخیره نشد. قانون‌های Firebase رو چک کن.'}i.value=''};l.append(i);return l};
+bar.append(tool('✕',closeTable,'بستن'),tool('＋',()=>zoom(1.3),'بزرگ‌تر'),tool('－',()=>zoom(.77),'کوچک‌تر'),tool('⤢',fit,'کل نقشه'));
+bar.append(file('عکس مهره‌ام',async f=>{const t=tokens.find(x=>x.id===user.uid);await api.setToken(pid,{x:t?.x??.5,y:t?.y??.5,img:await pic(f,128,90000,true)})}),
+tool('مهره‌ام',async()=>{if(!tokens.some(x=>x.id===user.uid))await api.setToken(pid,{x:.5,y:.5})},'گذاشتن مهره'));
+if(dm){bar.append(file('نقشه‌ی تازه',async f=>{const data=await pic(f,1400,900000);const title=prompt('اسم نقشه',map.title||'')||'';const desc=prompt('توضیح نقشه (اختیاری)',map.note||'')||'';if(fog){fog.seen=[];await keep()}await api.saveMap(pid,{...map,img:data,title:title.slice(0,80),note:desc.slice(0,500),grid:map.grid??true,cell:map.cell||50})}),
+tool('خط‌کشی',()=>map.img&&api.saveMap(pid,{...map,grid:!map.grid})),
+tool('خانه −',()=>map.img&&api.saveMap(pid,{...map,cell:Math.max(24,(map.cell||50)-6)})),tool('خانه ＋',()=>map.img&&api.saveMap(pid,{...map,cell:Math.min(160,(map.cell||50)+6)})))}
+if(dm){const set=(mode)=>{brush=brush===mode?'':mode;show.classList.toggle('on',brush==='show');hide.classList.toggle('on',brush==='hide')};
+const power=tool('مه: خاموش',()=>{if(!map.img||!fog)return;fog.on=!fog.on;drawFog();label();if(!fog.on)set('');return keep()});
+const label=()=>{power.textContent=fog?.on?'مه: روشن':'مه: خاموش';show.hidden=hide.hidden=all.hidden=!fog?.on};
+const show=tool('🔦 کشف',()=>set('show')),hide=tool('🌑 بپوشون',()=>set('hide')),all=tool('همه تاریک',()=>{fog.seen=[];drawFog();return keep()});
+bar.firstChild.after(power,show,hide,all);show.hidden=hide.hidden=all.hidden=true;table.label=label}
+table.stops.push(api.watchFog(pid,f=>{if(stroke!==null)return;fog={on:!!f?.on,seen:f?.seen||[]};drawFog();table?.label?.()}),api.watchMap(pid,m=>{map=m||{};note.textContent=map.img?[map.title,map.note].filter(Boolean).join(' — '):(dm?'با «نقشه‌ی تازه» یه نقشه بذار.':'منتظر نقشه‌ی DM…');if(map.img&&img.getAttribute('src')!==map.img)img.src=map.img;else place()}),
+api.watchTokens(pid,l=>{tokens=l;if(img.naturalWidth)place()}))}
+const shrink=async(file)=>{if(!file)return'';const img=new Image();img.src=URL.createObjectURL(file);await img.decode();const k=Math.min(1,640/img.width),c=document.createElement('canvas');c.width=img.width*k;c.height=Math.min(img.height*k,480);c.getContext('2d').drawImage(img,0,0,img.width*k,img.height*k);return c.toDataURL('image/jpeg',.7)};
+$('createForm').onsubmit=async(e)=>{e.preventDefault();const f=e.target,go=f.querySelector('button');go.disabled=true;say('در حال ساخت…');
+try{const d=Object.fromEntries(['name','desc','campaign','title','story','genre','rules','system'].map(k=>[k,f.elements[k].value.trim()]));d.cover=await shrink(f.elements.cover.files[0]);const id=await api.create(d,f.elements.pass.value);f.reset();location.hash='p='+id}
+catch(x){console.error(x);say('ساخته نشد. قانون‌های Firebase و اینترنت رو چک کن.')}go.disabled=false};
+$('joinForm').onsubmit=async(e)=>{e.preventDefault();const f=e.target,code=f.elements.code.value.trim().toUpperCase();say('در حال بررسی…');
+try{await api.join(code,f.elements.pass.value);f.reset();location.hash='p='+code}catch(x){console.error(x);say('کد یا رمز اشتباهه، یا Party پره.')}};
+addEventListener('hashchange',route);
+</script>
+<script type="module">import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import { getFirestore, doc, collection, query, where, getDoc, setDoc, updateDoc, deleteDoc, writeBatch, onSnapshot, arrayUnion, arrayRemove, deleteField } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+const firebaseConfig = {
+  apiKey: 'AIzaSyD9P8wTN9bv6fEG0ob2mgvuNF_FvJ-x3BI',
+  authDomain: 'inquisitors.firebaseapp.com',
+  projectId: 'inquisitors',
+  storageBucket: 'inquisitors.firebasestorage.app',
+  messagingSenderId: '538967926219',
+  appId: '1:538967926219:web:020ab9808936f92ec6024e',
+  measurementId: 'G-Q291Q997JB'
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const me=()=>auth.currentUser.uid,party=(id)=>doc(db,'parties',id);
+const myName=async()=>((await getDoc(doc(db,'players',me()))).data()?.name)||'بازیکن';
+const hash=async(t)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const list=(ref,cb)=>onSnapshot(ref,s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{console.error(e);say('خونده نشد. اینترنت یا VPN رو چک کن.')});
+const enter=async(id,extra)=>{const name=await myName();const b=writeBatch(db);extra?.(b);b.update(party(id),{members:arrayUnion(me()),['names.'+me()]:name});await b.commit()};
+window.api={
+watchFog:(id,cb)=>onSnapshot(doc(db,'parties',id,'board','fog'),s=>cb(s.data()),e=>{console.error(e);say('مه خونده نشد.')}),
+saveFog:(id,f)=>setDoc(doc(db,'parties',id,'board','fog'),f),
+watchMap:(id,cb)=>onSnapshot(doc(db,'parties',id,'board','map'),s=>cb(s.data()),e=>{console.error(e);say('نقشه خونده نشد.')}),
+saveMap:(id,m)=>setDoc(doc(db,'parties',id,'board','map'),m),
+watchTokens:(id,cb)=>list(collection(db,'parties',id,'tokens'),cb),
+async setToken(id,t){const old=(await getDoc(doc(db,'parties',id,'tokens',me()))).data();const avatar=(await getDoc(doc(db,'avatars',me()))).data()?.photo||'';await setDoc(doc(db,'parties',id,'tokens',me()),{x:t.x,y:t.y,name:await myName(),img:t.img||old?.img||(avatar.length<100000?avatar:'')})},
+moveToken:(id,uid,x,y)=>updateDoc(doc(db,'parties',id,'tokens',uid),{x,y}),
+watchParties:(cb)=>list(query(collection(db,'parties'),where('members','array-contains',me())),cb),
+watchInvites:(cb)=>list(collection(db,'players',me(),'invites'),cb),
+watchFriends:(cb)=>list(collection(db,'players',me(),'friends'),cb),
+watchParty:(id,cb)=>onSnapshot(party(id),s=>cb(s.data()||null),()=>cb(null)),
+async create(d,pass){const abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',id=[...crypto.getRandomValues(new Uint8Array(6))].map(n=>abc[n%32]).join('');
+const b=writeBatch(db);b.set(party(id),{...d,dm:me(),members:[me()],names:{[me()]:await myName()}});b.set(doc(db,'parties',id,'secret','key'),{key:await hash(id+':'+pass)});await b.commit();return id},
+async join(id,pass){const key=await hash(id+':'+pass);await enter(id,b=>b.set(doc(db,'parties',id,'joins',me()),{key}))},
+async accept(id){await enter(id);await deleteDoc(doc(db,'players',me(),'invites',id))},
+decline:(id)=>deleteDoc(doc(db,'players',me(),'invites',id)),
+async invite(id,friend,name){await setDoc(doc(db,'players',friend,'invites',id),{name,from:await myName()})},
+leave:(id)=>updateDoc(party(id),{members:arrayRemove(me()),['names.'+me()]:deleteField()}),
+remove:(id)=>deleteDoc(party(id))};
+onAuthStateChanged(auth,(u)=>{user=u;route()});</script>
+</body></html>
